@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-11-27T17:20:41.906809+00:00",
+  "fetched_at": "2026-11-28T16:03:14.866672+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,20 +17,20 @@
           "weight": 0.35,
           "share_score": 38.0,
           "paper_volume": {
-            "raw_value": 157070,
+            "raw_value": 157329,
             "share_score": 34.6,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 11968,
-            "share_score": 40.2,
+            "raw_value": 11971,
+            "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11482,
-            "share_score": 38.6,
+            "raw_value": 11518,
+            "share_score": 38.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -65,20 +65,20 @@
           "weight": 0.35,
           "share_score": 62.0,
           "paper_volume": {
-            "raw_value": 296288,
+            "raw_value": 296948,
             "share_score": 65.4,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 17836,
-            "share_score": 59.8,
+            "raw_value": 17854,
+            "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18248,
-            "share_score": 61.4,
+            "raw_value": 18250,
+            "share_score": 61.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 296288
+        "count": 296948
       },
       {
         "country_code": "US",
-        "count": 157070
+        "count": 157329
       },
       {
         "country_code": "DE",
-        "count": 105582
+        "count": 105629
       },
       {
         "country_code": "IN",
-        "count": 105231
+        "count": 105225
       },
       {
         "country_code": "ID",
-        "count": 50127
+        "count": 50174
       },
       {
         "country_code": "GB",
-        "count": 48692
+        "count": 48784
       },
       {
         "country_code": "KR",
-        "count": 30636
+        "count": 30738
       },
       {
         "country_code": "IT",
-        "count": 27220
+        "count": 27239
       },
       {
         "country_code": "JP",
-        "count": 25382
+        "count": 25436
       },
       {
         "country_code": "FR",
-        "count": 24117
+        "count": 24123
       }
     ],
     "volume": {
-      "us": 157070,
-      "china": 296288,
-      "total": 2282981,
+      "us": 157329,
+      "china": 296948,
+      "total": 2286612,
       "data_ok": true
     },
     "high_impact": {
-      "us": 11968,
-      "china": 17836,
-      "total": 46724,
+      "us": 11971,
+      "china": 17854,
+      "total": 46781,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11482,
-      "china": 18248,
-      "total": 45257,
+      "us": 11518,
+      "china": 18250,
+      "total": 45326,
       "data_ok": true
     }
   },
@@ -182,163 +182,152 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4414745519",
-      "title": "MoA-Off: Adaptive Heterogeneous Modality-Aware Offloading with Edge-Cloud Collaboration for Efficient Multimodal LLM Inference",
+      "id": "https://openalex.org/W4409626510",
+      "title": "Fact or Fiction? Fake News Detection with Metadata Fusion and Transformer Models",
       "authors": [
-        "Zheming Yang",
-        "Qi Guo",
-        "Yunqing Hu"
+        "Furkan Göz"
       ],
       "countries": [
-        "CN"
+        "TR"
       ],
-      "primary_country": "China",
-      "published": "2026-11-27",
-      "cited_by_count": 16,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415088584",
-      "title": "How Auxiliary Reasoning Unleashes GUI Grounding in VLMs",
-      "authors": [
-        "Weiming Li",
-        "Yan Shao",
-        "Jing Yang"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-27",
-      "cited_by_count": 4,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415316354",
-      "title": "Learning by Imagining: Debiased Feature Augmentation for Compositional Zero-Shot Learning",
-      "authors": [
-        "Haozhe Zhang",
-        "Chenchen Jing",
-        "Mingyu Liu"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-27",
+      "primary_country": "Other",
+      "published": "2026-11-28",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4416781495",
-      "title": "Subgoal Graph-Augmented Planning for LLM-Guided Reinforcement Learning",
+      "id": "https://openalex.org/W7118170312",
+      "title": "Financial data source preparation and analysis as the initial stage of stochastic time series modeling by machine learning techniques",
       "authors": [
-        "Shanwei Fan",
-        "Bin Zhang",
-        "Zhiwei Xu"
+        "Yurchenko Yuriy",
+        "Oleksandr Zakovorotnyi"
       ],
       "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-27",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4416816339",
-      "title": "Tool-RoCo: An Agent-as-Tool Large Language Model Benchmark for Multi-robot Cooperation and Autonomy",
-      "authors": [
-        "Ke Zhang",
-        "Xiaoning Zhao",
-        "Ce Zheng"
-      ],
-      "countries": [
-        "CN",
-        "JP"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-27",
-      "cited_by_count": 3,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4416838560",
-      "title": "Verifying Glitches in Decision Tree Ensembles",
-      "authors": [
-        "Satyankar Chandra",
-        "Harsh Chaurasia",
-        "Ashutosh Gupta"
-      ],
-      "countries": [
-        "IN",
-        "ES"
+        "UA"
       ],
       "primary_country": "Other",
-      "published": "2026-11-27",
+      "published": "2026-11-28",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7117682932",
-      "title": "Fake News Classification in Urdu Through Domain Adaptation of Multilingual Language Models",
+      "id": "https://openalex.org/W7128759441",
+      "title": "Regression with Microdata and Microsoft Excel®",
       "authors": [
-        "Muhammad Zain Ali",
-        "Tony C. Smith",
-        "Bernhard Pfahringer"
+        "Humberto Barreto"
       ],
       "countries": [
-        "NZ"
-      ],
-      "primary_country": "Other",
-      "published": "2026-11-27",
-      "cited_by_count": 3,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7133540265",
-      "title": "Implicit Bias in Deep Linear Discriminant Analysis",
-      "authors": [
-        "Jiawen Li"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-11-27",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7134931017",
-      "title": "MetaFraud-ICL: Gradient-Free Strategic Fraud Detection via In-Context Meta-Learning",
-      "authors": [
-        "Jiawei Xu",
-        "Arlo Octavia",
-        "Meade Cleti"
-      ],
-      "countries": [
-        "US",
-        "TH"
+        "US"
       ],
       "primary_country": "US",
-      "published": "2026-11-27",
+      "published": "2026-11-28",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7135037647",
-      "title": "ASSESSMENT OF SELECTED MACHINE LEARNING SYSTEMS IN PREDICTING THE RESILIENT MODULUS OF COHESIVE SOILS",
+      "id": "https://openalex.org/W7160951870",
+      "title": "Insights into the mechanisms and context of real-world falls: a framework analysis",
       "authors": [
-        " O. M. Adebajo",
-        "Oluyemi-Ayibiowu B.D.",
-        " K. E. Falola"
+        "Naser Taleshi",
+        "Genevieve Kr Williams",
+        "Sophie Parker"
       ],
       "countries": [
-        "NG"
+        "GB",
+        "DE",
+        "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-11-27",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7167377188",
+      "title": "Atrof-muhitni muhofaza qilishda ekologik xaritalardan foydalanishning afzalliklari",
+      "authors": [
+        "Ismatulla Akaboyev"
+      ],
+      "countries": [
+        "UZ"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7172261835",
+      "title": "Pengaruh Pemanfaatan AI Sebagai Tutor Virtual Terhadap Self-Efficacy Mahasiswa Pada Mata Kuliah Analisis Real",
+      "authors": [
+        "Amanda Chantika Sari Br Purba",
+        "Eliza Dwi Ananda",
+        "Yovi Dwi Ramadhani"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7205716727",
+      "title": "Machine Learning Approaches in Plasma State Recognition. An Overview of the STARE project",
+      "authors": [
+        "Feda Almuhisen",
+        "Dorian Midou",
+        "N. Fedorczak"
+      ],
+      "countries": [
+        "FR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7215133636",
+      "title": "A Feature Selection-Based Hybrid Recommender System Using Systolic Tree for Pattern Mining",
+      "authors": [
+        "Rajalakshmi Sankaran",
+        "G. Gurumoorthy",
+        "R. Bhuvaneswari"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7222771304",
+      "title": "Prentverk",
+      "authors": [
+        "F Muggeridge"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-11-28",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225416804",
+      "title": "An Efficient Approximate Multiplier for Error-Resilient Neural Network and Image Processing Applications",
+      "authors": [
+        "Golajapu Jyothsna",
+        "Narayanam Balaji"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-28",
       "cited_by_count": 0,
       "source": "openalex"
     }

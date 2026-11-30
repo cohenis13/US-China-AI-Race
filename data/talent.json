@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-11-29T16:06:43.690212+00:00",
+  "fetched_at": "2026-11-30T20:04:32.698037+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,20 +17,20 @@
           "weight": 0.35,
           "share_score": 38.1,
           "paper_volume": {
-            "raw_value": 157273,
+            "raw_value": 157402,
             "share_score": 34.7,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 11988,
+            "raw_value": 11995,
             "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11524,
-            "share_score": 38.7,
+            "raw_value": 11551,
+            "share_score": 38.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -65,20 +65,20 @@
           "weight": 0.35,
           "share_score": 61.9,
           "paper_volume": {
-            "raw_value": 296382,
+            "raw_value": 296605,
             "share_score": 65.3,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 17881,
+            "raw_value": 17890,
             "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18241,
-            "share_score": 61.3,
+            "raw_value": 18239,
+            "share_score": 61.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 296382
+        "count": 296605
       },
       {
         "country_code": "US",
-        "count": 157273
+        "count": 157402
       },
       {
         "country_code": "DE",
-        "count": 105603
+        "count": 105641
       },
       {
         "country_code": "IN",
-        "count": 104569
+        "count": 104676
       },
       {
         "country_code": "ID",
-        "count": 50134
+        "count": 50064
       },
       {
         "country_code": "GB",
-        "count": 48807
+        "count": 48851
       },
       {
         "country_code": "KR",
-        "count": 30740
+        "count": 30781
       },
       {
         "country_code": "IT",
-        "count": 27215
+        "count": 27212
       },
       {
         "country_code": "JP",
-        "count": 25426
+        "count": 25479
       },
       {
         "country_code": "FR",
-        "count": 24079
+        "count": 24229
       }
     ],
     "volume": {
-      "us": 157273,
-      "china": 296382,
-      "total": 2287037,
+      "us": 157402,
+      "china": 296605,
+      "total": 2279326,
       "data_ok": true
     },
     "high_impact": {
-      "us": 11988,
-      "china": 17881,
-      "total": 46828,
+      "us": 11995,
+      "china": 17890,
+      "total": 46888,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11524,
-      "china": 18241,
-      "total": 45325,
+      "us": 11551,
+      "china": 18239,
+      "total": 45380,
       "data_ok": true
     }
   },
@@ -182,130 +182,172 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7118903311",
-      "title": "FROM OVERGENERALIZATION TO FOSSILIZATION: INTRALINGUAL ERRORS IN PAKISTANI LEARNERS' ENGLISH WRITING",
+      "id": "https://openalex.org/W4405355506",
+      "title": "Illusion3D: 3D Multiview Illusion with 2D Diffusion Priors",
       "authors": [
-        "Amber Saleem"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7215027815",
-      "title": "Where Scientific Search Agents Fail: Decision-Checkpoint Auditing of Exposure and Inspection Attempts",
-      "authors": [
-        "Hongmin Li",
-        "Wanli Zhao"
+        "Yue Feng",
+        "Vaibhav Sanjay",
+        "Spencer James Lutz"
       ],
       "countries": [
-        "JP"
+        "US",
+        "KW"
       ],
-      "primary_country": "Other",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
+      "primary_country": "US",
+      "published": "2026-11-30",
+      "cited_by_count": 7,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7225200418",
-      "title": "AI Engineering and Machine Learning Course in Nepal, Syllabus, Saarathi Academy, Kathmandu",
+      "id": "https://openalex.org/W4415100192",
+      "title": "Motion Anything: Condition Guided Masking for Motion Generation",
       "authors": [
-        "Saarathi Academy"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7236056121",
-      "title": "Künstliche Intelligenz im ERP-Bereich: Erste Ergebnisse einer Literaturanalyse",
-      "authors": [
-        "Sandy Eggert",
-        "Victoria Kim-Bui"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7238748299",
-      "title": "الكفاءة التداولية لنماذج الذكاء الاصطناعي في إدراك الاستلزام الحواري في المُحاكيات الرقمية الساخرة (Memes) دراسة مقارنة بين: ((Chat GPT و(Gemini) the pragmatic competence of artificial intelligence models in recognizing conversational implicature within digital memes، a comparative study between ChatGPT and Gemini",
-      "authors": [
-        "إلهام الضوى السيد محمًد"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7238840980",
-      "title": "آليّات التناصّ ووظائفه الجَماليّة والدلاليّة في ديوان (لُغة الجَمال) للشاعر حسين أحمد حسين الرفاعي Intertextual Mechanisms and Their Aesthetic and Semantic Functions in the Poetry Collection \"The Language of Beauty\" by Hussein Ahmed Hussein Al-Rifai",
-      "authors": [
-        "حسين أحمد حسين الرفاعي",
-        "علي عبدالقادر الحمادي"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7238894230",
-      "title": "رِسَالةٌ في عُمُومِ النَّكِرَةِ المنفِيَّةِ بـ(لَا) للشِّهابِ الخَفَاجِيّ (ت1069ه) دراسةً وتحقيقًا A Treatise on the Generality of the Indefinite Noun Negated by Lā: By al-Shihāb al-Khafājī (d. 1069 AH) – A Study and Critical Edition",
-      "authors": [
-        "محمد عبد الستار علي أبوزيد"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7240373761",
-      "title": "FROM STATISTICS TO ARTIFICIAL INTELLIGENCE: COMPUTATIONAL METHODS IN INFORMATION SCIENCE",
-      "authors": [
-        "Burcu KOCARIK GACAR"
+        "Zeyu Zhang",
+        "Yiran Wang",
+        "Wei Mao"
       ],
       "countries": [
-        "TR"
+        "AU",
+        "CA",
+        "AE",
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-11-30",
+      "cited_by_count": 51,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4416949833",
+      "title": "BIFE: Better Interaction, Fewer Errors for Minute-Long Video Generation",
+      "authors": [
+        "Zeyu Zhang",
+        "Jinyuan Mao",
+        "Shuning Chang"
+      ],
+      "countries": [
+        "AU",
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-11-30",
+      "cited_by_count": 22,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4417077213",
+      "title": "CanvasComposer: Personalized Group Photo Generation via a Multi-Reference Canvas",
+      "authors": [
+        "Guocheng Qian",
+        "Ruihang Zhang",
+        "Tsai-Shien Chen"
+      ],
+      "countries": [
+        "US",
+        "CA"
+      ],
+      "primary_country": "US",
+      "published": "2026-11-30",
+      "cited_by_count": 9,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4417531181",
+      "title": "Make-It-Poseable: Feed-forward Latent Posing Model for 3D Characters",
+      "authors": [
+        "Zhiyang Guo",
+        "Ori Zhang",
+        "Jax Xiang"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-11-30",
+      "cited_by_count": 7,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4417531487",
+      "title": "The World is Your Canvas: Painting Promptable Events with Reference Images, Trajectories, and Text",
+      "authors": [
+        "Hanlin Wang",
+        "Hao Ouyang",
+        "Qiuyu Wang"
+      ],
+      "countries": [
+        "HK",
+        "CN",
+        "SG"
+      ],
+      "primary_country": "China",
+      "published": "2026-11-30",
+      "cited_by_count": 8,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7107857404",
+      "title": "EMO BON Field Protocol (ESC68N), incl. sampling for metabarcoding",
+      "authors": [
+        "Kristel Berg",
+        "Julie Bitz‐Thorsen",
+        "Schmidt, Simon N."
+      ],
+      "countries": [
+        "NO",
+        "DK"
       ],
       "primary_country": "Other",
-      "published": "2026-11-29",
+      "published": "2026-11-30",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7240527749",
-      "title": "Aivora Code: A Rust Coding Agent — Why the Harness Decides Outcomes, and How to Prove It",
+      "id": "https://openalex.org/W7107859687",
+      "title": "RGG Cleanlab routines",
       "authors": [
-        "Hoàng An Đặng"
+        "Julie Bitz‐Thorsen",
+        "Praebel, Kim"
       ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
+      "countries": [
+        "DK",
+        "NO"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-30",
+      "cited_by_count": 1,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7240528232",
-      "title": "Dao‑Data‑Field Ontology: Reconstruction of Thermodynamic Infinite Regress and Cognitive Suspension Based upon the Tao‑Noumenon Model (Part I: Ontological Positing)",
+      "id": "https://openalex.org/W7114792332",
+      "title": "Modular Neural Image Signal Processing",
       "authors": [
-        "Xinwei Wang"
+        "Mahmoud Afifi",
+        "Zhongling Wang",
+        "Ran Zhang"
       ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-11-29",
-      "cited_by_count": 0,
+      "countries": [
+        "KR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-30",
+      "cited_by_count": 3,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7115599092",
+      "title": "VDAWorld: World Modelling via VLM-Directed Abstraction and Simulation",
+      "authors": [
+        "Felix O'Mahony",
+        "Roberto Cipolla",
+        "Ayush Tewari"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-11-30",
+      "cited_by_count": 6,
       "source": "openalex"
     }
   ]

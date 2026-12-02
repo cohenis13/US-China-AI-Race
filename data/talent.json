@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-11-30T20:04:32.698037+00:00",
+  "fetched_at": "2026-12-02T04:11:58.424603+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.0,
+      "composite_score": 46.9,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.1,
+          "share_score": 38.0,
           "paper_volume": {
-            "raw_value": 157402,
-            "share_score": 34.7,
+            "raw_value": 156864,
+            "share_score": 34.6,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 11995,
+            "raw_value": 11955,
             "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11551,
-            "share_score": 38.8,
+            "raw_value": 11545,
+            "share_score": 38.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 53.0,
+      "composite_score": 53.1,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.9,
+          "share_score": 62.0,
           "paper_volume": {
-            "raw_value": 296605,
-            "share_score": 65.3,
+            "raw_value": 296084,
+            "share_score": 65.4,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 17890,
+            "raw_value": 17880,
             "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18239,
-            "share_score": 61.2,
+            "raw_value": 18261,
+            "share_score": 61.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 296605
+        "count": 296084
       },
       {
         "country_code": "US",
-        "count": 157402
+        "count": 156864
       },
       {
         "country_code": "DE",
-        "count": 105641
+        "count": 105724
       },
       {
         "country_code": "IN",
-        "count": 104676
+        "count": 103959
       },
       {
         "country_code": "ID",
-        "count": 50064
+        "count": 49413
       },
       {
         "country_code": "GB",
-        "count": 48851
+        "count": 48780
       },
       {
         "country_code": "KR",
-        "count": 30781
+        "count": 30523
       },
       {
         "country_code": "IT",
-        "count": 27212
+        "count": 27121
       },
       {
         "country_code": "JP",
-        "count": 25479
+        "count": 25449
       },
       {
         "country_code": "FR",
-        "count": 24229
+        "count": 24189
       }
     ],
     "volume": {
-      "us": 157402,
-      "china": 296605,
-      "total": 2279326,
+      "us": 156864,
+      "china": 296084,
+      "total": 2273914,
       "data_ok": true
     },
     "high_impact": {
-      "us": 11995,
-      "china": 17890,
-      "total": 46888,
+      "us": 11955,
+      "china": 17880,
+      "total": 46736,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11551,
-      "china": 18239,
-      "total": 45380,
+      "us": 11545,
+      "china": 18261,
+      "total": 45281,
       "data_ok": true
     }
   },
@@ -182,172 +182,145 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4405355506",
-      "title": "Illusion3D: 3D Multiview Illusion with 2D Diffusion Priors",
+      "id": "https://openalex.org/W4411863642",
+      "title": "Forming quality prediction of TC4 fabricated by SLM: a pretreatment DNN model based on a fast linear correlation judgment",
       "authors": [
-        "Yue Feng",
-        "Vaibhav Sanjay",
-        "Spencer James Lutz"
-      ],
-      "countries": [
-        "US",
-        "KW"
-      ],
-      "primary_country": "US",
-      "published": "2026-11-30",
-      "cited_by_count": 7,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415100192",
-      "title": "Motion Anything: Condition Guided Masking for Motion Generation",
-      "authors": [
-        "Zeyu Zhang",
-        "Yiran Wang",
-        "Wei Mao"
-      ],
-      "countries": [
-        "AU",
-        "CA",
-        "AE",
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-30",
-      "cited_by_count": 51,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4416949833",
-      "title": "BIFE: Better Interaction, Fewer Errors for Minute-Long Video Generation",
-      "authors": [
-        "Zeyu Zhang",
-        "Jinyuan Mao",
-        "Shuning Chang"
-      ],
-      "countries": [
-        "AU",
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-30",
-      "cited_by_count": 22,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417077213",
-      "title": "CanvasComposer: Personalized Group Photo Generation via a Multi-Reference Canvas",
-      "authors": [
-        "Guocheng Qian",
-        "Ruihang Zhang",
-        "Tsai-Shien Chen"
-      ],
-      "countries": [
-        "US",
-        "CA"
-      ],
-      "primary_country": "US",
-      "published": "2026-11-30",
-      "cited_by_count": 9,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417531181",
-      "title": "Make-It-Poseable: Feed-forward Latent Posing Model for 3D Characters",
-      "authors": [
-        "Zhiyang Guo",
-        "Ori Zhang",
-        "Jax Xiang"
+        "Jian Han",
+        "Siyu Jiang",
+        "Shengkun Li"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-11-30",
-      "cited_by_count": 7,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417531487",
-      "title": "The World is Your Canvas: Painting Promptable Events with Reference Images, Trajectories, and Text",
-      "authors": [
-        "Hanlin Wang",
-        "Hao Ouyang",
-        "Qiuyu Wang"
-      ],
-      "countries": [
-        "HK",
-        "CN",
-        "SG"
-      ],
-      "primary_country": "China",
-      "published": "2026-11-30",
-      "cited_by_count": 8,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7107857404",
-      "title": "EMO BON Field Protocol (ESC68N), incl. sampling for metabarcoding",
-      "authors": [
-        "Kristel Berg",
-        "Julie Bitz‐Thorsen",
-        "Schmidt, Simon N."
-      ],
-      "countries": [
-        "NO",
-        "DK"
-      ],
-      "primary_country": "Other",
-      "published": "2026-11-30",
+      "published": "2026-12-02",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7107859687",
-      "title": "RGG Cleanlab routines",
+      "id": "https://openalex.org/W7135815411",
+      "title": "Linear Lengthening Intonation in Iwaidja: an expressive applying across space and time ALS",
       "authors": [
-        "Julie Bitz‐Thorsen",
-        "Praebel, Kim"
+        "Patrick Caudal",
+        "Robert Mailhammer"
       ],
       "countries": [
-        "DK",
-        "NO"
+        "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-11-30",
-      "cited_by_count": 1,
+      "published": "2026-12-02",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7114792332",
-      "title": "Modular Neural Image Signal Processing",
+      "id": "https://openalex.org/W7165512323",
+      "title": "Strategies for Adversarial Robustness: From Objective Functions to Efficient Evaluation",
       "authors": [
-        "Mahmoud Afifi",
-        "Zhongling Wang",
-        "Ran Zhang"
+        "Al-Najjar Ammar"
       ],
-      "countries": [
-        "KR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-11-30",
-      "cited_by_count": 3,
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7115599092",
-      "title": "VDAWorld: World Modelling via VLM-Directed Abstraction and Simulation",
+      "id": "https://openalex.org/W7165891066",
+      "title": "Statistically valid post-training hyperparameter selection",
       "authors": [
-        "Felix O'Mahony",
-        "Roberto Cipolla",
-        "Ayush Tewari"
+        "Amirmohammad Farzaneh",
+        "Osvaldo Simeone"
       ],
       "countries": [
         "GB"
       ],
       "primary_country": "Other",
-      "published": "2026-11-30",
-      "cited_by_count": 6,
+      "published": "2026-12-02",
+      "cited_by_count": 4,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7172400302",
+      "title": "Causal Localization of Process Anomalies in Biopharmaceutical Fermentation",
+      "authors": [
+        "Lukas Schneider",
+        "Anna Meier"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7213546524",
+      "title": "Ask the Experts: Robots in Implant Dentistry: Will They Replace Us?",
+      "authors": [
+        "Stephen Chen",
+        "James Chow",
+        "Yulan Wang"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7215005265",
+      "title": "Towards Personalised Cochlear Implantation: From Patient-Specific 3D Anatomical Modelling to Robot-Assisted Surgery and Artificial Intelligence",
+      "authors": [
+        "Molnár Fiona Anna"
+      ],
+      "countries": [
+        "HU"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7221804512",
+      "title": "Robust Disease Classification under Spurious Shortcut Shift Using Causal Shortcut Suppression",
+      "authors": [
+        "Oliver Bennett",
+        "Emily Carter",
+        "James Holloway"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223989407",
+      "title": "Route Learning and Detour Finding Through Different Learning Conditions",
+      "authors": [
+        "Kayla M. McClucas",
+        "Mark G. Rivardo"
+      ],
+      "countries": [
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7236943409",
+      "title": "Analysing Mitochondrial Morphology in Fluorescence Microscopy Images using Simulation-Supervised Learning, Electron Microscopy Data, and Learned Shape Priors",
+      "authors": [
+        "Abhinanda Ranjit Punnakkal"
+      ],
+      "countries": [
+        "NO"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-02",
+      "cited_by_count": 0,
       "source": "openalex"
     }
   ]

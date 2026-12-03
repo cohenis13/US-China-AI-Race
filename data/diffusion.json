@@ -4,27 +4,27 @@
   "title": "Global AI Diffusion — U.S. vs China",
   "subtitle": "Share of combined U.S.–China global AI diffusion footprint, measured by open-model ecosystem reach and cloud infrastructure coverage. U.S. + China scores sum to 100.",
   "description": "A two-proxy composite index measuring how far U.S. and Chinese AI stacks have spread beyond their home markets. Combines HF open-model monthly downloads (live, from data/labs.json tracked labs) with cloud AI platform international footprint (curated, annually reviewed). Both proxies are scored as share-of-combined so U.S. + China = 100.",
-  "fetched_at": "2026-12-02T07:36:05.007986+00:00",
-  "last_updated": "2026-12-02T07:36:05.007986+00:00",
+  "fetched_at": "2026-12-03T12:19:00.330200+00:00",
+  "last_updated": "2026-12-03T12:19:00.330200+00:00",
   "summary": {
     "US": {
-      "composite_score": 58.2,
+      "composite_score": 58.1,
       "effective_weights": {
         "hf_downloads": 0.55,
         "cloud_footprint": 0.45
       },
       "proxies": {
         "hf_downloads": {
-          "raw_value": 307413491,
+          "raw_value": 305358570,
           "unit": "monthly downloads (HF Hub)",
-          "share_score": 46.0,
+          "share_score": 45.8,
           "coverage": "high",
           "note": "Sum of monthly downloads across top-100 models per US-attributed lab on Hugging Face Hub. Labs sourced from data/labs.json.",
           "lab_detail": [
             {
               "lab": "OpenAI",
               "author": "openai",
-              "downloads": 53345955
+              "downloads": 53409975
             },
             {
               "lab": "Anthropic",
@@ -34,7 +34,7 @@
             {
               "lab": "Google / DeepMind",
               "author": "google",
-              "downloads": 59778438
+              "downloads": 59274463
             },
             {
               "lab": "Google / DeepMind",
@@ -44,32 +44,32 @@
             {
               "lab": "Meta AI",
               "author": "facebook",
-              "downloads": 49811372
+              "downloads": 49789153
             },
             {
               "lab": "Meta AI",
               "author": "meta-llama",
-              "downloads": 10031803
+              "downloads": 10110026
             },
             {
               "lab": "Microsoft",
               "author": "microsoft",
-              "downloads": 56507195
+              "downloads": 55233784
             },
             {
               "lab": "NVIDIA",
               "author": "nvidia",
-              "downloads": 29018746
+              "downloads": 28946748
             },
             {
               "lab": "Allen Institute for AI",
               "author": "allenai",
-              "downloads": 4010293
+              "downloads": 4075609
             },
             {
               "lab": "Salesforce AI",
               "author": "Salesforce",
-              "downloads": 3339785
+              "downloads": 3332017
             },
             {
               "lab": "Cohere",
@@ -79,37 +79,37 @@
             {
               "lab": "Apple",
               "author": "apple",
-              "downloads": 1490541
+              "downloads": 1494705
             },
             {
               "lab": "Amazon",
               "author": "amazon",
-              "downloads": 16352260
+              "downloads": 15526332
             },
             {
               "lab": "Stability AI",
               "author": "stabilityai",
-              "downloads": 7715256
+              "downloads": 7779781
             },
             {
               "lab": "Together AI",
               "author": "togethercomputer",
-              "downloads": 28601
+              "downloads": 27393
             },
             {
               "lab": "xAI",
               "author": "xai-org",
-              "downloads": 4911
+              "downloads": 4671
             },
             {
               "lab": "IBM Research",
               "author": "ibm-granite",
-              "downloads": 15977819
+              "downloads": 16353410
             },
             {
               "lab": "Databricks / MosaicML",
               "author": "mosaicml",
-              "downloads": 516
+              "downloads": 503
             },
             {
               "lab": "Databricks / MosaicML",
@@ -129,28 +129,28 @@
       }
     },
     "China": {
-      "composite_score": 41.8,
+      "composite_score": 41.9,
       "effective_weights": {
         "hf_downloads": 0.55,
         "cloud_footprint": 0.45
       },
       "proxies": {
         "hf_downloads": {
-          "raw_value": 361433643,
+          "raw_value": 361316319,
           "unit": "monthly downloads (HF Hub)",
-          "share_score": 54.0,
+          "share_score": 54.2,
           "coverage": "high",
           "note": "Sum of monthly downloads across top-100 models per China-attributed lab on Hugging Face Hub. Labs sourced from data/labs.json.",
           "lab_detail": [
             {
               "lab": "Alibaba / Qwen",
               "author": "Qwen",
-              "downloads": 189964795
+              "downloads": 189718716
             },
             {
               "lab": "DeepSeek",
               "author": "deepseek-ai",
-              "downloads": 24581812
+              "downloads": 25371964
             },
             {
               "lab": "Zhipu AI / THUDM",
@@ -160,52 +160,52 @@
             {
               "lab": "01.AI",
               "author": "01-ai",
-              "downloads": 306987
+              "downloads": 308397
             },
             {
               "lab": "Baidu",
               "author": "baidu",
-              "downloads": 5936251
+              "downloads": 5788414
             },
             {
               "lab": "ByteDance",
               "author": "ByteDance-Seed",
-              "downloads": 432528
+              "downloads": 443984
             },
             {
               "lab": "Shanghai AI Lab",
               "author": "internlm",
-              "downloads": 542159
+              "downloads": 541660
             },
             {
               "lab": "Moonshot AI",
               "author": "moonshotai",
-              "downloads": 1807446
+              "downloads": 1798980
             },
             {
               "lab": "MiniMax",
               "author": "MiniMaxAI",
-              "downloads": 7949413
+              "downloads": 7877855
             },
             {
               "lab": "Tencent",
               "author": "tencent",
-              "downloads": 4515267
+              "downloads": 4616803
             },
             {
               "lab": "Huawei / Noah's Ark Lab",
               "author": "huawei-noah",
-              "downloads": 209641
+              "downloads": 216494
             },
             {
               "lab": "BAAI (Beijing Academy of AI)",
               "author": "BAAI",
-              "downloads": 125052967
+              "downloads": 124501548
             },
             {
               "lab": "Baichuan Intelligence",
               "author": "baichuan-inc",
-              "downloads": 134377
+              "downloads": 131504
             }
           ]
         },
@@ -220,7 +220,7 @@
       }
     }
   },
-  "interpretive_sentence": "U.S.-origin AI stacks account for approximately 58.2% of the measured U.S.–China global diffusion footprint (16.4-point lead over China). On open-model downloads, China accounts for 54.0% of the combined U.S.–China total.",
+  "interpretive_sentence": "U.S.-origin AI stacks account for approximately 58.1% of the measured U.S.–China global diffusion footprint (16.2-point lead over China). On open-model downloads, China accounts for 54.2% of the combined U.S.–China total.",
   "composite_construction": {
     "method": "Both proxies are scored as share-of-combined (US + China = 100). HF downloads: (country_downloads / total_downloads) × 100. Cloud footprint: (country_countries / total_countries) × 100. Composite = 0.55 × hf_share + 0.45 × cloud_share. By construction, US composite + China composite = 100.",
     "weights": {

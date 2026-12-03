@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-02T04:11:58.424603+00:00",
+  "fetched_at": "2026-12-03T08:50:24.991967+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.0,
           "paper_volume": {
-            "raw_value": 156864,
-            "share_score": 34.6,
+            "raw_value": 157509,
+            "share_score": 34.5,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 11955,
-            "share_score": 40.1,
+            "raw_value": 12039,
+            "share_score": 40.0,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11545,
+            "raw_value": 11601,
             "share_score": 38.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 62.0,
           "paper_volume": {
-            "raw_value": 296084,
-            "share_score": 65.4,
+            "raw_value": 298462,
+            "share_score": 65.5,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 17880,
-            "share_score": 59.9,
+            "raw_value": 18023,
+            "share_score": 60.0,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18261,
+            "raw_value": 18353,
             "share_score": 61.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 296084
+        "count": 298462
       },
       {
         "country_code": "US",
-        "count": 156864
+        "count": 157509
       },
       {
         "country_code": "DE",
-        "count": 105724
+        "count": 105845
       },
       {
         "country_code": "IN",
-        "count": 103959
+        "count": 104557
       },
       {
         "country_code": "ID",
-        "count": 49413
+        "count": 49788
       },
       {
         "country_code": "GB",
-        "count": 48780
+        "count": 48919
       },
       {
         "country_code": "KR",
-        "count": 30523
+        "count": 30866
       },
       {
         "country_code": "IT",
-        "count": 27121
+        "count": 27194
       },
       {
         "country_code": "JP",
-        "count": 25449
+        "count": 25550
       },
       {
         "country_code": "FR",
-        "count": 24189
+        "count": 24222
       }
     ],
     "volume": {
-      "us": 156864,
-      "china": 296084,
-      "total": 2273914,
+      "us": 157509,
+      "china": 298462,
+      "total": 2263849,
       "data_ok": true
     },
     "high_impact": {
-      "us": 11955,
-      "china": 17880,
-      "total": 46736,
+      "us": 12039,
+      "china": 18023,
+      "total": 47058,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11545,
-      "china": 18261,
-      "total": 45281,
+      "us": 11601,
+      "china": 18353,
+      "total": 45489,
       "data_ok": true
     }
   },
@@ -182,144 +182,149 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4411863642",
-      "title": "Forming quality prediction of TC4 fabricated by SLM: a pretreatment DNN model based on a fast linear correlation judgment",
+      "id": "https://openalex.org/W7203670610",
+      "title": "Artificial Intelligence Innovations in Crime Combating",
       "authors": [
-        "Jian Han",
-        "Siyu Jiang",
-        "Shengkun Li"
+        "Mikhail Fedorovich Kostyuk"
       ],
       "countries": [
-        "CN"
+        "RU"
       ],
-      "primary_country": "China",
-      "published": "2026-12-02",
+      "primary_country": "Other",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7135815411",
-      "title": "Linear Lengthening Intonation in Iwaidja: an expressive applying across space and time ALS",
+      "id": "https://openalex.org/W7203705210",
+      "title": "On Application of Artificial Intelligence Technologies in Migration",
       "authors": [
-        "Patrick Caudal",
-        "Robert Mailhammer"
+        "Ruslan Akhmedov",
+        "Eduard F. Kuvatov"
+      ],
+      "countries": [
+        "RU"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-03",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7212381432",
+      "title": "Complexity and Entropy Trade-offs in Deep Neural Network Representations",
+      "authors": [
+        "Peter Malek",
+        "Michaela Zeman",
+        "Andrej Havel"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-03",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7213385261",
+      "title": "Program-Competencies Approach in the service of the training of fighter pilots of the French Air and Space Force.",
+      "authors": [
+        "Bénédicte Mourey",
+        "Vincent Ferrari"
       ],
       "countries": [
         "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7165512323",
-      "title": "Strategies for Adversarial Robustness: From Objective Functions to Efficient Evaluation",
+      "id": "https://openalex.org/W7214509896",
+      "title": "Evaluating Indirect Prompt Injection in RAG Systems: Defense-in-Depth, Retrieval Effects, and Security-Utility Trade-offs",
       "authors": [
-        "Al-Najjar Ammar"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-02",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7165891066",
-      "title": "Statistically valid post-training hyperparameter selection",
-      "authors": [
-        "Amirmohammad Farzaneh",
-        "Osvaldo Simeone"
+        "Yulliwas Ameur",
+        "Mendes, Miqeas, Pedro",
+        "Samia Bouzefrane"
       ],
       "countries": [
-        "GB"
+        "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-02",
-      "cited_by_count": 4,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7172400302",
-      "title": "Causal Localization of Process Anomalies in Biopharmaceutical Fermentation",
-      "authors": [
-        "Lukas Schneider",
-        "Anna Meier"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7213546524",
-      "title": "Ask the Experts: Robots in Implant Dentistry: Will They Replace Us?",
+      "id": "https://openalex.org/W7215009131",
+      "title": "STEM E-MODULE DEVELOPMENT WITH DEMONSTRATION MEDIA FOR LINEAR MOTION",
       "authors": [
-        "Stephen Chen",
-        "James Chow",
-        "Yulan Wang"
+        "Risva Maharani",
+        "Afrizal Mayub",
+        "Silvia Syeptiani"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7215005265",
-      "title": "Towards Personalised Cochlear Implantation: From Patient-Specific 3D Anatomical Modelling to Robot-Assisted Surgery and Artificial Intelligence",
+      "id": "https://openalex.org/W7221571630",
+      "title": "Implementation of Latent Dirichlet Allocation for the Analysis of Election Logistics Distribution Reports at Bawaslu RI",
       "authors": [
-        "Molnár Fiona Anna"
+        "Citra Grace Kalangie",
+        "Irene Realita Tangkawarouw",
+        "Audy Kenap"
       ],
       "countries": [
-        "HU"
+        "ID"
       ],
       "primary_country": "Other",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7221804512",
-      "title": "Robust Disease Classification under Spurious Shortcut Shift Using Causal Shortcut Suppression",
+      "id": "https://openalex.org/W7221752415",
+      "title": "Scene-Adaptive Token Budgeting for Urban Traffic Perception",
       "authors": [
-        "Oliver Bennett",
-        "Emily Carter",
-        "James Holloway"
+        "Lukas Meier",
+        "Anna Keller",
+        "Marco Frei"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7223989407",
-      "title": "Route Learning and Detour Finding Through Different Learning Conditions",
+      "id": "https://openalex.org/W7221819645",
+      "title": "Sparse Patch Routing for Efficient Remote Sensing Scene Segmentation",
       "authors": [
-        "Kayla M. McClucas",
-        "Mark G. Rivardo"
+        "Jihoon Kim",
+        "Minseo Park",
+        "Seungwoo Lee"
       ],
-      "countries": [
-        "US"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-02",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7236943409",
-      "title": "Analysing Mitochondrial Morphology in Fluorescence Microscopy Images using Simulation-Supervised Learning, Electron Microscopy Data, and Learned Shape Priors",
+      "id": "https://openalex.org/W7223075073",
+      "title": "Mentalising Depth in Teacher Discourse: What AI Classifiers Collapse and What It Predicts",
       "authors": [
-        "Abhinanda Ranjit Punnakkal"
+        "Diana Nurbakova",
+        "Duaa Baig"
       ],
       "countries": [
-        "NO"
+        "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-02",
+      "published": "2026-12-03",
       "cited_by_count": 0,
       "source": "openalex"
     }

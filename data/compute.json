@@ -3,7 +3,7 @@
   "dimension": "compute",
   "metric_key": "compute_triangulated_index",
   "description": "Triangulated compute index: training compute (40%, Epoch AI), hardware supply (40%, NVIDIA revenue + Huawei Ascend), and visible HPC (20%, TOP500 + corrections). Coverage gaps are explicitly documented in hidden_compute_band.",
-  "fetched_at": "2026-12-03T09:37:22.426617+00:00",
+  "fetched_at": "2026-12-04T16:31:55.064786+00:00",
   "weights": {
     "training_compute": 0.4,
     "hardware_supply": 0.4,
@@ -15,7 +15,7 @@
       "proxies": {
         "training_compute": {
           "weight": 0.4,
-          "share_score": 86.9,
+          "share_score": 86.8,
           "raw_flop": 2.881554e+27,
           "model_count": 320,
           "source": "Epoch AI notable models since 2023 — disclosed training compute only",
@@ -44,9 +44,9 @@
       "proxies": {
         "training_compute": {
           "weight": 0.4,
-          "share_score": 13.1,
-          "raw_flop": 4.354292e+26,
-          "model_count": 227,
+          "share_score": 13.2,
+          "raw_flop": 4.397492e+26,
+          "model_count": 228,
           "source": "Epoch AI notable models since 2023 — disclosed training compute only",
           "coverage_note": "Understates China: frontier closed models (Qwen-max, Doubao, Hunyuan) do not disclose compute. Disclosed compute is a lower bound for China."
         },

@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-03T08:50:24.991967+00:00",
+  "fetched_at": "2026-12-04T15:45:51.550890+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 46.9,
+      "composite_score": 47.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.0,
+          "share_score": 38.1,
           "paper_volume": {
-            "raw_value": 157509,
-            "share_score": 34.5,
+            "raw_value": 160267,
+            "share_score": 34.7,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12039,
-            "share_score": 40.0,
+            "raw_value": 12161,
+            "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11601,
-            "share_score": 38.7,
+            "raw_value": 11726,
+            "share_score": 38.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 53.1,
+      "composite_score": 53.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 62.0,
+          "share_score": 61.9,
           "paper_volume": {
-            "raw_value": 298462,
-            "share_score": 65.5,
+            "raw_value": 301067,
+            "share_score": 65.3,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18023,
-            "share_score": 60.0,
+            "raw_value": 18188,
+            "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18353,
-            "share_score": 61.3,
+            "raw_value": 18531,
+            "share_score": 61.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 298462
+        "count": 301067
       },
       {
         "country_code": "US",
-        "count": 157509
+        "count": 160267
       },
       {
         "country_code": "DE",
-        "count": 105845
+        "count": 106645
       },
       {
         "country_code": "IN",
-        "count": 104557
+        "count": 105382
       },
       {
         "country_code": "ID",
-        "count": 49788
+        "count": 51606
       },
       {
         "country_code": "GB",
-        "count": 48919
+        "count": 50169
       },
       {
         "country_code": "KR",
-        "count": 30866
+        "count": 31354
       },
       {
         "country_code": "IT",
-        "count": 27194
+        "count": 28099
       },
       {
         "country_code": "JP",
-        "count": 25550
+        "count": 25839
       },
       {
-        "country_code": "FR",
-        "count": 24222
+        "country_code": "CA",
+        "count": 24789
       }
     ],
     "volume": {
-      "us": 157509,
-      "china": 298462,
-      "total": 2263849,
+      "us": 160267,
+      "china": 301067,
+      "total": 2276082,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12039,
-      "china": 18023,
-      "total": 47058,
+      "us": 12161,
+      "china": 18188,
+      "total": 47547,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11601,
-      "china": 18353,
-      "total": 45489,
+      "us": 11726,
+      "china": 18531,
+      "total": 45962,
       "data_ok": true
     }
   },
@@ -182,149 +182,147 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7203670610",
-      "title": "Artificial Intelligence Innovations in Crime Combating",
+      "id": "https://openalex.org/W7148530944",
+      "title": "Confirmatory factor structure and measurement invariance analyses of the ED-15 in a treatment-seeking sample",
       "authors": [
-        "Mikhail Fedorovich Kostyuk"
-      ],
-      "countries": [
-        "RU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-03",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7203705210",
-      "title": "On Application of Artificial Intelligence Technologies in Migration",
-      "authors": [
-        "Ruslan Akhmedov",
-        "Eduard F. Kuvatov"
-      ],
-      "countries": [
-        "RU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-03",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7212381432",
-      "title": "Complexity and Entropy Trade-offs in Deep Neural Network Representations",
-      "authors": [
-        "Peter Malek",
-        "Michaela Zeman",
-        "Andrej Havel"
+        "Jamie‐Lee Pennesi",
+        "Tracey D. Wade",
+        "Ben Buchanan"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7167990810",
+      "title": "Machine Learning Techniques in Software Repair and Environmental Optimization",
+      "authors": [
+        "Horváth Dániel"
+      ],
+      "countries": [
+        "HU"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7213385261",
-      "title": "Program-Competencies Approach in the service of the training of fighter pilots of the French Air and Space Force.",
+      "id": "https://openalex.org/W7204882929",
+      "title": "Machine Learning Unveils Finite-volume Energy Shifts in Three-body System",
       "authors": [
-        "Bénédicte Mourey",
-        "Vincent Ferrari"
+        "Wei-Jie Zhang",
+        "Zhenyu Zhang",
+        "Jifeng Hu"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-04",
+      "cited_by_count": 2,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7211937867",
+      "title": "Pitch Organization and Intonation Analysis of the Morin Khuur Piece “Ider Jinchin”",
+      "authors": [
+        "Tserendejid Nyamdorj"
+      ],
+      "countries": [
+        "MN"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-04",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7221837651",
+      "title": "Artificial Intelligence and One-Dimensional Thought: The Problem of the Social Determination of Technology",
+      "authors": [
+        "Frédéric Moulène"
       ],
       "countries": [
         "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7214509896",
-      "title": "Evaluating Indirect Prompt Injection in RAG Systems: Defense-in-Depth, Retrieval Effects, and Security-Utility Trade-offs",
+      "id": "https://openalex.org/W7222702452",
+      "title": "An Integrated XAI-RL Architecture for Ethical Decision-Making in Autonomous Robots",
       "authors": [
-        "Yulliwas Ameur",
-        "Mendes, Miqeas, Pedro",
-        "Samia Bouzefrane"
+        "Elshaimaa Nada",
+        "Ahmed Ahmed"
       ],
       "countries": [
-        "FR"
+        "EG",
+        "SA"
       ],
       "primary_country": "Other",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7215009131",
-      "title": "STEM E-MODULE DEVELOPMENT WITH DEMONSTRATION MEDIA FOR LINEAR MOTION",
+      "id": "https://openalex.org/W7224733541",
+      "title": "Simple is better? HPC-enabled neural architecture search for energy demand forecasting",
       "authors": [
-        "Risva Maharani",
-        "Afrizal Mayub",
-        "Silvia Syeptiani"
+        "Jelena Joksimović"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7221571630",
-      "title": "Implementation of Latent Dirichlet Allocation for the Analysis of Election Logistics Distribution Reports at Bawaslu RI",
+      "id": "https://openalex.org/W7225803997",
+      "title": "Quantifying Feature Distortion Induced by Synthetic Data Augmentation Using SHAP-Based Explainability",
       "authors": [
-        "Citra Grace Kalangie",
-        "Irene Realita Tangkawarouw",
-        "Audy Kenap"
-      ],
-      "countries": [
-        "ID"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-03",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7221752415",
-      "title": "Scene-Adaptive Token Budgeting for Urban Traffic Perception",
-      "authors": [
-        "Lukas Meier",
-        "Anna Keller",
-        "Marco Frei"
+        "Abdelrhman Hossam Gad",
+        "Hazem M. El Bakry"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7221819645",
-      "title": "Sparse Patch Routing for Efficient Remote Sensing Scene Segmentation",
+      "id": "https://openalex.org/W7233561951",
+      "title": "Computational Workflows for UAV-Based Blackberry Feature Quantification and Yield Prediction",
       "authors": [
-        "Jihoon Kim",
-        "Minseo Park",
-        "Seungwoo Lee"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-03",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7223075073",
-      "title": "Mentalising Depth in Teacher Discourse: What AI Classifiers Collapse and What It Predicts",
-      "authors": [
-        "Diana Nurbakova",
-        "Duaa Baig"
+        "Akwasi Tagoe",
+        "Cengiz Koparan",
+        "Donald M. Johnson"
       ],
       "countries": [
-        "FR"
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-04",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7235533645",
+      "title": "Processed files for snRNAseq analysis and spatial transcriptomics",
+      "authors": [
+        "Hue M. La",
+        "Paul M. Nguyen",
+        "Tracy L. Putoczki"
+      ],
+      "countries": [
+        "AU"
       ],
       "primary_country": "Other",
-      "published": "2026-12-03",
+      "published": "2026-12-04",
       "cited_by_count": 0,
       "source": "openalex"
     }

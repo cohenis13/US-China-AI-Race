@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-04T15:45:51.550890+00:00",
+  "fetched_at": "2026-12-05T16:14:15.416951+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.1,
           "paper_volume": {
-            "raw_value": 160267,
+            "raw_value": 160560,
             "share_score": 34.7,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12161,
+            "raw_value": 12190,
             "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11726,
+            "raw_value": 11761,
             "share_score": 38.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.9,
           "paper_volume": {
-            "raw_value": 301067,
+            "raw_value": 301894,
             "share_score": 65.3,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18188,
+            "raw_value": 18221,
             "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18531,
+            "raw_value": 18567,
             "share_score": 61.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 301067
+        "count": 301894
       },
       {
         "country_code": "US",
-        "count": 160267
+        "count": 160560
       },
       {
         "country_code": "DE",
-        "count": 106645
+        "count": 106704
       },
       {
         "country_code": "IN",
-        "count": 105382
+        "count": 105372
       },
       {
         "country_code": "ID",
-        "count": 51606
+        "count": 51653
       },
       {
         "country_code": "GB",
-        "count": 50169
+        "count": 50236
       },
       {
         "country_code": "KR",
-        "count": 31354
+        "count": 31452
       },
       {
         "country_code": "IT",
-        "count": 28099
+        "count": 28170
       },
       {
         "country_code": "JP",
-        "count": 25839
+        "count": 25931
       },
       {
         "country_code": "CA",
-        "count": 24789
+        "count": 24843
       }
     ],
     "volume": {
-      "us": 160267,
-      "china": 301067,
-      "total": 2276082,
+      "us": 160560,
+      "china": 301894,
+      "total": 2261165,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12161,
-      "china": 18188,
-      "total": 47547,
+      "us": 12190,
+      "china": 18221,
+      "total": 47667,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11726,
-      "china": 18531,
-      "total": 45962,
+      "us": 11761,
+      "china": 18567,
+      "total": 46051,
       "data_ok": true
     }
   },
@@ -182,147 +182,146 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7148530944",
-      "title": "Confirmatory factor structure and measurement invariance analyses of the ED-15 in a treatment-seeking sample",
+      "id": "https://openalex.org/W7160897728",
+      "title": "THE USE OF ARTIFICIAL INTELLIGENCE AS A SUPPORT TOOL IN PROGRAMMING LEARNING AMONG POLYTECHNIC STUDENTS",
       "authors": [
-        "Jamie‐Lee Pennesi",
-        "Tracey D. Wade",
-        "Ben Buchanan"
+        "Norhasliza binti Muhamad Nor",
+        "Nur Syuhada binti Mohamad",
+        "Mona binti Azizan"
+      ],
+      "countries": [
+        "MY"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7169532098",
+      "title": "Changes in working memory before and after a single bout of high-intensity complex training in sprinters: Evidence from EEG",
+      "authors": [
+        "Meihua Su",
+        "Wenlong Ding",
+        "L Y Fu"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-04",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7167990810",
-      "title": "Machine Learning Techniques in Software Repair and Environmental Optimization",
-      "authors": [
-        "Horváth Dániel"
-      ],
-      "countries": [
-        "HU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-04",
+      "published": "2026-12-05",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7204882929",
-      "title": "Machine Learning Unveils Finite-volume Energy Shifts in Three-body System",
+      "id": "https://openalex.org/W7171630084",
+      "title": "Functionally Grading the Slicing Process by Compiling Design Intent into Slicer Projects",
       "authors": [
-        "Wei-Jie Zhang",
-        "Zhenyu Zhang",
-        "Jifeng Hu"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-04",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7211937867",
-      "title": "Pitch Organization and Intonation Analysis of the Morin Khuur Piece “Ider Jinchin”",
-      "authors": [
-        "Tserendejid Nyamdorj"
-      ],
-      "countries": [
-        "MN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-04",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7221837651",
-      "title": "Artificial Intelligence and One-Dimensional Thought: The Problem of the Social Determination of Technology",
-      "authors": [
-        "Frédéric Moulène"
-      ],
-      "countries": [
-        "FR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-04",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7222702452",
-      "title": "An Integrated XAI-RL Architecture for Ethical Decision-Making in Autonomous Robots",
-      "authors": [
-        "Elshaimaa Nada",
-        "Ahmed Ahmed"
-      ],
-      "countries": [
-        "EG",
-        "SA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-04",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7224733541",
-      "title": "Simple is better? HPC-enabled neural architecture search for energy demand forecasting",
-      "authors": [
-        "Jelena Joksimović"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-04",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225803997",
-      "title": "Quantifying Feature Distortion Induced by Synthetic Data Augmentation Using SHAP-Based Explainability",
-      "authors": [
-        "Abdelrhman Hossam Gad",
-        "Hazem M. El Bakry"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-04",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7233561951",
-      "title": "Computational Workflows for UAV-Based Blackberry Feature Quantification and Yield Prediction",
-      "authors": [
-        "Akwasi Tagoe",
-        "Cengiz Koparan",
-        "Donald M. Johnson"
+        "Charles Wade",
+        "Devon Beck",
+        "Robert B. MacCurdy"
       ],
       "countries": [
         "US"
       ],
       "primary_country": "US",
-      "published": "2026-12-04",
+      "published": "2026-12-05",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7235533645",
-      "title": "Processed files for snRNAseq analysis and spatial transcriptomics",
+      "id": "https://openalex.org/W7212156054",
+      "title": "Comparative efficacy and safety of biologic therapies in moderate-to-severe Crohn’s disease: A systematic review and Bayesian network meta-analysis",
       "authors": [
-        "Hue M. La",
-        "Paul M. Nguyen",
-        "Tracy L. Putoczki"
+        "Hakim Ullah Wazir",
+        "Kartik Mehta",
+        "Nayanika Tummala"
       ],
       "countries": [
-        "AU"
+        "PK",
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7214113961",
+      "title": "State Representations under Model Incompleteness: Operational Abstraction and Methodological Legitimacy",
+      "authors": [
+        "Bing Yuan"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-05",
+      "cited_by_count": 3,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7217352018",
+      "title": "TICK: Text-Informed Contrastive Kernels for Probabilistic Time-Series Retrieval",
+      "authors": [
+        "Rayen Ben Masseoud",
+        "Faïcel Chamroukhi"
+      ],
+      "countries": [
+        "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-04",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7219562637",
+      "title": "INTERPRETASI EXPLAINABLE AI DALAM KLASIFIKASI CITRA PNEUMONIA",
+      "authors": [
+        "ERIK DWI PRASETYA"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7220877289",
+      "title": "Machine In The Stack: CNC Machine Motion Programming at Execution Time",
+      "authors": [
+        "Emilie Yu",
+        "Benjamin Ancho",
+        "Taneesha Panda"
+      ],
+      "countries": [
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223147443",
+      "title": "Superposed Time: Toward a Quantum Metaphor for Analyzing Temporal Structures in Literary Narrative",
+      "authors": [
+        "Samar Al Dayyoub"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-05",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223274559",
+      "title": "Artificial Intelligence in Next-Generation Firewalls for Discriminating Cyber Attacks from Legitimate Service Traffic Surges",
+      "authors": [
+        "Samir Khanji"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-05",
       "cited_by_count": 0,
       "source": "openalex"
     }

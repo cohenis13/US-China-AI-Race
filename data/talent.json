@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-06T16:14:27.732588+00:00",
+  "fetched_at": "2026-12-07T20:39:03.664438+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 46.9,
+      "composite_score": 47.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.0,
+          "share_score": 38.1,
           "paper_volume": {
-            "raw_value": 160408,
+            "raw_value": 160853,
             "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12192,
-            "share_score": 40.0,
+            "raw_value": 12212,
+            "share_score": 40.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11755,
-            "share_score": 38.7,
+            "raw_value": 11779,
+            "share_score": 38.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 53.1,
+      "composite_score": 53.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 62.0,
+          "share_score": 61.9,
           "paper_volume": {
-            "raw_value": 301016,
+            "raw_value": 301589,
             "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18272,
-            "share_score": 60.0,
+            "raw_value": 18275,
+            "share_score": 59.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18605,
-            "share_score": 61.3,
+            "raw_value": 18604,
+            "share_score": 61.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 301016
+        "count": 301589
       },
       {
         "country_code": "US",
-        "count": 160408
+        "count": 160853
       },
       {
         "country_code": "DE",
-        "count": 106858
+        "count": 107027
       },
       {
         "country_code": "IN",
-        "count": 105184
+        "count": 105176
       },
       {
         "country_code": "ID",
-        "count": 51772
+        "count": 51870
       },
       {
         "country_code": "GB",
-        "count": 50172
+        "count": 50375
       },
       {
         "country_code": "KR",
-        "count": 31434
+        "count": 31478
       },
       {
         "country_code": "IT",
-        "count": 28155
+        "count": 28253
       },
       {
         "country_code": "JP",
-        "count": 25916
+        "count": 25945
       },
       {
         "country_code": "CA",
-        "count": 24813
+        "count": 24884
       }
     ],
     "volume": {
-      "us": 160408,
-      "china": 301016,
-      "total": 2265824,
+      "us": 160853,
+      "china": 301589,
+      "total": 2270342,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12192,
-      "china": 18272,
-      "total": 47749,
+      "us": 12212,
+      "china": 18275,
+      "total": 47806,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11755,
-      "china": 18605,
-      "total": 46096,
+      "us": 11779,
+      "china": 18604,
+      "total": 46144,
       "data_ok": true
     }
   },
@@ -182,162 +182,147 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4414818112",
-      "title": "Detecting LLM Jailbreak Prompts with Fine-Tuned BERT Models",
+      "id": "https://openalex.org/W7167219560",
+      "title": "Domain specific training with three-dimensional virtual colonoscopy images improves artificial intelligence based automated size prediction for large lesions",
       "authors": [
-        "John Hawkins",
-        "Aditya Pramar",
-        "Rodney R. Beard"
+        "Dominik Schulz",
+        "Alanna Ebigbo",
+        "Eva Holley"
       ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4416888990",
-      "title": "WebArxiv: A Reproducible Benchmark for Evaluating Multimodal Web Agents on arXiv Tasks",
-      "authors": [
-        "Zihao Sun",
-        "Zijing Shi",
-        "Ling Chen"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7161791302",
-      "title": "Hollow Right Answers: Process-Level Diagnosis for Trustworthy Video Reasoning Evaluation",
-      "authors": [
-        "Mahinn Aamir",
-        "Muhammad Aamir Jelani",
-        "Jingying Gao"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-07",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7172015365",
-      "title": "Guiding Large Language Models with Genetic Programming-Evolved Heuristic Knowledge for Dynamic Multi-mode Project Scheduling",
+      "id": "https://openalex.org/W7169659172",
+      "title": "Physics-constrained Zernike neural pupil regularization for large-defocus Fourier ptychographic microscopy",
       "authors": [
-        "Yuan Tian",
-        "Yi Mei",
-        "Mengjie Zhang"
+        "H. Z. Shi",
+        "Jufeng Zhao",
+        "Guangmang Cui"
       ],
       "countries": [
-        "NZ"
+        "CN"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 1,
+      "primary_country": "China",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7214770484",
-      "title": "A Differentiable Optimization Framework for Registering Sequential Bounding Boxes with Point Cloud Stream",
+      "id": "https://openalex.org/W7204492089",
+      "title": "Deep learning-based coarse alignment and cophasing of a distributed-aperture telescope. Application to the Small ExoLife Finder (SELF)",
       "authors": [
-        "Xuesong Li",
-        "Jinguang Tong",
-        "Jie Hong"
+        "Natalia Arteaga-Marrero",
+        "Jordi Iborra-Luis",
+        "Auxiliadora Padrón-Brito"
       ],
-      "countries": [
-        "AU",
-        "HK"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 1,
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7219463850",
-      "title": "BlockFormer: Transformer-based inference from genomic contact maps",
+      "id": "https://openalex.org/W7211985673",
+      "title": "Robust and Sparse Group Dynamic Causal Modeling via Student-t Parametric Empirical Bayes and Nonlocal Priors",
       "authors": [
-        "Eloïse Touron",
-        "Pedro Luiz Coelho Rodrigues",
-        "Julyan Arbel"
+        "Godfred Arhin",
+        "Nilotpal Sanyal"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7222999583",
+      "title": "SERO: Semantic Prediction for Single-Step Object Removal",
+      "authors": [
+        "Amreen Hasheem Siraj",
+        "Alireza Javanmardi",
+        "Pragati Jaiswal"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223056378",
+      "title": "Idiosyncratic Random Behavior in a Massive Online Sample",
+      "authors": [
+        "Tal Boger",
+        "Sami R. Yousif"
+      ],
+      "countries": [
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223198136",
+      "title": "BEYOND TECHNOSTRESS AI Fatigue as a Cumulative Adaptation Burden in Education and Work",
+      "authors": [
+        "Wael Badawy"
+      ],
+      "countries": [
+        "EG"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7223209144",
+      "title": "Latent Dynamics Enable Decoding of Brain States and Discovery of Oculomotor Rhythmicity",
+      "authors": [
+        "Tim Näher"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225463832",
+      "title": "Proactive Failure Prediction for Resilient Services in Multi-Access Edge Continuum",
+      "authors": [
+        "Damola Gideon Akinola",
+        "Golshan Famitafreshi",
+        "Swastika Roy"
+      ],
+      "countries": [
+        "ES"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-07",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225600739",
+      "title": "Frustratingly Easy Domain Adaptation for Image Steganalysis with CORelation ALignment",
+      "authors": [
+        "Jan Butora",
+        "Antoine Mallet"
       ],
       "countries": [
         "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7221180240",
-      "title": "Multimodal Graph Retrieval-Augmented Sequential Recommendation via Collaborative Filtering Paths",
-      "authors": [
-        "Jason Marcell Setiadi",
-        "Xin Cao",
-        "Lina Yao"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7223074588",
-      "title": "Position: AI Efficiency Gains Must Be Quantitatively Analyzed Against Rebound Effects",
-      "authors": [
-        "Nguyễn Kim Thắng",
-        "Denis Trystram"
-      ],
-      "countries": [
-        "FR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7223080318",
-      "title": "Predicting Marine Biogeochemistry from Structured Representational Priors",
-      "authors": [
-        "Gabriela Martinez Balbontin",
-        "Anastase Charantonis",
-        "Dominique Béréziat"
-      ],
-      "countries": [
-        "FR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225076480",
-      "title": "PhaseSync: Look-Ahead Optical Circuit Scheduling for Multi-Job Distributed Training",
-      "authors": [
-        "Teja Nikhil Masabattula",
-        "Naman Soni",
-        "Sidharth Sharma"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-06",
+      "published": "2026-12-07",
       "cited_by_count": 0,
       "source": "openalex"
     }

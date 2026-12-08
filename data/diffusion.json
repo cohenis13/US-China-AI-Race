@@ -4,8 +4,8 @@
   "title": "Global AI Diffusion — U.S. vs China",
   "subtitle": "Share of combined U.S.–China global AI diffusion footprint, measured by open-model ecosystem reach and cloud infrastructure coverage. U.S. + China scores sum to 100.",
   "description": "A two-proxy composite index measuring how far U.S. and Chinese AI stacks have spread beyond their home markets. Combines HF open-model monthly downloads (live, from data/labs.json tracked labs) with cloud AI platform international footprint (curated, annually reviewed). Both proxies are scored as share-of-combined so U.S. + China = 100.",
-  "fetched_at": "2026-12-07T23:38:28.297933+00:00",
-  "last_updated": "2026-12-07T23:38:28.297933+00:00",
+  "fetched_at": "2026-12-08T21:47:11.884803+00:00",
+  "last_updated": "2026-12-08T21:47:11.884803+00:00",
   "summary": {
     "US": {
       "composite_score": 58.0,
@@ -15,7 +15,7 @@
       },
       "proxies": {
         "hf_downloads": {
-          "raw_value": 298396587,
+          "raw_value": 296568174,
           "unit": "monthly downloads (HF Hub)",
           "share_score": 45.7,
           "coverage": "high",
@@ -24,7 +24,7 @@
             {
               "lab": "OpenAI",
               "author": "openai",
-              "downloads": 52846702
+              "downloads": 52338472
             },
             {
               "lab": "Anthropic",
@@ -34,7 +34,7 @@
             {
               "lab": "Google / DeepMind",
               "author": "google",
-              "downloads": 57266037
+              "downloads": 57084278
             },
             {
               "lab": "Google / DeepMind",
@@ -44,32 +44,32 @@
             {
               "lab": "Meta AI",
               "author": "facebook",
-              "downloads": 49095542
+              "downloads": 48785817
             },
             {
               "lab": "Meta AI",
               "author": "meta-llama",
-              "downloads": 10450700
+              "downloads": 10272585
             },
             {
               "lab": "Microsoft",
               "author": "microsoft",
-              "downloads": 51937747
+              "downloads": 51541304
             },
             {
               "lab": "NVIDIA",
               "author": "nvidia",
-              "downloads": 28225948
+              "downloads": 27819845
             },
             {
               "lab": "Allen Institute for AI",
               "author": "allenai",
-              "downloads": 4196885
+              "downloads": 4204325
             },
             {
               "lab": "Salesforce AI",
               "author": "Salesforce",
-              "downloads": 3233007
+              "downloads": 3182317
             },
             {
               "lab": "Cohere",
@@ -79,37 +79,37 @@
             {
               "lab": "Apple",
               "author": "apple",
-              "downloads": 1519188
+              "downloads": 1517599
             },
             {
               "lab": "Amazon",
               "author": "amazon",
-              "downloads": 15027043
+              "downloads": 15303850
             },
             {
               "lab": "Stability AI",
               "author": "stabilityai",
-              "downloads": 8999645
+              "downloads": 9210597
             },
             {
               "lab": "Together AI",
               "author": "togethercomputer",
-              "downloads": 27777
+              "downloads": 27391
             },
             {
               "lab": "xAI",
               "author": "xai-org",
-              "downloads": 4553
+              "downloads": 4550
             },
             {
               "lab": "IBM Research",
               "author": "ibm-granite",
-              "downloads": 15565287
+              "downloads": 15274729
             },
             {
               "lab": "Databricks / MosaicML",
               "author": "mosaicml",
-              "downloads": 526
+              "downloads": 515
             },
             {
               "lab": "Databricks / MosaicML",
@@ -136,7 +136,7 @@
       },
       "proxies": {
         "hf_downloads": {
-          "raw_value": 355015149,
+          "raw_value": 352584440,
           "unit": "monthly downloads (HF Hub)",
           "share_score": 54.3,
           "coverage": "high",
@@ -145,12 +145,12 @@
             {
               "lab": "Alibaba / Qwen",
               "author": "Qwen",
-              "downloads": 185112202
+              "downloads": 183598969
             },
             {
               "lab": "DeepSeek",
               "author": "deepseek-ai",
-              "downloads": 25991959
+              "downloads": 25953827
             },
             {
               "lab": "Zhipu AI / THUDM",
@@ -160,52 +160,52 @@
             {
               "lab": "01.AI",
               "author": "01-ai",
-              "downloads": 317016
+              "downloads": 315410
             },
             {
               "lab": "Baidu",
               "author": "baidu",
-              "downloads": 5292553
+              "downloads": 5137508
             },
             {
               "lab": "ByteDance",
               "author": "ByteDance-Seed",
-              "downloads": 370640
+              "downloads": 335324
             },
             {
               "lab": "Shanghai AI Lab",
               "author": "internlm",
-              "downloads": 562707
+              "downloads": 560994
             },
             {
               "lab": "Moonshot AI",
               "author": "moonshotai",
-              "downloads": 1732529
+              "downloads": 1750644
             },
             {
               "lab": "MiniMax",
               "author": "MiniMaxAI",
-              "downloads": 8085790
+              "downloads": 8060612
             },
             {
               "lab": "Tencent",
               "author": "tencent",
-              "downloads": 4828534
+              "downloads": 4855726
             },
             {
               "lab": "Huawei / Noah's Ark Lab",
               "author": "huawei-noah",
-              "downloads": 222740
+              "downloads": 222990
             },
             {
               "lab": "BAAI (Beijing Academy of AI)",
               "author": "BAAI",
-              "downloads": 122357039
+              "downloads": 121652395
             },
             {
               "lab": "Baichuan Intelligence",
               "author": "baichuan-inc",
-              "downloads": 141440
+              "downloads": 140041
             }
           ]
         },

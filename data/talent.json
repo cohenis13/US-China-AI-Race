@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-07T20:39:03.664438+00:00",
+  "fetched_at": "2026-12-08T19:24:46.976421+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.1,
           "paper_volume": {
-            "raw_value": 160853,
+            "raw_value": 161694,
             "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12212,
-            "share_score": 40.1,
+            "raw_value": 12202,
+            "share_score": 40.0,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 11779,
+            "raw_value": 11832,
             "share_score": 38.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.9,
           "paper_volume": {
-            "raw_value": 301589,
+            "raw_value": 303079,
             "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18275,
-            "share_score": 59.9,
+            "raw_value": 18327,
+            "share_score": 60.0,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18604,
+            "raw_value": 18683,
             "share_score": 61.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 301589
+        "count": 303079
       },
       {
         "country_code": "US",
-        "count": 160853
+        "count": 161694
       },
       {
         "country_code": "DE",
-        "count": 107027
+        "count": 107355
       },
       {
         "country_code": "IN",
-        "count": 105176
+        "count": 105889
       },
       {
         "country_code": "ID",
-        "count": 51870
+        "count": 52189
       },
       {
         "country_code": "GB",
-        "count": 50375
+        "count": 50716
       },
       {
         "country_code": "KR",
-        "count": 31478
+        "count": 35345
       },
       {
         "country_code": "IT",
-        "count": 28253
+        "count": 28414
       },
       {
         "country_code": "JP",
-        "count": 25945
+        "count": 26002
       },
       {
         "country_code": "CA",
-        "count": 24884
+        "count": 25065
       }
     ],
     "volume": {
-      "us": 160853,
-      "china": 301589,
-      "total": 2270342,
+      "us": 161694,
+      "china": 303079,
+      "total": 2289246,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12212,
-      "china": 18275,
-      "total": 47806,
+      "us": 12202,
+      "china": 18327,
+      "total": 47873,
       "data_ok": true
     },
     "top_cited": {
-      "us": 11779,
-      "china": 18604,
-      "total": 46144,
+      "us": 11832,
+      "china": 18683,
+      "total": 46334,
       "data_ok": true
     }
   },
@@ -182,147 +182,137 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7167219560",
-      "title": "Domain specific training with three-dimensional virtual colonoscopy images improves artificial intelligence based automated size prediction for large lesions",
+      "id": "https://openalex.org/W7161819954",
+      "title": "Toward Semantic Translation in Network Slicing: LLM-Based Network Slice Configuration",
       "authors": [
-        "Dominik Schulz",
-        "Alanna Ebigbo",
-        "Eva Holley"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-07",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7169659172",
-      "title": "Physics-constrained Zernike neural pupil regularization for large-defocus Fourier ptychographic microscopy",
-      "authors": [
-        "H. Z. Shi",
-        "Jufeng Zhao",
-        "Guangmang Cui"
+        "Doyoung Lee",
+        "Tae Yeon Kim"
       ],
       "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-07",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7204492089",
-      "title": "Deep learning-based coarse alignment and cophasing of a distributed-aperture telescope. Application to the Small ExoLife Finder (SELF)",
-      "authors": [
-        "Natalia Arteaga-Marrero",
-        "Jordi Iborra-Luis",
-        "Auxiliadora Padrón-Brito"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-07",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7211985673",
-      "title": "Robust and Sparse Group Dynamic Causal Modeling via Student-t Parametric Empirical Bayes and Nonlocal Priors",
-      "authors": [
-        "Godfred Arhin",
-        "Nilotpal Sanyal"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-07",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7222999583",
-      "title": "SERO: Semantic Prediction for Single-Step Object Removal",
-      "authors": [
-        "Amreen Hasheem Siraj",
-        "Alireza Javanmardi",
-        "Pragati Jaiswal"
-      ],
-      "countries": [
-        "DE"
+        "KR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-07",
+      "published": "2026-12-08",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7223056378",
-      "title": "Idiosyncratic Random Behavior in a Massive Online Sample",
+      "id": "https://openalex.org/W7202308272",
+      "title": "A Multimodal Artificial Intelligence and Data Analytics Framework for Intelligent Supply Chain Decision-Making: An Explainable Deep Learning Approach",
       "authors": [
-        "Tal Boger",
-        "Sami R. Yousif"
+        "Nasima Akter",
+        "Fariha Noor Nitu",
+        "Md Tanvirul Islam"
       ],
       "countries": [
         "US"
       ],
       "primary_country": "US",
-      "published": "2026-12-07",
+      "published": "2026-12-08",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7223198136",
-      "title": "BEYOND TECHNOSTRESS AI Fatigue as a Cumulative Adaptation Burden in Education and Work",
+      "id": "https://openalex.org/W7223217873",
+      "title": "Causal Inference with Differences-in-Differences: Credible Answers to Hard Questions",
       "authors": [
-        "Wael Badawy"
-      ],
-      "countries": [
-        "EG"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-07",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7223209144",
-      "title": "Latent Dynamics Enable Decoding of Brain States and Discovery of Oculomotor Rhythmicity",
-      "authors": [
-        "Tim Näher"
+        "Clément de Chaisemartin",
+        "Xavier D’Haultfœuille"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-07",
+      "published": "2026-12-08",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225442804",
+      "title": "Toepassingen van artificiële intelligentie (AI) in de mondzorg",
+      "authors": [
+        "Soroush Baseri Saadi"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-08",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7225463832",
-      "title": "Proactive Failure Prediction for Resilient Services in Multi-Access Edge Continuum",
+      "id": "https://openalex.org/W7225604043",
+      "title": "Virtuele Patiëntcreatie voor Diagnose en Behandeling in de Mondzorg",
       "authors": [
-        "Damola Gideon Akinola",
-        "Golshan Famitafreshi",
-        "Swastika Roy"
+        "Thanatchaporn Jindanil"
       ],
-      "countries": [
-        "ES"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-07",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-08",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7225600739",
-      "title": "Frustratingly Easy Domain Adaptation for Image Steganalysis with CORelation ALignment",
+      "id": "https://openalex.org/W7233522167",
+      "title": "Artificial Intelligence for Nodule Management in Lung Cancer Screening:Validation in the UKLS Trial",
       "authors": [
-        "Jan Butora",
-        "Antoine Mallet"
+        "Beibei Jiang"
       ],
       "countries": [
-        "FR"
+        "NL"
       ],
       "primary_country": "Other",
-      "published": "2026-12-07",
+      "published": "2026-12-08",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7240793923",
+      "title": "Generative Artificial Intelligence for Foreign Language Learning in the YouTube Ecosystem: A Netnographic Study",
+      "authors": [
+        "Abdullah KOÇ",
+        "Funda Ergüleç"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-08",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7240936053",
+      "title": "Points of similarity: What connects conversations in the Uncommon Sense podcast?",
+      "authors": [
+        "Alice Bloch"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-08",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7240940584",
+      "title": "Get the message: Why ‘just text me back’ can feel like so much effort",
+      "authors": [
+        "Maddison Sideris"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-08",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7242134148",
+      "title": "Updates in the 6th edition of the WHO classification of digestive system tumours: an interpretation of neuroendocrine neoplasms",
+      "authors": [
+        "Y H Ma",
+        "D L Lin",
+        "X M Xing"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-08",
       "cited_by_count": 0,
       "source": "openalex"
     }

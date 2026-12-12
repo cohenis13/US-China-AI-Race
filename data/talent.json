@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-12T00:19:05.504189+00:00",
+  "fetched_at": "2026-12-12T22:58:50.704769+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.1,
+      "composite_score": 47.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.4,
+          "share_score": 38.3,
           "paper_volume": {
-            "raw_value": 161526,
+            "raw_value": 162034,
             "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12514,
+            "raw_value": 12580,
             "share_score": 40.3,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12264,
-            "share_score": 39.3,
+            "raw_value": 12325,
+            "share_score": 39.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 52.9,
+      "composite_score": 53.0,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.6,
+          "share_score": 61.7,
           "paper_volume": {
-            "raw_value": 303109,
+            "raw_value": 304079,
             "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18560,
+            "raw_value": 18653,
             "share_score": 59.7,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 18978,
-            "share_score": 60.7,
+            "raw_value": 19090,
+            "share_score": 60.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 303109
+        "count": 304079
       },
       {
         "country_code": "US",
-        "count": 161526
+        "count": 162034
       },
       {
         "country_code": "DE",
-        "count": 107419
+        "count": 107549
       },
       {
         "country_code": "IN",
-        "count": 104826
+        "count": 105134
       },
       {
         "country_code": "ID",
-        "count": 52146
+        "count": 52386
       },
       {
         "country_code": "GB",
-        "count": 50974
+        "count": 51121
       },
       {
         "country_code": "KR",
-        "count": 35705
+        "count": 35974
       },
       {
         "country_code": "IT",
-        "count": 28410
+        "count": 28512
       },
       {
         "country_code": "JP",
-        "count": 26118
+        "count": 26243
       },
       {
         "country_code": "CA",
-        "count": 25256
+        "count": 25327
       }
     ],
     "volume": {
-      "us": 161526,
-      "china": 303109,
-      "total": 2282935,
+      "us": 162034,
+      "china": 304079,
+      "total": 2291777,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12514,
-      "china": 18560,
-      "total": 48292,
+      "us": 12580,
+      "china": 18653,
+      "total": 48537,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12264,
-      "china": 18978,
-      "total": 46878,
+      "us": 12325,
+      "china": 19090,
+      "total": 47114,
       "data_ok": true
     }
   },
@@ -182,10 +182,40 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
+      "id": "https://openalex.org/W4415913023",
+      "title": "Auditing and Reducing Group Inequity in Large-Scale Mobility Prediction",
+      "authors": [
+        "Ashwin Kumar",
+        "Hanyu Zhang",
+        "David A. Schweidel"
+      ],
+      "countries": [
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
       "id": "https://openalex.org/W7115025248",
       "title": "Bridge Crack Dataset",
       "authors": [
         "Crack Detection Research Team"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7126196788",
+      "title": "Speech meets reading: Orthographic consistency modulates speech sound development in Spanish early readers",
+      "authors": [
+        "Yue Qiu",
+        "Clara D. Martin",
+        "Antje Stoehr"
       ],
       "countries": [],
       "primary_country": "Unknown",
@@ -208,6 +238,21 @@
       "source": "openalex"
     },
     {
+      "id": "https://openalex.org/W7162545995",
+      "title": "A Deontic Simplicial Logic for Joint Commitments",
+      "authors": [
+        "Giorgio Cignarale",
+        "Hugo Rincon Galeana"
+      ],
+      "countries": [
+        "AT"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
       "id": "https://openalex.org/W7163919087",
       "title": "Drone-Based Visible-Thermal Fusion Image Dataset for Wildlife Species Detection at Baluran National Park, Indonesia",
       "authors": [
@@ -224,59 +269,12 @@
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7237392085",
-      "title": "AI Rebellion: Using Game Zines for C0- Creating AI Systems",
+      "id": "https://openalex.org/W7165694714",
+      "title": "THINGS-MEG",
       "authors": [
-        "Marigo Raftopoulos",
-        "Dina Koutsikouri",
-        "Lena Hylving"
-      ],
-      "countries": [
-        "SE",
-        "NO"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7239741070",
-      "title": "Inteligencia artificial aplicada al descubrimiento de nuevos tratamientos para enfermedades",
-      "authors": [
-        "Manuel Ramón Guamán Caguana",
-        "Eimy Noemy Espinoza Burgos",
-        "Carmina Lilibeth Caldas Rodríguez"
-      ],
-      "countries": [
-        "EC"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7242449837",
-      "title": "Sosialisasi Modul Digital Android Terintegrasi Personalized System for Instruction bagi Guru PJOK Sekolah Dasar",
-      "authors": [
-        "Tania Dewi Lestari",
-        "Diding Fakhrudin",
-        "Kiki Subagja"
-      ],
-      "countries": [
-        "ID"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7247613682",
-      "title": "The Anatomy of the Internet: A Systematic and Empirical Analysis of Global Internet Architecture, Interdependencies, Centralization, and Resilience",
-      "authors": [
-        "Indrajith Bandara"
+        "Martin N. Hebart",
+        "Oliver Contier",
+        "Lina Teichmann"
       ],
       "countries": [],
       "primary_country": "Unknown",
@@ -285,29 +283,32 @@
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7247888503",
-      "title": "The PANAMIC Project : A Platform for Automatic Multimodal Annotations of Face-to-Face Conversational Interactions",
+      "id": "https://openalex.org/W7204679318",
+      "title": "Sensitivity Analysis of Decision Rules in an Agent-Based Agro-Ecological Model",
       "authors": [
-        "Stéphane Rauzy",
-        "Kossi Abotsi",
-        "Auriane Boudin"
+        "Benjamin Pianet",
+        "Baptiste Lesquoy",
+        "Paul Saves"
       ],
-      "countries": [],
-      "primary_country": "Unknown",
+      "countries": [
+        "FR",
+        "VN"
+      ],
+      "primary_country": "Other",
       "published": "2026-12-12",
-      "cited_by_count": 0,
+      "cited_by_count": 1,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7249570229",
-      "title": "From Predictive Analytics to Agentic Decision Intelligence: A Governance-Aware Framework for Human–AI Management Systems",
+      "id": "https://openalex.org/W7214510148",
+      "title": "Analysis of an AI Based Code Distinguisher",
       "authors": [
-        "Abbas Shekari",
-        "Rajabali Ghasem Pour"
+        "Quentin Lavit",
+        "Julien Seinturier",
+        "Pascal Véron"
       ],
       "countries": [
-        "IR",
-        "IT"
+        "FR"
       ],
       "primary_country": "Other",
       "published": "2026-12-12",
@@ -315,16 +316,17 @@
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7250219511",
-      "title": "From experience to data: integration and innovation of AI in acupoint optimization and quantification of acupuncture",
+      "id": "https://openalex.org/W7214902879",
+      "title": "Physics-Informed Multi-agent Coordination for Hospital Patient Flow Optimization",
       "authors": [
-        "Yijun Hu",
-        "Yongjun Chen"
+        "Guoqing Zhang",
+        "Rafik Hadfi",
+        "Takayuki Ito"
       ],
       "countries": [
-        "CN"
+        "JP"
       ],
-      "primary_country": "China",
+      "primary_country": "Other",
       "published": "2026-12-12",
       "cited_by_count": 0,
       "source": "openalex"

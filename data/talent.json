@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-10T23:54:18.879757+00:00",
+  "fetched_at": "2026-12-12T00:19:05.504189+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,20 +17,20 @@
           "weight": 0.35,
           "share_score": 38.4,
           "paper_volume": {
-            "raw_value": 163746,
-            "share_score": 35.0,
+            "raw_value": 161526,
+            "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12542,
+            "raw_value": 12514,
             "share_score": 40.3,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12190,
-            "share_score": 39.1,
+            "raw_value": 12264,
+            "share_score": 39.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -65,20 +65,20 @@
           "weight": 0.35,
           "share_score": 61.6,
           "paper_volume": {
-            "raw_value": 304528,
-            "share_score": 65.0,
+            "raw_value": 303109,
+            "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18595,
+            "raw_value": 18560,
             "share_score": 59.7,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19015,
-            "share_score": 60.9,
+            "raw_value": 18978,
+            "share_score": 60.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 304528
+        "count": 303109
       },
       {
         "country_code": "US",
-        "count": 163746
+        "count": 161526
       },
       {
         "country_code": "DE",
-        "count": 108003
+        "count": 107419
       },
       {
         "country_code": "IN",
-        "count": 106179
+        "count": 104826
       },
       {
         "country_code": "ID",
-        "count": 52446
+        "count": 52146
       },
       {
         "country_code": "GB",
-        "count": 51534
+        "count": 50974
       },
       {
         "country_code": "KR",
-        "count": 35813
+        "count": 35705
       },
       {
         "country_code": "IT",
-        "count": 28653
+        "count": 28410
       },
       {
         "country_code": "JP",
-        "count": 26242
+        "count": 26118
       },
       {
         "country_code": "CA",
-        "count": 25458
+        "count": 25256
       }
     ],
     "volume": {
-      "us": 163746,
-      "china": 304528,
-      "total": 2300017,
+      "us": 161526,
+      "china": 303109,
+      "total": 2282935,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12542,
-      "china": 18595,
-      "total": 48428,
+      "us": 12514,
+      "china": 18560,
+      "total": 48292,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12190,
-      "china": 19015,
-      "total": 46886,
+      "us": 12264,
+      "china": 18978,
+      "total": 46878,
       "data_ok": true
     }
   },
@@ -182,159 +182,150 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4415308990",
-      "title": "Toward a roadmap for climate-relevant robotics research",
+      "id": "https://openalex.org/W7115025248",
+      "title": "Bridge Crack Dataset",
       "authors": [
-        "Alan Papalia",
-        "Charles Dawson",
-        "Laurentiu L. Anton"
-      ],
-      "countries": [
-        "US"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-10",
-      "cited_by_count": 6,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417255491",
-      "title": "Correlated noise mechanisms for differentially private learning: a tutorial on mathematical foundations and practical aspects",
-      "authors": [
-        "Krishna Pillutla",
-        "Jalaj Upadhyay",
-        "Christopher A. Choquette-Choo"
-      ],
-      "countries": [
-        "IN",
-        "US",
-        "AT"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-10",
-      "cited_by_count": 31,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7118790819",
-      "title": "Inter-shot Motion Correction of Segmented 3D-GRASE ASL Perfusion Imaging with Self-Navigation and CAIPI: Data to Reproduce Statistics and Figures",
-      "authors": [
-        "Minhao Hu",
-        "Frederik Lange",
-        "Peter Jezzard"
-      ],
-      "countries": [
-        "GB",
-        "CA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-10",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7155104265",
-      "title": "LatentMimic: Terrain-Adaptive Locomotion via Latent Space Imitation",
-      "authors": [
-        "Zhiquan Wang",
-        "Yunyu Liu",
-        "Dipam Patel"
-      ],
-      "countries": [
-        "US"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-10",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7160956566",
-      "title": "Joint probabilistic inference of galaxy redshifts and rest-frame spectra from photometric fluxes with latent diffusion",
-      "authors": [
-        "Han-Yue Guo",
-        "Martin Eriksen"
+        "Crack Detection Research Team"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-10",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7163031027",
-      "title": "TokTalk: Embodying Audio-LM via Real-Time 3D Facial Animation",
-      "authors": [
-        "Qingcheng Zhao",
-        "Yifang Pan",
-        "Karan Singh"
-      ],
-      "countries": [
-        "CA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-10",
-      "cited_by_count": 3,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7165662180",
-      "title": "Remote sensing and machine learning for porphyry copper exploration targeting in the Chagai magmatic belt, Balochistan, Pakistan",
-      "authors": [
-        "Ijaz Ahmed"
-      ],
-      "countries": [
-        "SA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-10",
+      "published": "2026-12-12",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7201869382",
-      "title": "Fine-tuning small language models for reliable VASP INCAR generation",
+      "id": "https://openalex.org/W7143468883",
+      "title": "Databáze environmentálních dopadů vozidel v závislosti na vstupních parametrech",
       "authors": [
-        "Xinyue Zhang",
-        "Jixiang Li",
-        "Bin Shao"
+        "Jan Pokorný",
+        "Jan Fišer",
+        "Jiří Štefanica"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7163919087",
+      "title": "Drone-Based Visible-Thermal Fusion Image Dataset for Wildlife Species Detection at Baluran National Park, Indonesia",
+      "authors": [
+        "Dede Aulia Rahman",
+        "Toto Haryanto",
+        "Christiawan Eko Saputro"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7237392085",
+      "title": "AI Rebellion: Using Game Zines for C0- Creating AI Systems",
+      "authors": [
+        "Marigo Raftopoulos",
+        "Dina Koutsikouri",
+        "Lena Hylving"
+      ],
+      "countries": [
+        "SE",
+        "NO"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7239741070",
+      "title": "Inteligencia artificial aplicada al descubrimiento de nuevos tratamientos para enfermedades",
+      "authors": [
+        "Manuel Ramón Guamán Caguana",
+        "Eimy Noemy Espinoza Burgos",
+        "Carmina Lilibeth Caldas Rodríguez"
+      ],
+      "countries": [
+        "EC"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7242449837",
+      "title": "Sosialisasi Modul Digital Android Terintegrasi Personalized System for Instruction bagi Guru PJOK Sekolah Dasar",
+      "authors": [
+        "Tania Dewi Lestari",
+        "Diding Fakhrudin",
+        "Kiki Subagja"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7247613682",
+      "title": "The Anatomy of the Internet: A Systematic and Empirical Analysis of Global Internet Architecture, Interdependencies, Centralization, and Resilience",
+      "authors": [
+        "Indrajith Bandara"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7247888503",
+      "title": "The PANAMIC Project : A Platform for Automatic Multimodal Annotations of Face-to-Face Conversational Interactions",
+      "authors": [
+        "Stéphane Rauzy",
+        "Kossi Abotsi",
+        "Auriane Boudin"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249570229",
+      "title": "From Predictive Analytics to Agentic Decision Intelligence: A Governance-Aware Framework for Human–AI Management Systems",
+      "authors": [
+        "Abbas Shekari",
+        "Rajabali Ghasem Pour"
+      ],
+      "countries": [
+        "IR",
+        "IT"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-12",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7250219511",
+      "title": "From experience to data: integration and innovation of AI in acupoint optimization and quantification of acupuncture",
+      "authors": [
+        "Yijun Hu",
+        "Yongjun Chen"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-12-10",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7204192607",
-      "title": "The performance of pre-trained vision transformers for supernova spectral classification using different spectral representations",
-      "authors": [
-        "J. Serrano Bell",
-        "P. Galvez Molina",
-        "V. Contreras Rojas"
-      ],
-      "countries": [
-        "CL",
-        "US"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-10",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7212018426",
-      "title": "Risk-aware generative inpainting for optimized design editing of electric vehicle battery cooling channels",
-      "authors": [
-        "Leekyo Jeong",
-        "Yoon Koo Lee",
-        "Namwoo Kang"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-10",
+      "published": "2026-12-12",
       "cited_by_count": 0,
       "source": "openalex"
     }

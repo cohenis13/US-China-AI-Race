@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-12T22:58:50.704769+00:00",
+  "fetched_at": "2026-12-13T22:42:58.389378+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.3,
           "paper_volume": {
-            "raw_value": 162034,
+            "raw_value": 161748,
             "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12580,
+            "raw_value": 12581,
             "share_score": 40.3,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12325,
+            "raw_value": 12321,
             "share_score": 39.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.7,
           "paper_volume": {
-            "raw_value": 304079,
+            "raw_value": 303068,
             "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18653,
+            "raw_value": 18657,
             "share_score": 59.7,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19090,
+            "raw_value": 19085,
             "share_score": 60.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 304079
+        "count": 303068
       },
       {
         "country_code": "US",
-        "count": 162034
+        "count": 161748
       },
       {
         "country_code": "DE",
-        "count": 107549
+        "count": 107477
       },
       {
         "country_code": "IN",
-        "count": 105134
+        "count": 104358
       },
       {
         "country_code": "ID",
-        "count": 52386
+        "count": 52301
       },
       {
         "country_code": "GB",
-        "count": 51121
+        "count": 51012
       },
       {
         "country_code": "KR",
-        "count": 35974
+        "count": 35939
       },
       {
         "country_code": "IT",
-        "count": 28512
+        "count": 28468
       },
       {
         "country_code": "JP",
-        "count": 26243
+        "count": 26258
       },
       {
         "country_code": "CA",
-        "count": 25327
+        "count": 25275
       }
     ],
     "volume": {
-      "us": 162034,
-      "china": 304079,
-      "total": 2291777,
+      "us": 161748,
+      "china": 303068,
+      "total": 2284222,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12580,
-      "china": 18653,
-      "total": 48537,
+      "us": 12581,
+      "china": 18657,
+      "total": 48576,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12325,
-      "china": 19090,
-      "total": 47114,
+      "us": 12321,
+      "china": 19085,
+      "total": 47093,
       "data_ok": true
     }
   },
@@ -182,153 +182,165 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4415913023",
-      "title": "Auditing and Reducing Group Inequity in Large-Scale Mobility Prediction",
+      "id": "https://openalex.org/W7118892426",
+      "title": "AI Applicability in Law: Opportunities,Limitations, and Governance in a Hybrid Legal Ecosystem",
       "authors": [
-        "Ashwin Kumar",
-        "Hanyu Zhang",
-        "David A. Schweidel"
+        "Anjan Kumar Ojha"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-13",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7139130513",
+      "title": "Making Separation-First Multi-Stream Audio Watermarking Feasible via Joint Training",
+      "authors": [
+        "Houmin SUN",
+        "Zi Qiang Hu",
+        "Linxi Li"
+      ],
+      "countries": [
+        "CN",
+        "US",
+        "GB"
+      ],
+      "primary_country": "Mixed",
+      "published": "2026-12-13",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7154480506",
+      "title": "Thesis Chapter: Conclusion",
+      "authors": [
+        "David Achodo"
       ],
       "countries": [
         "US"
       ],
       "primary_country": "US",
-      "published": "2026-12-12",
+      "published": "2026-12-13",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7115025248",
-      "title": "Bridge Crack Dataset",
+      "id": "https://openalex.org/W7163536839",
+      "title": "ReConFuse: Reconstruction-Error Guided Semantic Fusion for AI-Generated Video Detection",
       "authors": [
-        "Crack Detection Research Team"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7126196788",
-      "title": "Speech meets reading: Orthographic consistency modulates speech sound development in Spanish early readers",
-      "authors": [
-        "Yue Qiu",
-        "Clara D. Martin",
-        "Antje Stoehr"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7143468883",
-      "title": "Databáze environmentálních dopadů vozidel v závislosti na vstupních parametrech",
-      "authors": [
-        "Jan Pokorný",
-        "Jan Fišer",
-        "Jiří Štefanica"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7162545995",
-      "title": "A Deontic Simplicial Logic for Joint Commitments",
-      "authors": [
-        "Giorgio Cignarale",
-        "Hugo Rincon Galeana"
+        "Xiaojing Chen",
+        "Xinyu Lu",
+        "Changtao Miao"
       ],
       "countries": [
-        "AT"
+        "CN"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
+      "primary_country": "China",
+      "published": "2026-12-13",
+      "cited_by_count": 4,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7163919087",
-      "title": "Drone-Based Visible-Thermal Fusion Image Dataset for Wildlife Species Detection at Baluran National Park, Indonesia",
+      "id": "https://openalex.org/W7163997984",
+      "title": "Harness Engineering for Physical AI: Robot Middleware Is the Harness Layer",
       "authors": [
-        "Dede Aulia Rahman",
-        "Toto Haryanto",
-        "Christiawan Eko Saputro"
+        "Sanghoon Lee",
+        "Jiyeong Chae",
+        "Kyung‐Joon Park"
       ],
       "countries": [
-        "ID"
+        "KR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
+      "published": "2026-12-13",
+      "cited_by_count": 11,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7165694714",
-      "title": "THINGS-MEG",
+      "id": "https://openalex.org/W7165684812",
+      "title": "Balancing Performance and Diversity in GRPO Autoregressive Text-to-Image Post-Training",
       "authors": [
-        "Martin N. Hebart",
-        "Oliver Contier",
-        "Lina Teichmann"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-12",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7204679318",
-      "title": "Sensitivity Analysis of Decision Rules in an Agent-Based Agro-Ecological Model",
-      "authors": [
-        "Benjamin Pianet",
-        "Baptiste Lesquoy",
-        "Paul Saves"
+        "Yuanhao Chiang",
+        "Hongbo Duan",
+        "Chunru Yang"
       ],
       "countries": [
-        "FR",
-        "VN"
+        "CN"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7214510148",
-      "title": "Analysis of an AI Based Code Distinguisher",
-      "authors": [
-        "Quentin Lavit",
-        "Julien Seinturier",
-        "Pascal Véron"
-      ],
-      "countries": [
-        "FR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-12",
+      "primary_country": "China",
+      "published": "2026-12-13",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7214902879",
-      "title": "Physics-Informed Multi-agent Coordination for Hospital Patient Flow Optimization",
+      "id": "https://openalex.org/W7165685928",
+      "title": "MoECodec: Image Compression for Joint Human and Machine Perception via Mixture-of-Experts",
       "authors": [
-        "Guoqing Zhang",
-        "Rafik Hadfi",
-        "Takayuki Ito"
+        "Jiancheng Zhao",
+        "Ji Xiang",
+        "Yifan Zhan"
       ],
       "countries": [
         "JP"
       ],
       "primary_country": "Other",
-      "published": "2026-12-12",
+      "published": "2026-12-13",
       "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7170658235",
+      "title": "Investigating Codec-Internal Latent Audio Watermarking for Neural Codec Robustness",
+      "authors": [
+        "Zi Hu",
+        "Houmin SUN",
+        "Linxi Li"
+      ],
+      "countries": [
+        "CN",
+        "US",
+        "GB"
+      ],
+      "primary_country": "Mixed",
+      "published": "2026-12-13",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7203868354",
+      "title": "CamWorldQA: Perceptual Quality Assessment of Camera-Controlled World Video Generation",
+      "authors": [
+        "Yunhe Li",
+        "Likun Wu",
+        "Sijing Wu"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-13",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7220906737",
+      "title": "Efficient Gaussian Splatting Sequence Compression with Standard Video Codecs",
+      "authors": [
+        "Qi Yang",
+        "Shuting Xia",
+        "Le Yang"
+      ],
+      "countries": [
+        "US",
+        "CN",
+        "NZ"
+      ],
+      "primary_country": "Mixed",
+      "published": "2026-12-13",
+      "cited_by_count": 1,
       "source": "openalex"
     }
   ]

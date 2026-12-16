@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-15T03:23:25.317827+00:00",
+  "fetched_at": "2026-12-16T02:52:18.239548+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.1,
+      "composite_score": 47.2,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.4,
+          "share_score": 38.7,
           "paper_volume": {
-            "raw_value": 161568,
-            "share_score": 34.8,
+            "raw_value": 162766,
+            "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 12546,
-            "share_score": 40.3,
+            "raw_value": 13268,
+            "share_score": 40.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12315,
-            "share_score": 39.3,
+            "raw_value": 12581,
+            "share_score": 39.5,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 52.9,
+      "composite_score": 52.8,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.6,
+          "share_score": 61.3,
           "paper_volume": {
-            "raw_value": 302466,
-            "share_score": 65.2,
+            "raw_value": 303084,
+            "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 18620,
-            "share_score": 59.7,
+            "raw_value": 19165,
+            "share_score": 59.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19053,
-            "share_score": 60.7,
+            "raw_value": 19283,
+            "share_score": 60.5,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 302466
+        "count": 303084
       },
       {
         "country_code": "US",
-        "count": 161568
+        "count": 162766
       },
       {
         "country_code": "DE",
-        "count": 107471
+        "count": 107682
       },
       {
         "country_code": "IN",
-        "count": 104161
+        "count": 104307
       },
       {
         "country_code": "ID",
-        "count": 52214
+        "count": 52291
       },
       {
         "country_code": "GB",
-        "count": 50917
+        "count": 51213
       },
       {
         "country_code": "KR",
-        "count": 35909
+        "count": 36080
       },
       {
         "country_code": "IT",
-        "count": 28463
+        "count": 28532
       },
       {
         "country_code": "JP",
-        "count": 26150
+        "count": 26188
       },
       {
         "country_code": "CA",
-        "count": 25244
+        "count": 25339
       }
     ],
     "volume": {
-      "us": 161568,
-      "china": 302466,
-      "total": 2284597,
+      "us": 162766,
+      "china": 303084,
+      "total": 2287908,
       "data_ok": true
     },
     "high_impact": {
-      "us": 12546,
-      "china": 18620,
-      "total": 48432,
+      "us": 13268,
+      "china": 19165,
+      "total": 48540,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12315,
-      "china": 19053,
-      "total": 47002,
+      "us": 12581,
+      "china": 19283,
+      "total": 47133,
       "data_ok": true
     }
   },
@@ -182,156 +182,150 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7130951970",
-      "title": "THE PRECISION APPROACH IN CONTEMPORARY NEUROSURGICAL PRACTICE: A REVIEW",
+      "id": "https://openalex.org/W4417406689",
+      "title": "Sağlık Turizmi Farkındalığında E-Sağlık Okuryazarlığının Yordayıcılığı",
       "authors": [
-        "Yuri G. Annikov",
-        "A.A. Chekhonatskiy",
-        "N. E. Komleva"
+        "Zeynep Gulcin Yildirim",
+        "Eda Gülbetekin",
+        "Abdurrahim Eyüp Canbaloğlu"
       ],
       "countries": [
-        "RU"
+        "TR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-15",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7140289579",
-      "title": "Инфраструктурные и морбидные факторы заболеваемости и смертности от СОVID-19 в Российской Федерации в 2020—2023 годах",
+      "id": "https://openalex.org/W7225255343",
+      "title": "Adaptive Semantic Prediction in Dynamic Linguistic Environments: Computational-Neural Insights From Hierarchical Bayesian Inference",
       "authors": [
-        "Guzel Nikolaevna Ershova"
+        "Meihua Zhao",
+        "Yifan Li",
+        "Xuemei Chen"
       ],
       "countries": [
-        "RU"
+        "CN",
+        "US"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
+      "primary_country": "Mixed",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7140307525",
-      "title": "Корреляционно-регрессионные модели как инструмент формирования проектного поля на этапах фармацевтической разработки",
+      "id": "https://openalex.org/W7225316835",
+      "title": "The Importance of Prostate MR Image Quality",
       "authors": [
-        "Alexandra M. Kulikova",
-        "G.E. Brkich",
-        "Андрей Олегович Кузнецов"
+        "Linda C.P. Thijssen"
       ],
-      "countries": [
-        "RU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7153971868",
-      "title": "Automation of engineering calculations in an information and analytical training system for technosphere safety specialists",
+      "id": "https://openalex.org/W7237310747",
+      "title": "Learning to Rank Human Preferences from Eye-Tracking Data",
       "authors": [
-        "Elena Nikolaevna Trofimets",
-        "Tatiana A. Selemeneva"
+        "Arion Haxhui",
+        "Denis Pallez",
+        "Teresa Colombi"
       ],
       "countries": [
-        "RU"
+        "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-15",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7154066763",
-      "title": "Factors Influencing the Formation of Augmented Reality Systems",
+      "id": "https://openalex.org/W7239638000",
+      "title": "Assessment of Collision-Related Risks in Collaborative Robotics through Modeling and Machine Learning",
       "authors": [
-        "Larisa Vladimirovna Kruglova",
-        "Fafa K. Ceesay",
-        "Rokhaya Samb"
+        "Alessio Caneschi"
       ],
       "countries": [
-        "RU"
+        "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-12-15",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7154487174",
-      "title": "Pan-viral MPRA (vertebrate viruses, PAP dependency screening)",
+      "id": "https://openalex.org/W7240085561",
+      "title": "MODELOS DE GESTÃO BASEADOS EM INDICADORES DE DESEMPENHO EM UNIDADES DE TERAPIA INTENSIVA: REVISÃO INTEGRATIVA DA LITERATURA",
       "authors": [
-        "Jenny J. Seo",
-        "Vic Narry Kim",
-        "Chemin Lee"
+        "Andrade Pereira Camila"
       ],
-      "countries": [
-        "KR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7155354735",
-      "title": "THE FRACTAL CYBERNETIC ARCHITECTURE OF THE REGIONAL ANTI-NARCOTIC STRATEGY BASED ON MODEL ORIENTED SYSTEMIC ENGINEERING AS A TOOL OF INTERSECTORAL ADAPTIVE MANAGEMENT",
+      "id": "https://openalex.org/W7242349243",
+      "title": "Multi-objectieve optimalisatie van productieprocessen via grafische causale modellen onder onzekerheid",
       "authors": [
-        "Ахохова Азис Владимировна",
-        "V. V. Lyutsko",
-        "M. K. Tkhagapsoeva"
+        "Arne De Temmerman"
       ],
-      "countries": [
-        "RU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7160258767",
-      "title": "AI-assisted academic writing: Balancing linguistic enhancement with legal and ethical oversight",
-      "authors": [
-        "Radoslav Baltezarević",
-        "Lazar V. Stošić",
-        "Olga B. Mikhailova"
-      ],
-      "countries": [
-        "RS",
-        "RU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
-      "cited_by_count": 7,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7160319599",
-      "title": "Review of Andrea Musumeci. 2025. Rethinking Translators: Constraints, Affordances, Postures. Singapore: Springer Nature. 266 p",
-      "authors": [
-        "Yuxuan Wang"
-      ],
-      "countries": [
-        "MO"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-15",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7167232076",
-      "title": "Mediatization of Personal Memories Using Generative Photorealistic Images",
+      "id": "https://openalex.org/W7249452280",
+      "title": "Metaheuristic Methods for Chemical Reactor Design and Process Optimization A Methodological Perspective",
       "authors": [
-        "Stanislav V. Milovidov"
+        "Trayambak Rai",
+        "Kuan Mo"
       ],
       "countries": [
-        "RU"
+        "IN",
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-16",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249801181",
+      "title": "Calibrated Human–Generative AI Decision Intelligence: A Governance-Aware Framework for Managerial Analytics",
+      "authors": [
+        "Mohammadtaghi Azimi",
+        "Seyedeh Elnaz Mirazimzadeh"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-16",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249846760",
+      "title": "Replay-Based Continual Learning on Sequential Digit Tasks: Buffer Size, Task Similarity, and the Effect of Interleaving",
+      "authors": [
+        "Anna L. Marchetti",
+        "Jan H. Novak",
+        "Hiroshi Tanabe"
+      ],
+      "countries": [
+        "IT",
+        "CZ",
+        "JP"
       ],
       "primary_country": "Other",
-      "published": "2026-12-15",
+      "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     }

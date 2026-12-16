@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-16T02:52:18.239548+00:00",
+  "fetched_at": "2026-12-16T17:51:21.449377+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.2,
+      "composite_score": 47.1,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.7,
+          "share_score": 38.5,
           "paper_volume": {
-            "raw_value": 162766,
-            "share_score": 34.9,
+            "raw_value": 163103,
+            "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13268,
-            "share_score": 40.9,
+            "raw_value": 13244,
+            "share_score": 40.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12581,
-            "share_score": 39.5,
+            "raw_value": 12585,
+            "share_score": 39.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 52.8,
+      "composite_score": 52.9,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.3,
+          "share_score": 61.5,
           "paper_volume": {
-            "raw_value": 303084,
-            "share_score": 65.1,
+            "raw_value": 304984,
+            "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19165,
-            "share_score": 59.1,
+            "raw_value": 19220,
+            "share_score": 59.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19283,
-            "share_score": 60.5,
+            "raw_value": 19402,
+            "share_score": 60.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,67 +120,107 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 303084
+        "count": 304984
       },
       {
         "country_code": "US",
-        "count": 162766
+        "count": 163103
       },
       {
         "country_code": "DE",
-        "count": 107682
+        "count": 108036
       },
       {
         "country_code": "IN",
-        "count": 104307
+        "count": 104723
       },
       {
         "country_code": "ID",
-        "count": 52291
+        "count": 52473
       },
       {
         "country_code": "GB",
-        "count": 51213
+        "count": 51444
       },
       {
         "country_code": "KR",
-        "count": 36080
+        "count": 36246
       },
       {
         "country_code": "IT",
-        "count": 28532
+        "count": 28643
       },
       {
         "country_code": "JP",
-        "count": 26188
+        "count": 26304
       },
       {
         "country_code": "CA",
-        "count": 25339
+        "count": 25415
       }
     ],
     "volume": {
-      "us": 162766,
-      "china": 303084,
-      "total": 2287908,
+      "us": 163103,
+      "china": 304984,
+      "total": 2298824,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13268,
-      "china": 19165,
-      "total": 48540,
+      "us": 13244,
+      "china": 19220,
+      "total": 48773,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12581,
-      "china": 19283,
-      "total": 47133,
+      "us": 12585,
+      "china": 19402,
+      "total": 47481,
       "data_ok": true
     }
   },
   "manual_data_snapshot": "2026-04-16",
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
+    {
+      "id": "https://openalex.org/W4205191117",
+      "title": "Synfacts",
+      "authors": [],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-16",
+      "cited_by_count": 2,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4415087065",
+      "title": "Evolutionary dynamics of memory-based strategies in repeated and structured social interactions",
+      "authors": [
+        "Ketian Sun",
+        "Qi Su",
+        "Long Wang"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-16",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4417119437",
+      "title": "Interpretable Depression Detection from Social Media Text Using LLM-Derived Embeddings",
+      "authors": [
+        "Samuel Kim",
+        "Oghenemaro Imieye",
+        "Yunting Yin"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-16",
+      "cited_by_count": 17,
+      "source": "openalex"
+    },
     {
       "id": "https://openalex.org/W4417406689",
       "title": "Sağlık Turizmi Farkındalığında E-Sağlık Okuryazarlığının Yordayıcılığı",
@@ -198,97 +238,14 @@
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7225255343",
-      "title": "Adaptive Semantic Prediction in Dynamic Linguistic Environments: Computational-Neural Insights From Hierarchical Bayesian Inference",
+      "id": "https://openalex.org/W7128154375",
+      "title": "Simulating U.S. Presidents for a Friendly Chat: Applying Generative AI to Study Political History",
       "authors": [
-        "Meihua Zhao",
-        "Yifan Li",
-        "Xuemei Chen"
+        "Sami R. Nour",
+        "Navid Ghaffarzadegan",
+        "Asmeret Naugle"
       ],
       "countries": [
-        "CN",
-        "US"
-      ],
-      "primary_country": "Mixed",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225316835",
-      "title": "The Importance of Prostate MR Image Quality",
-      "authors": [
-        "Linda C.P. Thijssen"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7237310747",
-      "title": "Learning to Rank Human Preferences from Eye-Tracking Data",
-      "authors": [
-        "Arion Haxhui",
-        "Denis Pallez",
-        "Teresa Colombi"
-      ],
-      "countries": [
-        "FR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7239638000",
-      "title": "Assessment of Collision-Related Risks in Collaborative Robotics through Modeling and Machine Learning",
-      "authors": [
-        "Alessio Caneschi"
-      ],
-      "countries": [
-        "IT"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7240085561",
-      "title": "MODELOS DE GESTÃO BASEADOS EM INDICADORES DE DESEMPENHO EM UNIDADES DE TERAPIA INTENSIVA: REVISÃO INTEGRATIVA DA LITERATURA",
-      "authors": [
-        "Andrade Pereira Camila"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7242349243",
-      "title": "Multi-objectieve optimalisatie van productieprocessen via grafische causale modellen onder onzekerheid",
-      "authors": [
-        "Arne De Temmerman"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7249452280",
-      "title": "Metaheuristic Methods for Chemical Reactor Design and Process Optimization A Methodological Perspective",
-      "authors": [
-        "Trayambak Rai",
-        "Kuan Mo"
-      ],
-      "countries": [
-        "IN",
         "US"
       ],
       "primary_country": "US",
@@ -297,32 +254,78 @@
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7249801181",
-      "title": "Calibrated Human–Generative AI Decision Intelligence: A Governance-Aware Framework for Managerial Analytics",
+      "id": "https://openalex.org/W7130480500",
+      "title": "Developing AI Agents with Simulated Data Why, What, and How?",
       "authors": [
-        "Mohammadtaghi Azimi",
-        "Seyedeh Elnaz Mirazimzadeh"
+        "Xiaoran Liu",
+        "István Dávid"
       ],
       "countries": [
-        "CN"
+        "CA"
       ],
-      "primary_country": "China",
+      "primary_country": "Other",
+      "published": "2026-12-16",
+      "cited_by_count": 2,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7131413368",
+      "title": "Artificial Intelligence for Modeling and Simulation in Digital Twins",
+      "authors": [
+        "Philipp Zech",
+        "István Dávid"
+      ],
+      "countries": [
+        "AT",
+        "CA"
+      ],
+      "primary_country": "Other",
       "published": "2026-12-16",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7249846760",
-      "title": "Replay-Based Continual Learning on Sequential Digit Tasks: Buffer Size, Task Similarity, and the Effect of Interleaving",
+      "id": "https://openalex.org/W7172404609",
+      "title": "Artificial Intelligence and Modeling and Simulation: An Overview",
       "authors": [
-        "Anna L. Marchetti",
-        "Jan H. Novak",
-        "Hiroshi Tanabe"
+        "Niclas Feldkamp",
+        "Philippe J. Giabbanelli",
+        "István Dávid"
       ],
       "countries": [
-        "IT",
-        "CZ",
-        "JP"
+        "DE",
+        "US",
+        "CA"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-16",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7214174792",
+      "title": "When does feature engineering matter? A multi-algorithm, multi-site comparison of sentinel-2 classifiers for coastal and mangrove mapping in the Persian Gulf",
+      "authors": [
+        "Keivan Kabiri"
+      ],
+      "countries": [
+        "IR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-16",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7222440078",
+      "title": "From pixels to prevention: Can artificial intelligence transform the endoscopic management of colorectal neoplasia?",
+      "authors": [
+        "Muhammad Abdul Haseeb Khan",
+        "Abdullah Saeed",
+        "Hafiz Hanzala Tufail"
+      ],
+      "countries": [
+        "PK"
       ],
       "primary_country": "Other",
       "published": "2026-12-16",

@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-16T17:51:21.449377+00:00",
+  "fetched_at": "2026-12-17T14:04:18.375878+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.5,
           "paper_volume": {
-            "raw_value": 163103,
+            "raw_value": 163512,
             "share_score": 34.8,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13244,
+            "raw_value": 13308,
             "share_score": 40.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12585,
+            "raw_value": 12644,
             "share_score": 39.3,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.5,
           "paper_volume": {
-            "raw_value": 304984,
+            "raw_value": 305695,
             "share_score": 65.2,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19220,
+            "raw_value": 19340,
             "share_score": 59.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19402,
+            "raw_value": 19518,
             "share_score": 60.7,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 304984
+        "count": 305695
       },
       {
         "country_code": "US",
-        "count": 163103
+        "count": 163512
       },
       {
         "country_code": "DE",
-        "count": 108036
+        "count": 108166
       },
       {
         "country_code": "IN",
-        "count": 104723
+        "count": 105110
       },
       {
         "country_code": "ID",
-        "count": 52473
+        "count": 52529
       },
       {
         "country_code": "GB",
-        "count": 51444
+        "count": 51596
       },
       {
         "country_code": "KR",
-        "count": 36246
+        "count": 36334
       },
       {
         "country_code": "IT",
-        "count": 28643
+        "count": 28701
       },
       {
         "country_code": "JP",
-        "count": 26304
+        "count": 26372
       },
       {
         "country_code": "CA",
-        "count": 25415
+        "count": 25496
       }
     ],
     "volume": {
-      "us": 163103,
-      "china": 304984,
-      "total": 2298824,
+      "us": 163512,
+      "china": 305695,
+      "total": 2305266,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13244,
-      "china": 19220,
-      "total": 48773,
+      "us": 13308,
+      "china": 19340,
+      "total": 49012,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12585,
-      "china": 19402,
-      "total": 47481,
+      "us": 12644,
+      "china": 19518,
+      "total": 47695,
       "data_ok": true
     }
   },
@@ -187,148 +187,132 @@
       "authors": [],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-16",
+      "published": "2026-12-17",
       "cited_by_count": 2,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4415087065",
-      "title": "Evolutionary dynamics of memory-based strategies in repeated and structured social interactions",
+      "id": "https://openalex.org/W7163986225",
+      "title": "Sensor Fusion Integrity for Automated Parking: Cross-domain Clock Synchronization Between Ultrasonic and Vision Systems",
       "authors": [
-        "Ketian Sun",
-        "Qi Su",
-        "Long Wang"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-16",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417119437",
-      "title": "Interpretable Depression Detection from Social Media Text Using LLM-Derived Embeddings",
-      "authors": [
-        "Samuel Kim",
-        "Oghenemaro Imieye",
-        "Yunting Yin"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-16",
-      "cited_by_count": 17,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417406689",
-      "title": "Sağlık Turizmi Farkındalığında E-Sağlık Okuryazarlığının Yordayıcılığı",
-      "authors": [
-        "Zeynep Gulcin Yildirim",
-        "Eda Gülbetekin",
-        "Abdurrahim Eyüp Canbaloğlu"
-      ],
-      "countries": [
-        "TR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-16",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7128154375",
-      "title": "Simulating U.S. Presidents for a Friendly Chat: Applying Generative AI to Study Political History",
-      "authors": [
-        "Sami R. Nour",
-        "Navid Ghaffarzadegan",
-        "Asmeret Naugle"
+        "Ahsanul Karim"
       ],
       "countries": [
         "US"
       ],
       "primary_country": "US",
-      "published": "2026-12-16",
+      "published": "2026-12-17",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7130480500",
-      "title": "Developing AI Agents with Simulated Data Why, What, and How?",
+      "id": "https://openalex.org/W7212052367",
+      "title": "de Almeida–Thouless Stability and Replica Symmetry Breaking in a Hybrid Watermarking Model with Image and Message Decoding",
       "authors": [
-        "Xiaoran Liu",
-        "István Dávid"
+        "Tatsuya Uezu",
+        "Kao Hayashi",
+        "Masaki Kawamura"
       ],
       "countries": [
-        "CA"
+        "JP"
       ],
       "primary_country": "Other",
-      "published": "2026-12-16",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7131413368",
-      "title": "Artificial Intelligence for Modeling and Simulation in Digital Twins",
-      "authors": [
-        "Philipp Zech",
-        "István Dávid"
-      ],
-      "countries": [
-        "AT",
-        "CA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-16",
+      "published": "2026-12-17",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7172404609",
-      "title": "Artificial Intelligence and Modeling and Simulation: An Overview",
+      "id": "https://openalex.org/W7214026348",
+      "title": "\"SciRAP in vitro tool version 2.1.\" adapted to the context of in vitro pathogen–host interaction studies.",
       "authors": [
-        "Niclas Feldkamp",
-        "Philippe J. Giabbanelli",
-        "István Dávid"
+        "Adriany Lucas dos Santos",
+        "Jayne Araújo da Silva",
+        "Julia Andrade"
       ],
       "countries": [
-        "DE",
-        "US",
-        "CA"
+        "BR"
       ],
-      "primary_country": "US",
-      "published": "2026-12-16",
+      "primary_country": "Other",
+      "published": "2026-12-17",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7214174792",
-      "title": "When does feature engineering matter? A multi-algorithm, multi-site comparison of sentinel-2 classifiers for coastal and mangrove mapping in the Persian Gulf",
+      "id": "https://openalex.org/W7223216229",
+      "title": "The Scribes and Correctors of Codex Vaticanus: A Study on the Codicology, Paleography, and Text of ›Vaticanus graecus 1209‹",
       "authors": [
-        "Keivan Kabiri"
+        "Jesse R. Grenz"
       ],
-      "countries": [
-        "IR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-16",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-17",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7222440078",
-      "title": "From pixels to prevention: Can artificial intelligence transform the endoscopic management of colorectal neoplasia?",
+      "id": "https://openalex.org/W7236830588",
+      "title": "Smart ShuffleLink: A Spark-Driven Architecture for Cyber Attack Detection and Mitigation Under Big Data Environment",
       "authors": [
-        "Muhammad Abdul Haseeb Khan",
-        "Abdullah Saeed",
-        "Hafiz Hanzala Tufail"
+        "Mantri Pavan Kalyan",
+        "Sadhu Radha Krishna"
       ],
       "countries": [
-        "PK"
+        "IN"
       ],
       "primary_country": "Other",
-      "published": "2026-12-16",
+      "published": "2026-12-17",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7240129076",
+      "title": "Stochastic Processes in Dynamic Environments : Epidemics on Graphs and Regime Switching",
+      "authors": [
+        "Samuel Modée"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-17",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7240333714",
+      "title": "Kültür Üretken Yapay Zeka Kabulünü Şekillendiriyor mu? Öğretmen Adayları Üzerine Yapısal Bir İnceleme",
+      "authors": [
+        "Ayşe Aktaş",
+        "Seyhan Eryılmaz Toksoy"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-17",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7241941062",
+      "title": "Designing inclusive first‑year engineering assessment with generative AI to support student transition and learning",
+      "authors": [
+        "Lam Nguyen",
+        "Hadi Khabbaz",
+        "Behzad Fatahi"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-17",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7241942817",
+      "title": "Evaluating AI literacy interventions in an introductory programming course: Changes in students' self-reported AI understanding and GenAI interaction",
+      "authors": [
+        "Junrui Kang",
+        "Mary Lou Maher"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-17",
       "cited_by_count": 0,
       "source": "openalex"
     }

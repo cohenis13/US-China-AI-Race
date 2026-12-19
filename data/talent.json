@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-18T13:43:10.172098+00:00",
+  "fetched_at": "2026-12-19T13:01:06.178149+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.1,
+      "composite_score": 47.2,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.6,
+          "share_score": 38.9,
           "paper_volume": {
-            "raw_value": 163718,
+            "raw_value": 164081,
             "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13324,
-            "share_score": 40.8,
+            "raw_value": 13714,
+            "share_score": 41.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 12650,
-            "share_score": 39.3,
+            "raw_value": 13138,
+            "share_score": 39.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 52.9,
+      "composite_score": 52.8,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.4,
+          "share_score": 61.1,
           "paper_volume": {
-            "raw_value": 305926,
+            "raw_value": 306554,
             "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19348,
-            "share_score": 59.2,
+            "raw_value": 19639,
+            "share_score": 58.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19516,
-            "share_score": 60.7,
+            "raw_value": 19855,
+            "share_score": 60.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 305926
+        "count": 306554
       },
       {
         "country_code": "US",
-        "count": 163718
+        "count": 164081
       },
       {
         "country_code": "DE",
-        "count": 108221
+        "count": 108313
       },
       {
         "country_code": "IN",
-        "count": 106185
+        "count": 106034
       },
       {
         "country_code": "ID",
-        "count": 52515
+        "count": 52529
       },
       {
         "country_code": "GB",
-        "count": 51603
+        "count": 51688
       },
       {
         "country_code": "KR",
-        "count": 36550
+        "count": 36636
       },
       {
         "country_code": "IT",
-        "count": 28774
+        "count": 28808
       },
       {
         "country_code": "JP",
-        "count": 26707
+        "count": 26738
       },
       {
         "country_code": "CA",
-        "count": 25534
+        "count": 25643
       }
     ],
     "volume": {
-      "us": 163718,
-      "china": 305926,
-      "total": 2309344,
+      "us": 164081,
+      "china": 306554,
+      "total": 2317212,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13324,
-      "china": 19348,
-      "total": 49060,
+      "us": 13714,
+      "china": 19639,
+      "total": 50515,
       "data_ok": true
     },
     "top_cited": {
-      "us": 12650,
-      "china": 19516,
-      "total": 47721,
+      "us": 13138,
+      "china": 19855,
+      "total": 49448,
       "data_ok": true
     }
   },
@@ -182,159 +182,156 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4414787321",
-      "title": "Polarity Detection of Sustainable Development Goals in News Text",
+      "id": "https://openalex.org/W4415275899",
+      "title": "Real-time knee angle prediction using EMG and kinematic data with an attention-based CNN-LSTM network and transfer learning across multiple datasets",
       "authors": [
-        "Andrea Cadeddu",
-        "Alessandro Chessa",
-        "Vincenzo De Leo"
+        "Mojtaba Mollahossein",
+        "Gholamreza Vossoughi",
+        "Mohammad Hossein Rohban"
       ],
-      "countries": [
-        "IT",
-        "GB"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-18",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7130536286",
-      "title": "KD4MT: A Survey of Knowledge Distillation for Machine Translation",
-      "authors": [
-        "Ona de Gibert",
-        "Joseph Attieh",
-        "Timothee Mickus"
-      ],
-      "countries": [
-        "FI",
-        "NO"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-18",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-19",
       "cited_by_count": 2,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7130820614",
-      "title": "Vision-and-Speech-Guided Robotic Arm Collaboration via Large Models for Smart Industrial Environments",
+      "id": "https://openalex.org/W7213261763",
+      "title": "Symptom network and directed acyclic graph of traditional Chinese medicine body constitution and depression: A cross-sectional study",
       "authors": [
-        "Haodong Luo",
-        "Mingshan Xie",
-        "Wei Zhang"
+        "Liang-Liang Huang",
+        "Zhi-Shan Wang",
+        "Haoran Liu"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7151568252",
-      "title": "A context-aware single-cell proteomics analysis pipeline",
+      "id": "https://openalex.org/W7213875323",
+      "title": "Dataset for Acetylation-Related Three-Gene Signature in Schizophrenia: Integrative Transcriptomics, Machine Learning Diagnosis, and Immune Associations",
       "authors": [
-        "Carla Salomo-Coll",
-        "Agata N Makar",
-        "Alejandro J. Brenes"
+        "Jianyong Di"
       ],
-      "countries": [
-        "GB"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-18",
-      "cited_by_count": 2,
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-19",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7170176694",
-      "title": "MTA-Net for predicting grain-size composition distributions from sedimentary simulation experiment images by integrating multiscale texture features",
+      "id": "https://openalex.org/W7220918939",
+      "title": "Research trends in the field of artificial intelligence and attention-deficit/hyperactivity disorder: A bibliometric analysis",
       "authors": [
-        "Yanlin Shao",
-        "Jiaxuan Wang",
-        "Wei Wei"
+        "Yong Liao",
+        "San-Jin Zeng",
+        "Cheng-Gui Xu"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7213352540",
-      "title": "A novel square-expansion labeling method for arctic sea fog detection from satellite imagery",
+      "id": "https://openalex.org/W7225888377",
+      "title": "Constraint Based Diagnosis and Recovery Assessment for Interconnected Chemical Processes",
       "authors": [
-        "Ruyun Niu",
-        "Jörg Bendix",
-        "Yuqin Fu"
+        "Marzieh Lamtar Gholipoor",
+        "Haruna Mavakumba Kefas",
+        "Wolfgang H. Müller"
       ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-18",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7213953557",
-      "title": "Study on 3D motion tracking of bubbles with a single field of view",
-      "authors": [
-        "Chunkai Zhang",
-        "Xin Yang",
-        "Zhaokang Lei"
+      "countries": [
+        "IR",
+        "NG",
+        "DE"
       ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-18",
+      "primary_country": "Other",
+      "published": "2026-12-19",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7214907197",
-      "title": "Temporal shifts in human perception of automated vehicles",
+      "id": "https://openalex.org/W7242589115",
+      "title": "Preliminary Validation of Spatial Reasoning and Mathematical Representation Instruments in Primary School Solid Geometry",
       "authors": [
-        "Peidong Mei",
-        "Yueying Chu",
-        "Cai Yunhao"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-18",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225871151",
-      "title": "Penerapan Algoritma C4.5 untuk Prediksi Keberlanjutan dan Risiko Ketidaklayakan Beasiswa Berbasis Data Akademik Mahasiswa",
-      "authors": [
-        "Siti Chodijah",
-        "Ishak Husin",
-        "Widiyawati Widiyawati"
+        "Semi Syaina Amanda",
+        "Zetra Hainul Putra",
+        "Neni Hermita"
       ],
       "countries": [
         "ID"
       ],
       "primary_country": "Other",
-      "published": "2026-12-18",
+      "published": "2026-12-19",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7225871196",
-      "title": "Sistem Presensi Pengenalan Wajah Berbasis Web Menggunakan Algoritma MTCNN dan FaceNet",
+      "id": "https://openalex.org/W7249389627",
+      "title": "Development of AI-Assisted Academic Ability Test Platform to AnalyzeJunior High Students' Mathematics Abilities",
       "authors": [
-        "Pascal Aimar Fawwaz",
-        "Gilang Saputra",
-        "Andra Fishabegti"
+        "Firerza Praditya Perdana",
+        "Tomi Listiawan",
+        "Cindy Ivanda Amelia"
       ],
       "countries": [
         "ID"
       ],
       "primary_country": "Other",
-      "published": "2026-12-18",
-      "cited_by_count": 1,
+      "published": "2026-12-19",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249557103",
+      "title": "The Effect of Contextualized Deep Learning Using Komering Traditional Houses on Students’ Mathematical Critical Thinking Skills",
+      "authors": [
+        "Marcella Optavia Astuti",
+        "E.I Pusta Siligar"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-19",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249750319",
+      "title": "Students’ Mathematical Concept Understanding in Composite Functions Viewed through Self-Confidence",
+      "authors": [
+        "Ghefira Tasfiah Zahra",
+        "Turmudi",
+        "Tia Purniati"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-19",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7249786114",
+      "title": "Students’ Mathematical Creative Thinking in Eco-Green Contextualized Solid Geometry Using Augmented Reality",
+      "authors": [
+        "Adellia Tri Rahayu",
+        "Elsa Susanti",
+        "Nyimas Aisyah"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-19",
+      "cited_by_count": 0,
       "source": "openalex"
     }
   ]

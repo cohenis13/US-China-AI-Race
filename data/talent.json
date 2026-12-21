@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-20T13:07:38.053517+00:00",
+  "fetched_at": "2026-12-21T16:44:34.921682+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.9,
           "paper_volume": {
-            "raw_value": 164356,
+            "raw_value": 164473,
             "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13774,
+            "raw_value": 13775,
             "share_score": 41.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13261,
+            "raw_value": 13276,
             "share_score": 39.9,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.1,
           "paper_volume": {
-            "raw_value": 306247,
+            "raw_value": 306412,
             "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19722,
+            "raw_value": 19738,
             "share_score": 58.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 19969,
+            "raw_value": 19975,
             "share_score": 60.1,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 306247
+        "count": 306412
       },
       {
         "country_code": "US",
-        "count": 164356
+        "count": 164473
       },
       {
         "country_code": "DE",
-        "count": 108360
+        "count": 108410
       },
       {
         "country_code": "IN",
-        "count": 105440
+        "count": 105080
       },
       {
         "country_code": "ID",
-        "count": 52597
+        "count": 52547
       },
       {
         "country_code": "GB",
-        "count": 51735
+        "count": 51779
       },
       {
         "country_code": "KR",
-        "count": 36661
+        "count": 36745
       },
       {
         "country_code": "IT",
-        "count": 28808
+        "count": 28824
       },
       {
         "country_code": "JP",
-        "count": 26768
+        "count": 26770
       },
       {
         "country_code": "CA",
-        "count": 25678
+        "count": 25694
       }
     ],
     "volume": {
-      "us": 164356,
-      "china": 306247,
-      "total": 2318049,
+      "us": 164473,
+      "china": 306412,
+      "total": 2319807,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13774,
-      "china": 19722,
-      "total": 50689,
+      "us": 13775,
+      "china": 19738,
+      "total": 50693,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13261,
-      "china": 19969,
-      "total": 49703,
+      "us": 13276,
+      "china": 19975,
+      "total": 49688,
       "data_ok": true
     }
   },
@@ -182,146 +182,161 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7108643818",
-      "title": "Seismic Navigation Shot Logs from the Chain Transform Fault, acquired during Langseth cruise MGL2411 (2024)",
+      "id": "https://openalex.org/W4415182636",
+      "title": "A dual-channel deep learning model for rapid diagnosis and Gleason grading of prostate cancer",
       "authors": [
-        "Lizarralde, Dan"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-20",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7108647523",
-      "title": "Processed Seismic Navigation Data (P1 format) from the Chain Transform Fault, acquired during Langseth cruise MGL2411 (2024)",
-      "authors": [
-        "Lizarralde, Dan"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-20",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7127092944",
-      "title": "Rotary Angle Detection Using Circular Scan Method (CircS): Principle and Experimental Validation",
-      "authors": [
-        "Kazuteru TOBITA",
-        "Naoyuki Takahashi",
-        "Tsukasa Watanabe"
+        "Liang Huang",
+        "Shusuan Jiang",
+        "Zhirui Fan"
       ],
       "countries": [
-        "JP"
+        "CN"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-20",
+      "primary_country": "China",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7132545847",
-      "title": "Passive Self-Stabilizing Electromagnetic Docking for Microsatellites",
+      "id": "https://openalex.org/W7140191615",
+      "title": "Finite-size signatures of many-body mobility edges in one dimension from efficient and interpretable feature-based learning with Kolmogorov-Arnold networks",
       "authors": [
-        "Katsunori Sano",
-        "Yuto HARA",
-        "Katsuyoshi Tsujita"
+        "Siqi Dai",
+        "Tian-Cheng Yi",
+        "Xingbo Wei"
       ],
       "countries": [
-        "JP"
+        "CN"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-20",
+      "primary_country": "China",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7161458591",
-      "title": "Robust Skill Execution for Autonomous Robots",
+      "id": "https://openalex.org/W7154166448",
+      "title": "Patterns of partial ellipsis in Dutch right dislocation",
       "authors": [
-        "Pierre Malafosse",
-        "Alexandre Albore",
-        "David Doose"
+        "Peter Ackema",
+        "Ad Neeleman"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-21",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7159036332",
+      "title": "Euclid. XII. Refining input galaxy shape distributions for shear calibration simulations",
+      "authors": [
+        "H. Jansen",
+        "Nicolas Martinet",
+        "Sebastian Grandis"
+      ],
+      "countries": [
+        "AT",
+        "FR",
+        "NL",
+        "US",
+        "GB",
+        "ES",
+        "IT",
+        "DE",
+        "CH",
+        "NO",
+        "DK",
+        "FI"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-21",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7160299825",
+      "title": "Elliptical why not",
+      "authors": [
+        "Richard E. Stockwell"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-21",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7163293884",
+      "title": "Human and artificial intelligence: fear, functional subjecthood and the Charter of Symbiosis",
+      "authors": [
+        "Rossen Koutelov"
+      ],
+      "countries": [
+        "BG"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-21",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7163909882",
+      "title": "Grammaticalizing inclusivity: French gender-inclusive repetitions",
+      "authors": [
+        "Heather Burnett",
+        "Caterina Donati",
+        "Marie Flesch"
       ],
       "countries": [
         "FR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-20",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7163149196",
-      "title": "Artificial intelligence in medical education: Conceptual framework for competency, diligence, directions, and phased practical curriculum development",
+      "id": "https://openalex.org/W7204220081",
+      "title": "PRECISION AGRICULTURE ANALYTICS USING UAV MULTISPECTRAL IMAGING AND MACHINE LEARNING FOR CROP STRESS DETECTION AND YIELD OPTIMIZATION MODELS",
       "authors": [
-        "Sunil Jain",
-        "Prem Kamal Jain",
-        "Vishal Marwaha"
+        "Adedayo Oluwaseyi Alawode"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-20",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7164334908",
-      "title": "Estrategias de procesamiento léxico en la traducción de neologismos en “Jabberwocky”",
+      "id": "https://openalex.org/W7224117187",
+      "title": "Useful and Hidden Screen Industries Select Bibliography",
       "authors": [
-        "Alicia Silvestre Miralles"
+        "Zoe J Viney Burgess"
       ],
       "countries": [
-        "ES"
+        "GB"
       ],
       "primary_country": "Other",
-      "published": "2026-12-20",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7164418386",
-      "title": "Revisión de las investigaciones clave sobre análisis de errores relacionados con el uso del artículo en la interlengua de estudiantes de español L2 hablantes de lenguas eslavas y bálticas (1991-2025)",
+      "id": "https://openalex.org/W7225747886",
+      "title": "Hidden in Plain Sight – How Innovation in Screen and Performance Technologies Enabled ABBA VOYAGE to Transform Live Experience and Act as an Exemplar of a New Creative Experience Economy",
       "authors": [
-        "Alicia San Mateo Valdehíta",
-        "Kazuko Yonekawa"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-20",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7165570424",
-      "title": "Retromode imaging for quantitative mapping and phenotypic characterization of subretinal Drusenoid deposits in age-related macular degeneration: A multimodal methodological study",
-      "authors": [
-        "Ramesh Venkatesh",
-        "Prathiba Hande",
-        "Vighnesh Shetty"
+        "Andrew Chitty",
+        "Lora Markova"
       ],
       "countries": [
-        "IN"
+        "GB"
       ],
       "primary_country": "Other",
-      "published": "2026-12-20",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7167053669",
-      "title": "Practical Range Refinement Types with Inference",
-      "authors": [
-        "Valentin Aebi",
-        "Carlo Alberto Furia"
-      ],
-      "countries": [
-        "CH"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-20",
+      "published": "2026-12-21",
       "cited_by_count": 0,
       "source": "openalex"
     }

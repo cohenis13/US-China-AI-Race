@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-22T14:52:18.770382+00:00",
+  "fetched_at": "2026-12-23T14:43:47.332562+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.9,
           "paper_volume": {
-            "raw_value": 166063,
-            "share_score": 35.1,
+            "raw_value": 165760,
+            "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13787,
+            "raw_value": 13856,
             "share_score": 41.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13325,
+            "raw_value": 13399,
             "share_score": 39.9,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.1,
           "paper_volume": {
-            "raw_value": 307687,
-            "share_score": 64.9,
+            "raw_value": 308614,
+            "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19782,
+            "raw_value": 19824,
             "share_score": 58.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20048,
+            "raw_value": 20158,
             "share_score": 60.1,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 307687
+        "count": 308614
       },
       {
         "country_code": "US",
-        "count": 166063
+        "count": 165760
       },
       {
         "country_code": "DE",
-        "count": 108761
+        "count": 108788
       },
       {
         "country_code": "IN",
-        "count": 107648
+        "count": 107751
       },
       {
         "country_code": "ID",
-        "count": 52834
+        "count": 52801
       },
       {
         "country_code": "GB",
-        "count": 52453
+        "count": 52302
       },
       {
         "country_code": "KR",
-        "count": 36883
+        "count": 36984
       },
       {
         "country_code": "IT",
-        "count": 29052
+        "count": 29089
       },
       {
         "country_code": "JP",
-        "count": 26951
+        "count": 27068
       },
       {
         "country_code": "CA",
-        "count": 25904
+        "count": 25893
       }
     ],
     "volume": {
-      "us": 166063,
-      "china": 307687,
-      "total": 2324556,
+      "us": 165760,
+      "china": 308614,
+      "total": 2330619,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13787,
-      "china": 19782,
-      "total": 50742,
+      "us": 13856,
+      "china": 19824,
+      "total": 50922,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13325,
-      "china": 20048,
-      "total": 49828,
+      "us": 13399,
+      "china": 20158,
+      "total": 50114,
       "data_ok": true
     }
   },
@@ -182,161 +182,155 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4392929916",
-      "title": "RID-Twin: Automatic Face De-identification in Behavioral Videos",
+      "id": "https://openalex.org/W4409020859",
+      "title": "Artificial Intelligence: The Paradox of a Victorious Retreat",
       "authors": [
-        "Anirban Mukherjee",
-        "Monjoy Narayan Choudhury",
-        "Dinesh Babu Jayagopi"
+        "Massimo Negrotti"
       ],
       "countries": [
-        "IN"
+        "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-12-22",
-      "cited_by_count": 5,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4414969833",
-      "title": "Merge and Guide: Unifying Model Merging and Guided Decoding for Controllable Multi-Objective Generation",
-      "authors": [
-        "Guofu Xie",
-        "Chen Zhang",
-        "Xiao Zhang"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-22",
+      "published": "2026-12-23",
       "cited_by_count": 1,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4415311411",
-      "title": "Discovering temporal structure: an overview of hierarchical reinforcement learning",
+      "id": "https://openalex.org/W4415091763",
+      "title": "Artificial Intelligence and Dental Professionals’ Performance in the Identification of Dental Implant Systems: The Impact of Deep Learning Algorithms – A Diagnostic Accuracy Study",
       "authors": [
-        "Martin Klissarov",
-        "Akhil Bagaria",
-        "Ziyan Luo"
+        "Oğuz Köse",
+        "Musa Şamil Akyıl"
       ],
       "countries": [
-        "CA",
+        "TR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-23",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4417408231",
+      "title": "Prediction of Critical Force Based on Time-Domain Near Infrared Spectroscopy and Electromyography with Explainable Machine Learning",
+      "authors": [
+        "Grégoire Vergotte",
+        "Nicolas Sutton-Charani",
+        "Michele Lacerenza"
+      ],
+      "countries": [
+        "FR",
+        "IT"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-23",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7125485400",
+      "title": "Multimodal Imaging System Combining Hyperspectral and Laser Speckle Imaging for In Vivo Hemodynamic and Metabolic Monitoring",
+      "authors": [
+        "Junda Wang",
+        "Luca Giannoni",
+        "Ayse Gertrude Yenicelik"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-23",
+      "cited_by_count": 2,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7148465818",
+      "title": "When Kandinsky Met Wu Guanzhong: AI-Fused Eastern and Western Arts",
+      "authors": [
+        "Yu-Ao Wang",
+        "Le Zhou",
+        "James Pei Man She"
+      ],
+      "countries": [
+        "CN",
+        "AE"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-23",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7165205850",
+      "title": "TransitNet: A compact attention-augmented deep learning framework for low-S/N transit blind searches",
+      "authors": [
+        "XingChen Yan",
+        "Jian Ge",
+        "Qingtian Liu"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-23",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7165311073",
+      "title": "'C’est en plein ça'. Prepositional adverbs in current Laurentian French corpora",
+      "authors": [
+        "Inka Wissner"
+      ],
+      "countries": [
+        "AT",
+        "FR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-23",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7167489928",
+      "title": "Media Farm: Reinventing the Tetrad for Interpreting and Generating Media Art Concepts with LLMs",
+      "authors": [
+        "Rem RunGu Lin",
+        "Botao Amber Hu",
+        "Shuyan Zhang"
+      ],
+      "countries": [
+        "CN",
         "US"
       ],
-      "primary_country": "US",
-      "published": "2026-12-22",
-      "cited_by_count": 42,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4416932183",
-      "title": "A Fast and Efficient Modern BERT Based Text-Conditioned Diffusion Model for Medical Image Segmentation",
-      "authors": [
-        "Venkata Siddharth Dhara",
-        "Pawan Kumar"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
+      "primary_country": "Mixed",
+      "published": "2026-12-23",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4416959560",
-      "title": "Supervised Contrastive Machine Unlearning of Background Bias in Sonar Image Classification with Fine-Grained Explainable AI",
+      "id": "https://openalex.org/W7201830335",
+      "title": "A space of inference spaces in the space sciences. Parametric Bayesian inference in astronomy, cosmology, and particle physics",
       "authors": [
-        "Kamal Basha S",
-        "Athira Nambiar"
+        "Johannes Büchner"
       ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-23",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7113912912",
-      "title": "STF-inspired adaptive filtering for tremor and collision suppression in teleoperation using a virtual robot framework",
+      "id": "https://openalex.org/W7204275000",
+      "title": "Text embedding-assisted prediction of corrosion inhibition efficiency using machine learning under small-sample conditions",
       "authors": [
-        "Yuankai Lu",
-        "Yujie Zhang",
-        "Haibin Wu"
+        "Junpeng Liu",
+        "Zhongheng Fu",
+        "Wei Wang"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-12-22",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7119518568",
-      "title": "FLNet: Flood-Induced Agriculture Damage Assessment using Super Resolution of Satellite Images",
-      "authors": [
-        "Sanidhya Ghosal",
-        "Anurag Sharma",
-        "Sushil Ghildiyal"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7154167819",
-      "title": "Dynamic Class-Aware Active Learning for Unbiased Satellite Image Segmentation",
-      "authors": [
-        "G. Kumar",
-        "Athira Nambiar",
-        "Pankaj Bodani"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7160404797",
-      "title": "A Robust Unsupervised Domain Adaptation Framework for Medical Image Classification Using RKHS-MMD",
-      "authors": [
-        "Sapna Sachan",
-        "Rakesh Kumar Sanodiya",
-        "Amulya Kumar Mahto"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7170045644",
-      "title": "CGMap: A Geospatially Aware Deep Learning Framework for Crop Gap Mapping Using UAV",
-      "authors": [
-        "K Aparna Sharma",
-        "Rajiv Ranjan",
-        "Dinesh Kumar"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-22",
+      "published": "2026-12-23",
       "cited_by_count": 0,
       "source": "openalex"
     }

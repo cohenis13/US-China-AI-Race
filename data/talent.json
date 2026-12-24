@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-23T14:43:47.332562+00:00",
+  "fetched_at": "2026-12-24T14:43:51.244670+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 38.9,
           "paper_volume": {
-            "raw_value": 165760,
+            "raw_value": 166066,
             "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13856,
-            "share_score": 41.1,
+            "raw_value": 13910,
+            "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13399,
+            "raw_value": 13419,
             "share_score": 39.9,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.1,
           "paper_volume": {
-            "raw_value": 308614,
+            "raw_value": 309186,
             "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19824,
-            "share_score": 58.9,
+            "raw_value": 19882,
+            "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20158,
+            "raw_value": 20186,
             "share_score": 60.1,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 308614
+        "count": 309186
       },
       {
         "country_code": "US",
-        "count": 165760
+        "count": 166066
       },
       {
         "country_code": "DE",
-        "count": 108788
+        "count": 108866
       },
       {
         "country_code": "IN",
-        "count": 107751
+        "count": 107859
       },
       {
         "country_code": "ID",
-        "count": 52801
+        "count": 52859
       },
       {
         "country_code": "GB",
-        "count": 52302
+        "count": 52326
       },
       {
         "country_code": "KR",
-        "count": 36984
+        "count": 37062
       },
       {
         "country_code": "IT",
-        "count": 29089
+        "count": 29177
       },
       {
         "country_code": "JP",
-        "count": 27068
+        "count": 27165
       },
       {
         "country_code": "CA",
-        "count": 25893
+        "count": 26012
       }
     ],
     "volume": {
-      "us": 165760,
-      "china": 308614,
-      "total": 2330619,
+      "us": 166066,
+      "china": 309186,
+      "total": 2325131,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13856,
-      "china": 19824,
-      "total": 50922,
+      "us": 13910,
+      "china": 19882,
+      "total": 51097,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13399,
-      "china": 20158,
-      "total": 50114,
+      "us": 13419,
+      "china": 20186,
+      "total": 50198,
       "data_ok": true
     }
   },
@@ -182,155 +182,151 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4409020859",
-      "title": "Artificial Intelligence: The Paradox of a Victorious Retreat",
+      "id": "https://openalex.org/W2804269468",
+      "title": "Measurement Uncertainty in Network Analyzers: Differential Error DE Analysis of Error Models Part 5: Step-by-Step Graphical Construction of Complex DE Regions and Real DE Interval",
       "authors": [
-        "Massimo Negrotti"
-      ],
-      "countries": [
-        "IT"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-23",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415091763",
-      "title": "Artificial Intelligence and Dental Professionals’ Performance in the Identification of Dental Implant Systems: The Impact of Deep Learning Algorithms – A Diagnostic Accuracy Study",
-      "authors": [
-        "Oğuz Köse",
-        "Musa Şamil Akyıl"
-      ],
-      "countries": [
-        "TR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-23",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4417408231",
-      "title": "Prediction of Critical Force Based on Time-Domain Near Infrared Spectroscopy and Electromyography with Explainable Machine Learning",
-      "authors": [
-        "Grégoire Vergotte",
-        "Nicolas Sutton-Charani",
-        "Michele Lacerenza"
-      ],
-      "countries": [
-        "FR",
-        "IT"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-23",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7125485400",
-      "title": "Multimodal Imaging System Combining Hyperspectral and Laser Speckle Imaging for In Vivo Hemodynamic and Metabolic Monitoring",
-      "authors": [
-        "Junda Wang",
-        "Luca Giannoni",
-        "Ayse Gertrude Yenicelik"
-      ],
-      "countries": [
-        "GB"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-23",
-      "cited_by_count": 2,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7148465818",
-      "title": "When Kandinsky Met Wu Guanzhong: AI-Fused Eastern and Western Arts",
-      "authors": [
-        "Yu-Ao Wang",
-        "Le Zhou",
-        "James Pei Man She"
-      ],
-      "countries": [
-        "CN",
-        "AE"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-23",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7165205850",
-      "title": "TransitNet: A compact attention-augmented deep learning framework for low-S/N transit blind searches",
-      "authors": [
-        "XingChen Yan",
-        "Jian Ge",
-        "Qingtian Liu"
+        "N. I. Yannopoulou",
+        "P. E. Zimourtopoulos"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-23",
-      "cited_by_count": 1,
+      "published": "2026-12-24",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7165311073",
-      "title": "'C’est en plein ça'. Prepositional adverbs in current Laurentian French corpora",
+      "id": "https://openalex.org/W4406385598",
+      "title": "Toward a Principled Bayesian Workflow in Semantics and Pragmatics: A Tutorial",
       "authors": [
-        "Inka Wissner"
+        "Henrik R. Godmann",
+        "Julia M. Haaf",
+        "Ingmar Visser"
       ],
       "countries": [
-        "AT",
-        "FR"
+        "NL",
+        "DE",
+        "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-12-23",
+      "published": "2026-12-24",
       "cited_by_count": 1,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7167489928",
-      "title": "Media Farm: Reinventing the Tetrad for Interpreting and Generating Media Art Concepts with LLMs",
+      "id": "https://openalex.org/W7170292570",
+      "title": "T6SE scorer: fine-tuned ESM-2 classifier for Type VI Secretion System effector prediction (ft_esm2_focal_v2_clean)",
       "authors": [
-        "Rem RunGu Lin",
-        "Botao Amber Hu",
-        "Shuyan Zhang"
+        "Carlos Molina‐Santiago"
       ],
       "countries": [
-        "CN",
-        "US"
+        "ES"
       ],
-      "primary_country": "Mixed",
-      "published": "2026-12-23",
+      "primary_country": "Other",
+      "published": "2026-12-24",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7201830335",
-      "title": "A space of inference spaces in the space sciences. Parametric Bayesian inference in astronomy, cosmology, and particle physics",
+      "id": "https://openalex.org/W7224501079",
+      "title": "Immune-cell source in patient-derived tumor organoid co-cultures: Methodological choices and clinical interpretation in precision immuno-oncology",
       "authors": [
-        "Johannes Büchner"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-23",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7204275000",
-      "title": "Text embedding-assisted prediction of corrosion inhibition efficiency using machine learning under small-sample conditions",
-      "authors": [
-        "Junpeng Liu",
-        "Zhongheng Fu",
-        "Wei Wang"
+        "Yi-Rong Wang",
+        "Ye Zhang",
+        "Shi-Qin Yang"
       ],
       "countries": [
         "CN"
       ],
       "primary_country": "China",
-      "published": "2026-12-23",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225266237",
+      "title": "What Makes Messages Persuasive? Computational Insights from a 10K-Entry Dataset",
+      "authors": [
+        "Feiyi Wang",
+        "Dolores Albarracín",
+        "Sudeep Bhatia"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7247669087",
+      "title": "RF_Segmentation",
+      "authors": [
+        "Xichun Li"
+      ],
+      "countries": [
+        "AU"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7251852593",
+      "title": "Artificial intelligence in colorectal cancer screening: Enhancing diagnostic modalities and predicting patient adherence",
+      "authors": [
+        "Spyridon Lainas",
+        "Alexandros Leroutsos",
+        "Eirini Krikelli"
+      ],
+      "countries": [
+        "GR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7252573173",
+      "title": "Legal Regulation of the Use of Artificial Intelligence Technologies in the People’s Republic of China",
+      "authors": [
+        "Yury V. Truntsevsky",
+        "Севальнев Вячеслав Викторович",
+        "Gong Nan"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7252617260",
+      "title": "Artificial Intelligence in Process Systems Engineering: Modeling Biomass Conversion",
+      "authors": [
+        "Elias Martinez Hernandez",
+        "Sindy Dayana Puerto-Vargas"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-24",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7253006564",
+      "title": "Developing a contextual learning module on quadratic equations to enhance mathematical conceptual understanding",
+      "authors": [
+        "Widya Putri Mauliza Daulay",
+        "Ella Andhany"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-24",
       "cited_by_count": 0,
       "source": "openalex"
     }

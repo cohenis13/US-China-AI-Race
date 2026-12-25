@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-24T14:43:51.244670+00:00",
+  "fetched_at": "2026-12-25T14:37:18.647100+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -11,26 +11,26 @@
   },
   "summary": {
     "US": {
-      "composite_score": 47.2,
+      "composite_score": 47.3,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 38.9,
+          "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 166066,
+            "raw_value": 166292,
             "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13910,
+            "raw_value": 13957,
             "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13419,
-            "share_score": 39.9,
+            "raw_value": 13459,
+            "share_score": 40.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -59,26 +59,26 @@
       }
     },
     "China": {
-      "composite_score": 52.8,
+      "composite_score": 52.7,
       "proxies": {
         "research_output": {
           "weight": 0.35,
-          "share_score": 61.1,
+          "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 309186,
+            "raw_value": 309596,
             "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19882,
+            "raw_value": 19934,
             "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20186,
-            "share_score": 60.1,
+            "raw_value": 20204,
+            "share_score": 60.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 309186
+        "count": 309596
       },
       {
         "country_code": "US",
-        "count": 166066
+        "count": 166292
       },
       {
         "country_code": "DE",
-        "count": 108866
+        "count": 108925
       },
       {
         "country_code": "IN",
-        "count": 107859
+        "count": 107980
       },
       {
         "country_code": "ID",
-        "count": 52859
+        "count": 52913
       },
       {
         "country_code": "GB",
-        "count": 52326
+        "count": 52369
       },
       {
         "country_code": "KR",
-        "count": 37062
+        "count": 37138
       },
       {
         "country_code": "IT",
-        "count": 29177
+        "count": 29193
       },
       {
         "country_code": "JP",
-        "count": 27165
+        "count": 27230
       },
       {
         "country_code": "CA",
-        "count": 26012
+        "count": 26025
       }
     ],
     "volume": {
-      "us": 166066,
-      "china": 309186,
-      "total": 2325131,
+      "us": 166292,
+      "china": 309596,
+      "total": 2328334,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13910,
-      "china": 19882,
-      "total": 51097,
+      "us": 13957,
+      "china": 19934,
+      "total": 51226,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13419,
-      "china": 20186,
-      "total": 50198,
+      "us": 13459,
+      "china": 20204,
+      "total": 50276,
       "data_ok": true
     }
   },
@@ -182,151 +182,127 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W2804269468",
-      "title": "Measurement Uncertainty in Network Analyzers: Differential Error DE Analysis of Error Models Part 5: Step-by-Step Graphical Construction of Complex DE Regions and Real DE Interval",
+      "id": "https://openalex.org/W4400930960",
+      "title": "From Public Debt to Government Equity: A new Perspective",
       "authors": [
-        "N. I. Yannopoulou",
-        "P. E. Zimourtopoulos"
+        "Marin Muzhani"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-24",
+      "published": "2026-12-25",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4406385598",
-      "title": "Toward a Principled Bayesian Workflow in Semantics and Pragmatics: A Tutorial",
+      "id": "https://openalex.org/W7118497071",
+      "title": "OʻZBEK MUSIQASIDA CHOLGʻU IJROCHILIGI SAN'ATINING OʻRNI",
       "authors": [
-        "Henrik R. Godmann",
-        "Julia M. Haaf",
-        "Ingmar Visser"
+        "Qarshi davlat universiteti \"San'atshunoslik\" Fakulteti \"Musiqa ta'limi\" Kafedrasi katta oʻqituvchisi. Abdullayev Dostonbek Inom oʻgʻli"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7163209925",
+      "title": "Quantity, quality & complexity: Lessons on clinical machine learning from transplantation",
+      "authors": [
+        "Susan M. Paulin",
+        "Ashwin Rammohan",
+        "Mohit Vanvari"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225041662",
+      "title": "Thematic Progression and Thematic Repetition in IELTS Essays: Vietnamese Learners Versus a British Expert",
+      "authors": [
+        "Khoa Cong Anh Le",
+        "Huyen Ngoc Pham"
       ],
       "countries": [
-        "NL",
-        "DE",
-        "IT"
+        "VN"
       ],
       "primary_country": "Other",
-      "published": "2026-12-24",
+      "published": "2026-12-25",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7234021553",
+      "title": "Unsupervised learning reveals a small number of galaxy formation pathways in IllustrisTNG",
+      "authors": [
+        "C. Alvarez-Fernandez",
+        "Helena Domínguez Sánchez",
+        "Jesús Vega-Ferrero"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
       "cited_by_count": 1,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7170292570",
-      "title": "T6SE scorer: fine-tuned ESM-2 classifier for Type VI Secretion System effector prediction (ft_esm2_focal_v2_clean)",
+      "id": "https://openalex.org/W7234937538",
+      "title": "Letter to the Editor: Artificial intelligence in nephrology point-of-care ultrasonography: From never-skilling to deskilling and mis-skilling",
       "authors": [
-        "Carlos Molina‐Santiago"
-      ],
-      "countries": [
-        "ES"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-24",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7224501079",
-      "title": "Immune-cell source in patient-derived tumor organoid co-cultures: Methodological choices and clinical interpretation in precision immuno-oncology",
-      "authors": [
-        "Yi-Rong Wang",
-        "Ye Zhang",
-        "Shi-Qin Yang"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-24",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225266237",
-      "title": "What Makes Messages Persuasive? Computational Insights from a 10K-Entry Dataset",
-      "authors": [
-        "Feiyi Wang",
-        "Dolores Albarracín",
-        "Sudeep Bhatia"
+        "Salvatore Silipigni",
+        "Luca Soraci",
+        "Guido Gembillo"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-24",
+      "published": "2026-12-25",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7247669087",
-      "title": "RF_Segmentation",
-      "authors": [
-        "Xichun Li"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-24",
+      "id": "https://openalex.org/W7240105816",
+      "title": "Field-Based Sugar Beet Plant Architecture Classification Method Integrating Multi-View Stereo and Automated Machine Learning",
+      "authors": [],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7251852593",
-      "title": "Artificial intelligence in colorectal cancer screening: Enhancing diagnostic modalities and predicting patient adherence",
+      "id": "https://openalex.org/W7241691753",
+      "title": "Yapay Zekâ Çağında Çocukluk, Toplumsallaşma ve Dijital Medya Bağlamında Ailenin Dönüşümü",
       "authors": [
-        "Spyridon Lainas",
-        "Alexandros Leroutsos",
-        "Eirini Krikelli"
-      ],
-      "countries": [
-        "GR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-24",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7252573173",
-      "title": "Legal Regulation of the Use of Artificial Intelligence Technologies in the People’s Republic of China",
-      "authors": [
-        "Yury V. Truntsevsky",
-        "Севальнев Вячеслав Викторович",
-        "Gong Nan"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-24",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7252617260",
-      "title": "Artificial Intelligence in Process Systems Engineering: Modeling Biomass Conversion",
-      "authors": [
-        "Elias Martinez Hernandez",
-        "Sindy Dayana Puerto-Vargas"
+        "Betül Ok Şehitoğlu"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-24",
+      "published": "2026-12-25",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7253006564",
-      "title": "Developing a contextual learning module on quadratic equations to enhance mathematical conceptual understanding",
+      "id": "https://openalex.org/W7241986846",
+      "title": "Conflict-Aware Social Vision with Commonsense Distillation and Population Hypergraph Reasoning",
+      "authors": [],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7241990750",
+      "title": "Computational Experiments for Complex Social Systems: Experimental Analysis and Causal Inference",
       "authors": [
-        "Widya Putri Mauliza Daulay",
-        "Ella Andhany"
+        "Xiao Xue"
       ],
-      "countries": [
-        "ID"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-24",
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-25",
       "cited_by_count": 0,
       "source": "openalex"
     }

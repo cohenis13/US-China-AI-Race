@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-25T14:37:18.647100+00:00",
+  "fetched_at": "2026-12-26T14:00:55.142187+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 166292,
+            "raw_value": 166462,
             "share_score": 34.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13957,
+            "raw_value": 13987,
             "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13459,
+            "raw_value": 13485,
             "share_score": 40.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 309596,
+            "raw_value": 310037,
             "share_score": 65.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19934,
+            "raw_value": 19990,
             "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20204,
+            "raw_value": 20237,
             "share_score": 60.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 309596
+        "count": 310037
       },
       {
         "country_code": "US",
-        "count": 166292
+        "count": 166462
       },
       {
         "country_code": "DE",
-        "count": 108925
+        "count": 108964
       },
       {
         "country_code": "IN",
-        "count": 107980
+        "count": 108062
       },
       {
         "country_code": "ID",
-        "count": 52913
+        "count": 53077
       },
       {
         "country_code": "GB",
-        "count": 52369
+        "count": 52422
       },
       {
         "country_code": "KR",
-        "count": 37138
+        "count": 37191
       },
       {
         "country_code": "IT",
-        "count": 29193
+        "count": 29234
       },
       {
         "country_code": "JP",
-        "count": 27230
+        "count": 27244
       },
       {
         "country_code": "CA",
-        "count": 26025
+        "count": 26055
       }
     ],
     "volume": {
-      "us": 166292,
-      "china": 309596,
-      "total": 2328334,
+      "us": 166462,
+      "china": 310037,
+      "total": 2330998,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13957,
-      "china": 19934,
-      "total": 51226,
+      "us": 13987,
+      "china": 19990,
+      "total": 51340,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13459,
-      "china": 20204,
-      "total": 50276,
+      "us": 13485,
+      "china": 20237,
+      "total": 50381,
       "data_ok": true
     }
   },
@@ -182,127 +182,147 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4400930960",
-      "title": "From Public Debt to Government Equity: A new Perspective",
+      "id": "https://openalex.org/W7128200400",
+      "title": "Event Density in the Canonical Biblical Narrative (2000 BCE – 100 CE): A Descriptive Weighted Time-Series Analysis",
       "authors": [
-        "Marin Muzhani"
+        "WILEY MCCAIN"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-25",
+      "published": "2026-12-26",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7118497071",
-      "title": "OʻZBEK MUSIQASIDA CHOLGʻU IJROCHILIGI SAN'ATINING OʻRNI",
+      "id": "https://openalex.org/W7235921630",
+      "title": "Machine learning for angiographically defined coronary stenosis using routine clinical data: A multicenter retrospective diagnostic prediction model study",
       "authors": [
-        "Qarshi davlat universiteti \"San'atshunoslik\" Fakulteti \"Musiqa ta'limi\" Kafedrasi katta oʻqituvchisi. Abdullayev Dostonbek Inom oʻgʻli"
+        "Bao-Ping Jia",
+        "Juan-Juan Zhao",
+        "Su-Rong Chu"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-25",
+      "published": "2026-12-26",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7163209925",
-      "title": "Quantity, quality & complexity: Lessons on clinical machine learning from transplantation",
+      "id": "https://openalex.org/W7249483848",
+      "title": "Managing Reproducibility Risk in Multi-Omics Analytics",
       "authors": [
-        "Susan M. Paulin",
-        "Ashwin Rammohan",
-        "Mohit Vanvari"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-25",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7225041662",
-      "title": "Thematic Progression and Thematic Repetition in IELTS Essays: Vietnamese Learners Versus a British Expert",
-      "authors": [
-        "Khoa Cong Anh Le",
-        "Huyen Ngoc Pham"
+        "Niloofar Jamareh",
+        "Neda Jamareh Neda Jamareh"
       ],
       "countries": [
-        "VN"
+        "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-12-25",
+      "published": "2026-12-26",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7234021553",
-      "title": "Unsupervised learning reveals a small number of galaxy formation pathways in IllustrisTNG",
+      "id": "https://openalex.org/W7249976421",
+      "title": "Artificial intelligence for cardiovascular risk prediction in metabolic dysfunction-associated steatotic liver disease: The road to precision cardiovascular medicine",
       "authors": [
-        "C. Alvarez-Fernandez",
-        "Helena Domínguez Sánchez",
-        "Jesús Vega-Ferrero"
+        "Mithil Gowda Suresh",
+        "Safia Mohamed",
+        "Bhavin R Dave"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-25",
-      "cited_by_count": 1,
+      "published": "2026-12-26",
+      "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7234937538",
-      "title": "Letter to the Editor: Artificial intelligence in nephrology point-of-care ultrasonography: From never-skilling to deskilling and mis-skilling",
+      "id": "https://openalex.org/W7253075723",
+      "title": "Verification of Educational Outcomes in“ Chiikisankaku Workshop”（Active Learning Classes）: Focusing on Changes Before and After Classes and Learning Experiences",
       "authors": [
-        "Salvatore Silipigni",
-        "Luca Soraci",
-        "Guido Gembillo"
+        "Kazumi Sawada",
+        "匡章 波田野"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-25",
+      "published": "2026-12-26",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7240105816",
-      "title": "Field-Based Sugar Beet Plant Architecture Classification Method Integrating Multi-View Stereo and Automated Machine Learning",
-      "authors": [],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-25",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7241691753",
-      "title": "Yapay Zekâ Çağında Çocukluk, Toplumsallaşma ve Dijital Medya Bağlamında Ailenin Dönüşümü",
+      "id": "https://openalex.org/W7253974085",
+      "title": "RECOGNISING BUT NOT INTEGRATING: ARTIFICIAL INTELLIGENCE IMPLEMENTATION GAPS AMONG DIGITAL MARKETING PROFESSIONALS",
       "authors": [
-        "Betül Ok Şehitoğlu"
+        "Ninikala K",
+        "Shiji P",
+        "Choondal Alfred Deepthi"
+      ],
+      "countries": [
+        "IN"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-26",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254244303",
+      "title": "Multi-Sensor Tree-Species Classification in Bang Nam Phueng, Thailand: A Preliminary Evaluation of a Random-Fourier-Feature and Spatial-Attention Pipeline",
+      "authors": [
+        "S. Soontornsan",
+        "A. Chidthaisong",
+        "S. Chiarakorn"
+      ],
+      "countries": [
+        "TH"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-26",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254264593",
+      "title": "Comparing Sensor Configuration and Machine Learning Algorithms for Interpretable Sugarcane Mapping in Lower Northern Thailand",
+      "authors": [
+        "D. Shang",
+        "C. Umponstira",
+        "K. Iamsaard"
+      ],
+      "countries": [
+        "TH"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-26",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254289284",
+      "title": "Geometry-Aware Spatial Clustering Validation with Null-Tested Local Autocorrelation",
+      "authors": [
+        "Mohammed Saeed Jawad",
+        "T. Taher Alzahrani",
+        "N. Nur Fulin"
+      ],
+      "countries": [
+        "BA",
+        "SA"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-26",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254327828",
+      "title": "Spatiotemporal Land Use Land Cover Changes on Ko Sichang Island, Thailand, Using Sentinel-2 Imagery and Machine Learning Classifiers in Google Earth Engine",
+      "authors": [
+        "S. Seeboonruang"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-25",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7241986846",
-      "title": "Conflict-Aware Social Vision with Commonsense Distillation and Population Hypergraph Reasoning",
-      "authors": [],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-25",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7241990750",
-      "title": "Computational Experiments for Complex Social Systems: Experimental Analysis and Causal Inference",
-      "authors": [
-        "Xiao Xue"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-25",
+      "published": "2026-12-26",
       "cited_by_count": 0,
       "source": "openalex"
     }

@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-26T14:00:55.142187+00:00",
+  "fetched_at": "2026-12-27T14:19:32.047087+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 166462,
-            "share_score": 34.9,
+            "raw_value": 166403,
+            "share_score": 35.0,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13987,
+            "raw_value": 13997,
             "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13485,
+            "raw_value": 13489,
             "share_score": 40.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 310037,
-            "share_score": 65.1,
+            "raw_value": 308689,
+            "share_score": 65.0,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19990,
+            "raw_value": 20003,
             "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20237,
+            "raw_value": 20219,
             "share_score": 60.0,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 310037
+        "count": 308689
       },
       {
         "country_code": "US",
-        "count": 166462
+        "count": 166403
       },
       {
         "country_code": "DE",
-        "count": 108964
+        "count": 108991
       },
       {
         "country_code": "IN",
-        "count": 108062
+        "count": 107957
       },
       {
         "country_code": "ID",
-        "count": 53077
+        "count": 53083
       },
       {
         "country_code": "GB",
-        "count": 52422
+        "count": 52450
       },
       {
         "country_code": "KR",
-        "count": 37191
+        "count": 37181
       },
       {
         "country_code": "IT",
-        "count": 29234
+        "count": 29260
       },
       {
         "country_code": "JP",
-        "count": 27244
+        "count": 27281
       },
       {
         "country_code": "CA",
-        "count": 26055
+        "count": 26044
       }
     ],
     "volume": {
-      "us": 166462,
-      "china": 310037,
-      "total": 2330998,
+      "us": 166403,
+      "china": 308689,
+      "total": 2331600,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13987,
-      "china": 19990,
-      "total": 51340,
+      "us": 13997,
+      "china": 20003,
+      "total": 51369,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13485,
-      "china": 20237,
-      "total": 50381,
+      "us": 13489,
+      "china": 20219,
+      "total": 50361,
       "data_ok": true
     }
   },
@@ -182,147 +182,142 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W7128200400",
-      "title": "Event Density in the Canonical Biblical Narrative (2000 BCE – 100 CE): A Descriptive Weighted Time-Series Analysis",
+      "id": "https://openalex.org/W7128256217",
+      "title": "Non-Linear Warped-Time vs Linear Modeling of Biblical Event Density (Lorentzian/Cauchy Resonance; v2 Dataset)",
       "authors": [
         "WILEY MCCAIN"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-26",
+      "published": "2026-12-27",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7235921630",
-      "title": "Machine learning for angiographically defined coronary stenosis using routine clinical data: A multicenter retrospective diagnostic prediction model study",
+      "id": "https://openalex.org/W7134249695",
+      "title": "BEYOND DETECTION: A HUMAN-CENTERED APPROACH TO INTEGRITY IN THE AGE OF GENAI",
       "authors": [
-        "Bao-Ping Jia",
-        "Juan-Juan Zhao",
-        "Su-Rong Chu"
+        "Dellannia Segreti",
+        "Athena Tassis",
+        "Eunice Eunhee Jang"
+      ],
+      "countries": [
+        "CA"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-27",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7241958927",
+      "title": "Machine Learning Hamiltonians for Topological Surface State Prediction and Visualization",
+      "authors": [
+        "Zhaoyu Zhu",
+        "Han Sun",
+        "Zean Wang"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-27",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7252687639",
+      "title": "Data for the master's thesis \"Detection, annotation and segregation-analysis of structural variants in WES- and WGS-datasets of rare genetic diseases\"",
+      "authors": [
+        "Lara Seif"
+      ],
+      "countries": [
+        "DE"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-27",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254772524",
+      "title": "Conditional volume-density modelling of pleural-fluid cytology using single-cell-derived anchors: reproducible code, frozen inputs and derived tables",
+      "authors": [
+        "Yuqi Wang",
+        "Lu Liu",
+        "Man Wang"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-27",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254773621",
+      "title": "Programs and data for \"Residual signal, not the number of unknown words, limits how neural networks learn new words\"",
+      "authors": [
+        "Fumito Chiba"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-26",
+      "published": "2026-12-27",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7249483848",
-      "title": "Managing Reproducibility Risk in Multi-Omics Analytics",
+      "id": "https://openalex.org/W7254773838",
+      "title": "TRANSLATION OF FOOD-RELATED VOCABULARY AND CULTURAL CONCEPTS BETWEEN ENGLISH AND UKRAINIAN",
       "authors": [
-        "Niloofar Jamareh",
-        "Neda Jamareh Neda Jamareh"
-      ],
-      "countries": [
-        "IT"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-26",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7249976421",
-      "title": "Artificial intelligence for cardiovascular risk prediction in metabolic dysfunction-associated steatotic liver disease: The road to precision cardiovascular medicine",
-      "authors": [
-        "Mithil Gowda Suresh",
-        "Safia Mohamed",
-        "Bhavin R Dave"
+        "Serhii Kopyn"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-26",
+      "published": "2026-12-27",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7253075723",
-      "title": "Verification of Educational Outcomes in“ Chiikisankaku Workshop”（Active Learning Classes）: Focusing on Changes Before and After Classes and Learning Experiences",
+      "id": "https://openalex.org/W7254774222",
+      "title": "DIQQAT VA XOTIRA JARAYONLARINING MOHIYATI",
       "authors": [
-        "Kazumi Sawada",
-        "匡章 波田野"
+        "Aloviddinova Fotima Umidjon qizi",
+        "Shahrizoda Jamshid qizi Abdullaxo‘jayeva",
+        "Laylo Ilhom qizi Inog‘omova"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-26",
+      "published": "2026-12-27",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7253974085",
-      "title": "RECOGNISING BUT NOT INTEGRATING: ARTIFICIAL INTELLIGENCE IMPLEMENTATION GAPS AMONG DIGITAL MARKETING PROFESSIONALS",
+      "id": "https://openalex.org/W7254774489",
+      "title": "INKLYUZIV OLIY TA'LIM MUHITIDA TALABALARNING IJTIMOIY-PSIXOLOGIK MOSLASHUVIDA TENGDOSHLAR KO'MAGINING ROLI",
       "authors": [
-        "Ninikala K",
-        "Shiji P",
-        "Choondal Alfred Deepthi"
-      ],
-      "countries": [
-        "IN"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-26",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7254244303",
-      "title": "Multi-Sensor Tree-Species Classification in Bang Nam Phueng, Thailand: A Preliminary Evaluation of a Random-Fourier-Feature and Spatial-Attention Pipeline",
-      "authors": [
-        "S. Soontornsan",
-        "A. Chidthaisong",
-        "S. Chiarakorn"
-      ],
-      "countries": [
-        "TH"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-26",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7254264593",
-      "title": "Comparing Sensor Configuration and Machine Learning Algorithms for Interpretable Sugarcane Mapping in Lower Northern Thailand",
-      "authors": [
-        "D. Shang",
-        "C. Umponstira",
-        "K. Iamsaard"
-      ],
-      "countries": [
-        "TH"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-26",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7254289284",
-      "title": "Geometry-Aware Spatial Clustering Validation with Null-Tested Local Autocorrelation",
-      "authors": [
-        "Mohammed Saeed Jawad",
-        "T. Taher Alzahrani",
-        "N. Nur Fulin"
-      ],
-      "countries": [
-        "BA",
-        "SA"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-26",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7254327828",
-      "title": "Spatiotemporal Land Use Land Cover Changes on Ko Sichang Island, Thailand, Using Sentinel-2 Imagery and Machine Learning Classifiers in Google Earth Engine",
-      "authors": [
-        "S. Seeboonruang"
+        "Toshpolatova Umriniso Tirkash qizi",
+        "Suleymanova Arujan Baurjan qizi",
+        "Sadirova Sevinch Jamshid qizi"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-26",
+      "published": "2026-12-27",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254775286",
+      "title": "Competence Acquisition, Rigidity and Adaptability in Always-On Agents: Reproducibility Package",
+      "authors": [
+        "Martin Njihia"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-27",
       "cited_by_count": 0,
       "source": "openalex"
     }

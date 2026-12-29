@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-28T17:36:45.690590+00:00",
+  "fetched_at": "2026-12-29T15:41:02.215981+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 166359,
+            "raw_value": 166574,
             "share_score": 35.0,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 13977,
+            "raw_value": 13990,
             "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13479,
+            "raw_value": 13496,
             "share_score": 40.1,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 308558,
+            "raw_value": 309046,
             "share_score": 65.0,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 19952,
+            "raw_value": 19940,
             "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20173,
+            "raw_value": 20178,
             "share_score": 59.9,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 308558
+        "count": 309046
       },
       {
         "country_code": "US",
-        "count": 166359
+        "count": 166574
       },
       {
         "country_code": "DE",
-        "count": 108997
+        "count": 109393
       },
       {
         "country_code": "IN",
-        "count": 107930
+        "count": 107967
       },
       {
         "country_code": "ID",
-        "count": 53077
+        "count": 53204
       },
       {
         "country_code": "GB",
-        "count": 52447
+        "count": 52514
       },
       {
         "country_code": "KR",
-        "count": 37182
+        "count": 37280
       },
       {
         "country_code": "IT",
-        "count": 29259
+        "count": 29293
       },
       {
         "country_code": "JP",
-        "count": 27514
+        "count": 27594
       },
       {
         "country_code": "CA",
-        "count": 26031
+        "count": 26069
       }
     ],
     "volume": {
-      "us": 166359,
-      "china": 308558,
-      "total": 2333547,
+      "us": 166574,
+      "china": 309046,
+      "total": 2340413,
       "data_ok": true
     },
     "high_impact": {
-      "us": 13977,
-      "china": 19952,
-      "total": 51275,
+      "us": 13990,
+      "china": 19940,
+      "total": 51290,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13479,
-      "china": 20173,
-      "total": 50262,
+      "us": 13496,
+      "china": 20178,
+      "total": 50260,
       "data_ok": true
     }
   },
@@ -182,145 +182,149 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4405549822",
-      "title": "The Role of X (Twitter) Sentiment in the Analysis of Housing Prices in Turkey",
+      "id": "https://openalex.org/W4406410956",
+      "title": "Color virtual restoration of the Terracotta Warriors at Emperor Qinshihuang's Mausoleum in China with hyperspectral imaging",
       "authors": [
-        "Hidayet Duzcu",
-        "Rüstem YANAR"
-      ],
-      "countries": [
-        "TR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7163211932",
-      "title": "Application of spatial omics, multi-omics, and artificial intelligence in inflammatory bowel disease: Current applications and emerging opportunities",
-      "authors": [
-        "Charles Adolfu Shirima",
-        "Gibson Sabuholo",
-        "Lucia Bubulac"
+        "Zimu Zeng",
+        "Pengchang Zhang",
+        "Sihong Zhu"
       ],
       "countries": [],
       "primary_country": "Unknown",
-      "published": "2026-12-28",
+      "published": "2026-12-29",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7240260382",
-      "title": "Distributed Agentic Intelligence for Fault-Tolerant Coordination in UAV Swarms: A Systematic Review (Supplementary Material)",
+      "id": "https://openalex.org/W7139080893",
+      "title": "Determinism in the Undetermined: Deterministic Computation in Charge-Conserving Continuous-Time Neuromorphic Systems with Temporal Stochasticity",
       "authors": [
-        "Ahad D. AlGhamdy",
-        "Anis Koubâa"
+        "Jing Yan",
+        "Kang You",
+        "Zhezhi He"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2026-12-29",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7153600070",
+      "title": "A Survey on Artificial Intelligence Techniques for Disease Prediction in Healthcare",
+      "authors": [
+        "Mihir Patel",
+        "Vandana Chaturvedi"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-29",
+      "cited_by_count": 6,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7160383686",
+      "title": "Machine Learning for Job Matching, Skills Mapping and Labour Market Forecasting in e-Government Systems",
+      "authors": [
+        "Michael A. Mwakajinga",
+        "Stephen Manko Wambura",
+        "Dalton Hebert Kisanga"
+      ],
+      "countries": [
+        "TZ"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-29",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7224420954",
+      "title": "Socioeconomic Disparities in Clinical Outcomes Following ST-Elevation Myocardial Infarction: A Systematic Review and Meta-Analysis",
+      "authors": [
+        "Inderbir Padda",
+        "Sneha Annie Sebastian",
+        "Abdul Hakim Almakadma"
+      ],
+      "countries": [
+        "IE",
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2026-12-29",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7225171075",
+      "title": "Adaptive Learning Technologies and Educational Innovation for Future Skill Development",
+      "authors": [
+        "Jumanto"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-29",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7239387495",
+      "title": "Okul Öncesi Eğitim Mekânlarında Görme Engelli Çocuklara Yönelik Duyusal Tasarım Kriterlerinin Deneyim Yoluyla Araştırılması",
+      "authors": [
+        "Ayşenur Kılıç",
+        "Belkıs Ece Şahin"
+      ],
+      "countries": [
+        "GB",
+        "TR"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-29",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7251383192",
+      "title": "أثر برنامج قائم على المنصّات الرقمية التفاعلية في معالجة صُعوبات الإسناد التركيبي للفعل المضارع تواصُليًّا لدى متعلّمي العربية لغةً ثانيةً المبتدئين» The Impact of a Program Based on Interactive Digital Platforms on Addressing Difficulties in the Communicative Syntactic Predication of the Present Tense Verb Among Beginner Learners of Arabic as a Second Language",
+      "authors": [
+        "بشير عيسى أحمد عبد الله"
       ],
       "countries": [
         "SA"
       ],
       "primary_country": "Other",
-      "published": "2026-12-28",
+      "published": "2026-12-29",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7240855560",
-      "title": "Surrogate-assisted back-analysis for real-time implementation of the observational method in deep excavations",
+      "id": "https://openalex.org/W7254307336",
+      "title": "An Embedded Dual-YOLOv8s Early-Warning Prototype for Fire, Smoke, and Weapon Detection on Raspberry Pi 5 and Hailo-8L",
       "authors": [
-        "Yunxiang Yang",
-        "David Taborda",
-        "Agustín Ruiz López"
+        "Oktay Bayram",
+        "Ismail Engin Saritas"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-29",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7254459901",
+      "title": "Educational Data Mining for Classifying Students’ Levels of Conceptual Understanding of Projectile Motion: The Role of Learning Factors",
+      "authors": [
+        "Andrea Yuda Pratama",
+        "M. Hidayat",
+        "Erlida Amnie"
       ],
       "countries": [
-        "GB",
-        "NL",
-        "PT"
+        "ID"
       ],
       "primary_country": "Other",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7244771775",
-      "title": "Interfacing with Linguistic Norms: Prescription and Usage in Greek and Latin",
-      "authors": [
-        "Chiara Monaco",
-        "Ugo Mondini"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7248768235",
-      "title": "Top-Down Modulation of Visual Attention Resolves Word Boundary Ambiguity in Chinese Reading",
-      "authors": [
-        "Linjieqiong Huang",
-        "Qiwei Zhang",
-        "Yali Pan"
-      ],
-      "countries": [
-        "CN",
-        "GB"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7250337614",
-      "title": "Variations in Al-Ḥāfiẓ Ibn Ḥajar’s Expressions in Judging Certain Weak Narrators in Taqrīb al-Tahdhīb and Fatḥ al-Bārī: A Critical and Applied Study",
-      "authors": [
-        "Saeed bin Yusuf Al Zahrani",
-        "Fouad Bounama"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7250338528",
-      "title": "Al-Ḥāfiẓ Ibn Ḥajar al-ʿAsqalānī’s Position on Jabriyyah and Qadariyyah Regarding Human Actions: A Study through His Work Fatḥ al-Bārī: An Analytical Study",
-      "authors": [
-        "Abdul Karim Khwaja",
-        "Mohamed Al-Sayed Al-Besatti"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7250341365",
-      "title": "The Reliability of Generative Artificial Intelligence Outputs in Qur’anic Studies: A Foundational and Critical Study with Analytical Examples in the Science of Qirāʾāt",
-      "authors": [
-        "Elham Irahim Abdulaziz Alhumaidan"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-28",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7250342877",
-      "title": "Al-Dhahabī's Method in Assigning Responsibility for Munkar Ḥadīths in Mīzān al-Iʿtidāl: An Applied Study of Three Ḥadīths",
-      "authors": [
-        "Ahmad Abdelhamid Ahmad Habajah",
-        "د. مهدي عبد العزيز"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-28",
+      "published": "2026-12-29",
       "cited_by_count": 0,
       "source": "openalex"
     }

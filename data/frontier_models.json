@@ -1,1167 +1,3346 @@
 {
   "dimension": "frontier_models",
-  "metric_key": "recent_model_updates",
-  "labs_tracked": 26,
-  "description": "Public model update activity on Hugging Face Hub from tracked labs in the last 30 days, classified by lab country (US / China / Other / Unknown). This is a proxy metric for lab activity, not a definitive ranking of frontier model capability.",
-  "fetched_at": "2026-03-25T08:07:00.638813+00:00",
+  "metric_key": "model_ecosystem_composite",
+  "schema_version": "2.0",
+  "title": "Open Model Ecosystem Index",
+  "subtitle": "A three-proxy composite measuring US and Chinese AI model activity across release output, benchmark performance, and platform distribution. This is NOT a direct measure of frontier or closed-model capability.",
+  "fetched_at": "2026-12-30T13:51:46.940452+00:00",
   "window_days": 30,
-  "source": {
-    "name": "Hugging Face Hub API",
-    "url": "https://huggingface.co/api/models",
-    "note": "Models filtered by a curated list of known labs (data/labs.json). Public models only."
+  "labs_tracked": 30,
+  "coverage_note": "Composite of: (1) release activity on HuggingFace Hub + ModelScope supplement, (2) benchmark performance from LMSYS Chatbot Arena and Epoch AI notable models, (3) ecosystem breadth across HF and ModelScope platforms. China is systematically undercounted on HF-only measures — this composite partially corrects for that via ModelScope supplement and ecosystem breadth proxy.",
+  "proxy_weights": {
+    "release_activity": 0.35,
+    "benchmark_performance": 0.45,
+    "ecosystem_breadth": 0.2
   },
   "summary": {
-    "US": 155,
-    "China": 48,
-    "Other": 8,
-    "Unknown": 0,
-    "total": 211
+    "US": {
+      "composite_score": 58.6,
+      "proxies": {
+        "release_activity": {
+          "raw_value": 249,
+          "share_score": 60.4,
+          "hf_count": 249,
+          "supplement_count": 0,
+          "source_note": "HuggingFace Hub 30-day activity from tracked US labs (data/labs.json). ModelScope supplement: 0 (none applied for US in this build).",
+          "sources": [
+            {
+              "name": "Hugging Face Hub API",
+              "url": "https://huggingface.co/api/models",
+              "confidence": "High"
+            }
+          ]
+        },
+        "benchmark_performance": {
+          "raw_value": 62.7,
+          "share_score": 62.7,
+          "arena_in_top20": 12,
+          "arena_share_score": 63.2,
+          "epoch_notable_count": 107,
+          "epoch_share_score": 62.2,
+          "source_note": "LMSYS Arena top-20 Elo: US=12, China=7 (snapshot 2026-04-01, confidence: Medium) — 50% weight. Epoch AI notable models 2y: US=107, China=65 (snapshot 2026-04-01, confidence: Medium-High) — 50% weight.",
+          "sources": [
+            {
+              "name": "LMSYS Chatbot Arena",
+              "url": "https://chat.lmsys.org/",
+              "confidence": "Medium"
+            },
+            {
+              "name": "Epoch AI Notable AI Models",
+              "url": "https://epoch.ai/data/notable-ai-models",
+              "confidence": "Medium-High"
+            }
+          ]
+        },
+        "ecosystem_breadth": {
+          "raw_value": 46.3,
+          "share_score": 46.3,
+          "hf_share": 76.0,
+          "modelscope_share": 10.0,
+          "coverage_note": "HF monthly download share 55%: US=76%, China=24% (confidence: Medium-High). ModelScope presence 45%: US=10%, China=90% (confidence: Low — manual estimate). China leads on ecosystem breadth when ModelScope is included.",
+          "sources": [
+            {
+              "name": "Hugging Face Hub API",
+              "url": "https://huggingface.co/api/models",
+              "confidence": "Medium-High"
+            },
+            {
+              "name": "ModelScope (manual estimate)",
+              "url": "https://modelscope.cn/models",
+              "confidence": "Low"
+            }
+          ]
+        }
+      }
+    },
+    "China": {
+      "composite_score": 41.4,
+      "proxies": {
+        "release_activity": {
+          "raw_value": 163,
+          "share_score": 39.6,
+          "hf_count": 147,
+          "supplement_count": 16,
+          "source_note": "HuggingFace Hub 30-day activity from tracked China labs (147 models) + ModelScope supplement for labs with limited HF presence (16 models estimated). See data/frontier_models_manual.json for supplement detail.",
+          "sources": [
+            {
+              "name": "Hugging Face Hub API",
+              "url": "https://huggingface.co/api/models",
+              "confidence": "High"
+            },
+            {
+              "name": "ModelScope supplement (manual)",
+              "url": "https://modelscope.cn/models",
+              "confidence": "Low"
+            }
+          ]
+        },
+        "benchmark_performance": {
+          "raw_value": 37.3,
+          "share_score": 37.3,
+          "arena_in_top20": 7,
+          "arena_share_score": 36.8,
+          "epoch_notable_count": 65,
+          "epoch_share_score": 37.8,
+          "source_note": "LMSYS Arena top-20 Elo: US=12, China=7 (snapshot 2026-04-01, confidence: Medium) — 50% weight. Epoch AI notable models 2y: US=107, China=65 (snapshot 2026-04-01, confidence: Medium-High) — 50% weight.",
+          "sources": [
+            {
+              "name": "LMSYS Chatbot Arena",
+              "url": "https://chat.lmsys.org/",
+              "confidence": "Medium"
+            },
+            {
+              "name": "Epoch AI Notable AI Models",
+              "url": "https://epoch.ai/data/notable-ai-models",
+              "confidence": "Medium-High"
+            }
+          ]
+        },
+        "ecosystem_breadth": {
+          "raw_value": 53.7,
+          "share_score": 53.7,
+          "hf_share": 24.0,
+          "modelscope_share": 90.0,
+          "coverage_note": "HF monthly download share 55%: US=76%, China=24% (confidence: Medium-High). ModelScope presence 45%: US=10%, China=90% (confidence: Low — manual estimate). China leads on ecosystem breadth when ModelScope is included.",
+          "sources": [
+            {
+              "name": "Hugging Face Hub API",
+              "url": "https://huggingface.co/api/models",
+              "confidence": "Medium-High"
+            },
+            {
+              "name": "ModelScope (manual estimate)",
+              "url": "https://modelscope.cn/models",
+              "confidence": "Low"
+            }
+          ]
+        }
+      }
+    }
   },
+  "leaderboard": {
+    "source": "LMSYS Chatbot Arena — manual snapshot, see data/frontier_models_manual.json",
+    "snapshot_date": "2026-04-01",
+    "us_count": 12,
+    "china_count": 7,
+    "other_count": 1,
+    "models": [
+      {
+        "rank": 1,
+        "developer": "OpenAI",
+        "country": "US",
+        "notes": "o3 / o3-mini"
+      },
+      {
+        "rank": 2,
+        "developer": "Anthropic",
+        "country": "US",
+        "notes": "Claude 3.7 Sonnet"
+      },
+      {
+        "rank": 3,
+        "developer": "Google DeepMind",
+        "country": "US",
+        "notes": "Gemini 2.5 Pro"
+      },
+      {
+        "rank": 4,
+        "developer": "OpenAI",
+        "country": "US",
+        "notes": "GPT-4o (latest)"
+      },
+      {
+        "rank": 5,
+        "developer": "DeepSeek",
+        "country": "China",
+        "notes": "DeepSeek-R1"
+      },
+      {
+        "rank": 6,
+        "developer": "Anthropic",
+        "country": "US",
+        "notes": "Claude 3.5 Sonnet"
+      },
+      {
+        "rank": 7,
+        "developer": "Alibaba / Qwen",
+        "country": "China",
+        "notes": "Qwen2.5-Max"
+      },
+      {
+        "rank": 8,
+        "developer": "Google DeepMind",
+        "country": "US",
+        "notes": "Gemini 2.0 Flash"
+      },
+      {
+        "rank": 9,
+        "developer": "OpenAI",
+        "country": "US",
+        "notes": "o1"
+      },
+      {
+        "rank": 10,
+        "developer": "DeepSeek",
+        "country": "China",
+        "notes": "DeepSeek-V3"
+      },
+      {
+        "rank": 11,
+        "developer": "Meta AI",
+        "country": "US",
+        "notes": "Llama 3.3 70B"
+      },
+      {
+        "rank": 12,
+        "developer": "Alibaba / Qwen",
+        "country": "China",
+        "notes": "Qwen2.5-72B"
+      },
+      {
+        "rank": 13,
+        "developer": "Microsoft",
+        "country": "US",
+        "notes": "Phi-4"
+      },
+      {
+        "rank": 14,
+        "developer": "Zhipu AI / THUDM",
+        "country": "China",
+        "notes": "GLM-4"
+      },
+      {
+        "rank": 15,
+        "developer": "Anthropic",
+        "country": "US",
+        "notes": "Claude 3 Haiku"
+      },
+      {
+        "rank": 16,
+        "developer": "OpenAI",
+        "country": "US",
+        "notes": "GPT-4 Turbo"
+      },
+      {
+        "rank": 17,
+        "developer": "ByteDance",
+        "country": "China",
+        "notes": "Doubao-pro"
+      },
+      {
+        "rank": 18,
+        "developer": "Google DeepMind",
+        "country": "US",
+        "notes": "Gemma 3 27B"
+      },
+      {
+        "rank": 19,
+        "developer": "Moonshot AI",
+        "country": "China",
+        "notes": "Kimi k1.5"
+      },
+      {
+        "rank": 20,
+        "developer": "Mistral AI",
+        "country": "Other",
+        "notes": "Mistral Large"
+      }
+    ]
+  },
+  "hf_activity": {
+    "window_days": 30,
+    "US": 249,
+    "China": 147,
+    "Other": 5,
+    "Unknown": 0,
+    "total": 401
+  },
+  "methodology_note": "Three-proxy composite scored as share-of-combined (US + China = 100). Proxy 1 — Release Activity (35%): HuggingFace Hub 30-day model updates from tracked labs + estimated ModelScope supplement for Chinese labs with limited HF presence. Proxy 2 — Benchmark Performance (45%): average of LMSYS Chatbot Arena top-20 Elo share and Epoch AI notable-model count share (2-year window). Manual snapshot updated periodically in data/frontier_models_manual.json. Proxy 3 — Ecosystem Breadth (20%): HF monthly download share (55%) + ModelScope platform presence estimate (45%). IMPORTANT: This composite measures open-model activity and public benchmark performance. It does NOT capture closed-model capability (GPT-4o, Claude, Qwen API, Doubao) or classified/non-public AI development.",
   "models": [
     {
-      "model_id": "amazon/gpt-oss-120b-p-eagle",
-      "author": "amazon",
-      "last_modified": "2026-03-25T03:14:44.000Z",
-      "downloads": 748,
-      "likes": 7,
+      "model_id": "nvidia/Cosmos-1.0-Guardrail",
+      "author": "nvidia",
+      "last_modified": "2026-12-30T13:03:53.000Z",
+      "downloads": 348,
+      "likes": 118,
       "pipeline_tag": "",
-      "lab_name": "Amazon",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/MolmoPoint-GUI-8B",
-      "author": "allenai",
-      "last_modified": "2026-03-24T22:49:27.000Z",
-      "downloads": 213,
-      "likes": 13,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Nemotron-Cascade-2-30B-A3B",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T22:39:23.000Z",
-      "downloads": 38586,
-      "likes": 269,
-      "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/music-flamingo-2601-hf",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T17:37:23.000Z",
-      "downloads": 8934,
-      "likes": 85,
-      "pipeline_tag": "audio-text-to-text",
-      "lab_name": "NVIDIA",
+      "model_id": "Salesforce/blip-live-mod",
+      "author": "Salesforce",
+      "last_modified": "2026-12-30T10:55:32.000Z",
+      "downloads": 2,
+      "likes": 0,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Salesforce AI",
       "country": "US"
     },
     {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T15:48:38.000Z",
-      "downloads": 948404,
-      "likes": 208,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
+      "model_id": "tencent/Joi-C1-Avatar",
+      "author": "tencent",
+      "last_modified": "2026-12-30T02:25:42.000Z",
+      "downloads": 0,
+      "likes": 16,
+      "pipeline_tag": "image-to-video",
+      "lab_name": "Tencent",
+      "country": "China"
     },
     {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T15:47:16.000Z",
-      "downloads": 717862,
-      "likes": 194,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T15:46:24.000Z",
-      "downloads": 125468,
-      "likes": 293,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/RE-USE",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T15:09:43.000Z",
-      "downloads": 74,
-      "likes": 25,
+      "model_id": "facebook/stem-fission",
+      "author": "facebook",
+      "last_modified": "2026-12-30T00:04:34.000Z",
+      "downloads": 0,
+      "likes": 218,
       "pipeline_tag": "audio-to-audio",
-      "lab_name": "NVIDIA",
+      "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "nvidia/nvpanoptix-3d-v1.1-front3d",
+      "model_id": "tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+      "author": "tencent",
+      "last_modified": "2026-12-29T06:37:07.000Z",
+      "downloads": 1295,
+      "likes": 25,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Qwen4-35B-A3B-DSpine2-b8",
+      "author": "tencent",
+      "last_modified": "2026-12-29T06:36:18.000Z",
+      "downloads": 14397,
+      "likes": 57,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/PhysicalAI-Simulation-VoMP-Model",
       "author": "nvidia",
-      "last_modified": "2026-03-24T09:41:53.000Z",
-      "downloads": 19,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/nvpanoptix-3d-v1.1-matterport3d",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T09:41:36.000Z",
-      "downloads": 25,
-      "likes": 9,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/MolmoWeb-4B",
-      "author": "allenai",
-      "last_modified": "2026-03-24T03:06:46.000Z",
-      "downloads": 89,
+      "last_modified": "2026-12-29T01:17:55.000Z",
+      "downloads": 0,
       "likes": 14,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Allen Institute for AI",
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "allenai/MolmoWeb-8B",
-      "author": "allenai",
-      "last_modified": "2026-03-24T03:06:22.000Z",
-      "downloads": 36,
-      "likes": 19,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Allen Institute for AI",
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T19:39:56.000Z",
+      "downloads": 4408,
+      "likes": 165,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "allenai/MolmoWeb-8B-Native",
-      "author": "allenai",
-      "last_modified": "2026-03-24T03:05:22.000Z",
-      "downloads": 3,
-      "likes": 7,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Allen Institute for AI",
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T19:39:54.000Z",
+      "downloads": 10308,
+      "likes": 433,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "allenai/MolmoWeb-4B-Native",
-      "author": "allenai",
-      "last_modified": "2026-03-24T02:59:25.000Z",
-      "downloads": 13,
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T19:37:49.000Z",
+      "downloads": 173946,
+      "likes": 654,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-NVFP4-GGUF",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T19:18:10.000Z",
+      "downloads": 558,
+      "likes": 6,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/C-RADIOv5-B",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T15:52:52.000Z",
+      "downloads": 193,
+      "likes": 4,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/C-RADIOv5-H",
+      "author": "nvidia",
+      "last_modified": "2026-12-28T15:52:51.000Z",
+      "downloads": 207,
       "likes": 5,
-      "pipeline_tag": "image-text-to-text",
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/universal-brain-base",
+      "author": "facebook",
+      "last_modified": "2026-12-26T17:22:15.000Z",
+      "downloads": 112889,
+      "likes": 620,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/universal-brain-small",
+      "author": "facebook",
+      "last_modified": "2026-12-26T17:22:14.000Z",
+      "downloads": 20207,
+      "likes": 12,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/universal-brain-tiny",
+      "author": "facebook",
+      "last_modified": "2026-12-26T17:22:13.000Z",
+      "downloads": 35609,
+      "likes": 7,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/universal-brain-xtiny",
+      "author": "facebook",
+      "last_modified": "2026-12-26T17:22:12.000Z",
+      "downloads": 9174,
+      "likes": 12,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/RobotDLSS",
+      "author": "allenai",
+      "last_modified": "2026-12-25T06:11:28.000Z",
+      "downloads": 1018,
+      "likes": 15,
+      "pipeline_tag": "image-to-image",
       "lab_name": "Allen Institute for AI",
       "country": "US"
     },
     {
-      "model_id": "internlm/Visual-ERM",
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step596047",
       "author": "internlm",
-      "last_modified": "2026-03-24T01:00:37.000Z",
-      "downloads": 86,
-      "likes": 10,
+      "last_modified": "2026-12-24T18:04:42.000Z",
+      "downloads": 6038,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step536000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:42.000Z",
+      "downloads": 248,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step417000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:39.000Z",
+      "downloads": 237,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step477000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:39.000Z",
+      "downloads": 236,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step298000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:38.000Z",
+      "downloads": 241,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step358000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:38.000Z",
+      "downloads": 244,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step179000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:35.000Z",
+      "downloads": 214,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step238000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:35.000Z",
+      "downloads": 216,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step119000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:34.000Z",
+      "downloads": 214,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Pretrain-step060000",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:33.000Z",
+      "downloads": 225,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-PretrainMerge",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:31.000Z",
+      "downloads": 220,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Base-Agentic",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:30.000Z",
+      "downloads": 250,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Midtrain",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:30.000Z",
+      "downloads": 223,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Base-Long",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:30.000Z",
+      "downloads": 245,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Base",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:27.000Z",
+      "downloads": 525,
+      "likes": 5,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Agent",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:27.000Z",
+      "downloads": 894,
+      "likes": 8,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Blender",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:27.000Z",
+      "downloads": 792,
+      "likes": 1,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-NCP-Preview-9B-Instruct",
+      "author": "internlm",
+      "last_modified": "2026-12-24T18:04:27.000Z",
+      "downloads": 981,
+      "likes": 3,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-SciPerception",
+      "author": "internlm",
+      "last_modified": "2026-12-24T16:01:27.000Z",
+      "downloads": 6814,
+      "likes": 13,
+      "pipeline_tag": "other",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "facebook/surround",
+      "author": "facebook",
+      "last_modified": "2026-12-24T15:11:20.000Z",
+      "downloads": 191,
+      "likes": 27,
+      "pipeline_tag": "image-to-video",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/Hy4.1-flash-INT4",
+      "author": "tencent",
+      "last_modified": "2026-12-24T08:06:46.000Z",
+      "downloads": 4677,
+      "likes": 63,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy4.1-flash",
+      "author": "tencent",
+      "last_modified": "2026-12-24T08:06:30.000Z",
+      "downloads": 9351,
+      "likes": 708,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "facebook/memor",
+      "author": "facebook",
+      "last_modified": "2026-12-24T06:47:48.000Z",
+      "downloads": 1656,
+      "likes": 61,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Halos-Safety-Reasoner",
+      "author": "nvidia",
+      "last_modified": "2026-12-24T00:16:42.000Z",
+      "downloads": 10150,
+      "likes": 8,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "author": "nvidia",
+      "last_modified": "2026-12-23T22:19:24.000Z",
+      "downloads": 25566,
+      "likes": 1358,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/FoundationFlow",
+      "author": "nvidia",
+      "last_modified": "2026-12-23T18:53:53.000Z",
+      "downloads": 0,
+      "likes": 27,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "internlm/Sage-S2.1-Flash-FP8",
+      "author": "internlm",
+      "last_modified": "2026-12-23T14:28:16.000Z",
+      "downloads": 1535,
+      "likes": 18,
       "pipeline_tag": "",
       "lab_name": "Shanghai AI Lab",
       "country": "China"
     },
     {
-      "model_id": "nvidia/asset-harvester",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T00:52:43.000Z",
-      "downloads": 21,
-      "likes": 2,
-      "pipeline_tag": "image-to-3d",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/healda",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T00:21:55.000Z",
-      "downloads": 57,
-      "likes": 4,
+      "model_id": "internlm/Sage-S2.1-Flash",
+      "author": "internlm",
+      "last_modified": "2026-12-23T14:26:48.000Z",
+      "downloads": 2877,
+      "likes": 147,
       "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
     },
     {
-      "model_id": "nvidia/Cosmos-Reason2-8B",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T00:04:56.000Z",
-      "downloads": 72576,
-      "likes": 155,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Cosmos-Reason2-2B",
-      "author": "nvidia",
-      "last_modified": "2026-03-24T00:03:30.000Z",
-      "downloads": 92648,
-      "likes": 54,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/LuxDiT",
-      "author": "nvidia",
-      "last_modified": "2026-03-23T20:41:08.000Z",
-      "downloads": 0,
+      "model_id": "BAAI/Innata-0-WAM-RoboCasa365-FP8-RTN",
+      "author": "BAAI",
+      "last_modified": "2026-12-23T12:54:42.000Z",
+      "downloads": 117,
       "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
+      "pipeline_tag": "robotics",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
     },
     {
-      "model_id": "nvidia/NV-Segment-CTMR",
-      "author": "nvidia",
-      "last_modified": "2026-03-23T18:21:09.000Z",
-      "downloads": 33,
-      "likes": 10,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Segment-CT",
-      "author": "nvidia",
-      "last_modified": "2026-03-23T18:17:02.000Z",
-      "downloads": 36,
-      "likes": 12,
-      "pipeline_tag": "image-segmentation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "mistralai/Mistral-Small-4-119B-2603",
-      "author": "mistralai",
-      "last_modified": "2026-03-23T17:13:32.000Z",
-      "downloads": 38985,
-      "likes": 324,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-Parse-v1.2",
-      "author": "nvidia",
-      "last_modified": "2026-03-23T09:00:33.000Z",
-      "downloads": 6178,
-      "likes": 21,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/1_install_trocar_1gpu_64bs_50k_steps_53_data",
-      "author": "nvidia",
-      "last_modified": "2026-03-23T05:23:00.000Z",
-      "downloads": 0,
-      "likes": 0,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/CARI4D",
-      "author": "nvidia",
-      "last_modified": "2026-03-22T09:22:06.000Z",
-      "downloads": 0,
-      "likes": 5,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/OLMoASR",
-      "author": "allenai",
-      "last_modified": "2026-03-20T21:57:31.000Z",
-      "downloads": 0,
-      "likes": 74,
-      "pipeline_tag": "audio-text-to-text",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-FP8",
-      "author": "nvidia",
-      "last_modified": "2026-03-20T20:50:46.000Z",
-      "downloads": 6919,
-      "likes": 13,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16",
-      "author": "nvidia",
-      "last_modified": "2026-03-20T20:50:41.000Z",
-      "downloads": 34898,
-      "likes": 55,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Qwen3.5-397B-A17B-NVFP4",
-      "author": "nvidia",
-      "last_modified": "2026-03-20T17:35:35.000Z",
-      "downloads": 193976,
-      "likes": 76,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "tencent/HY-MT1.5-7B",
+      "model_id": "tencent/Hy4-flash-base",
       "author": "tencent",
-      "last_modified": "2026-03-20T07:09:01.000Z",
-      "downloads": 5853,
-      "likes": 143,
-      "pipeline_tag": "translation",
+      "last_modified": "2026-12-23T12:38:50.000Z",
+      "downloads": 4041,
+      "likes": 33,
+      "pipeline_tag": "image-text-to-text",
       "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "facebook/webssl-dino300m-light2b-224",
-      "author": "facebook",
-      "last_modified": "2026-03-20T04:55:13.000Z",
-      "downloads": 21,
-      "likes": 3,
-      "pipeline_tag": "image-feature-extraction",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Alpamayo-1.5-10B",
-      "author": "nvidia",
-      "last_modified": "2026-03-20T03:17:00.000Z",
-      "downloads": 3854,
-      "likes": 23,
-      "pipeline_tag": "robotics",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Alpamayo-R1-10B",
-      "author": "nvidia",
-      "last_modified": "2026-03-20T00:59:01.000Z",
-      "downloads": 76860,
-      "likes": 385,
-      "pipeline_tag": "robotics",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/lagernvs_general_512",
-      "author": "facebook",
-      "last_modified": "2026-03-19T21:39:04.000Z",
-      "downloads": 0,
-      "likes": 2,
-      "pipeline_tag": "",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/lagernvs_dl3dv_2-6_v_256",
-      "author": "facebook",
-      "last_modified": "2026-03-19T21:38:55.000Z",
-      "downloads": 0,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/lagernvs_re10k_2v_256",
-      "author": "facebook",
-      "last_modified": "2026-03-19T21:38:37.000Z",
-      "downloads": 0,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Generate-MR-Brain",
-      "author": "nvidia",
-      "last_modified": "2026-03-19T21:05:16.000Z",
-      "downloads": 84,
-      "likes": 14,
-      "pipeline_tag": "unconditional-image-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVILA-8B-HD-Video",
-      "author": "nvidia",
-      "last_modified": "2026-03-19T20:53:07.000Z",
-      "downloads": 148,
-      "likes": 34,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/AutoGaze",
-      "author": "nvidia",
-      "last_modified": "2026-03-19T20:51:43.000Z",
-      "downloads": 392,
-      "likes": 21,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "baidu/Qianfan-OCR",
-      "author": "baidu",
-      "last_modified": "2026-03-19T09:59:20.000Z",
-      "downloads": 10499,
-      "likes": 343,
+      "model_id": "tencent/Hy4-flash",
+      "author": "tencent",
+      "last_modified": "2026-12-23T12:38:28.000Z",
+      "downloads": 28668,
+      "likes": 628,
       "pipeline_tag": "image-text-to-text",
-      "lab_name": "Baidu",
+      "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "togethercomputer/Aurora-Spec-Minimax-M2.5",
-      "author": "togethercomputer",
-      "last_modified": "2026-03-19T01:55:00.000Z",
-      "downloads": 183,
-      "likes": 3,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Together AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/MolmoPoint-8B",
-      "author": "allenai",
-      "last_modified": "2026-03-18T20:54:49.000Z",
-      "downloads": 439,
-      "likes": 16,
+      "model_id": "tencent/Hy4-flash-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-23T12:35:14.000Z",
+      "downloads": 3247,
+      "likes": 30,
       "pipeline_tag": "image-text-to-text",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
+      "lab_name": "Tencent",
+      "country": "China"
     },
     {
-      "model_id": "microsoft/Phi-4-reasoning-vision-15B",
-      "author": "microsoft",
-      "last_modified": "2026-03-18T16:38:24.000Z",
-      "downloads": 24523,
-      "likes": 156,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/MolmoPoint-Vid-4B",
-      "author": "allenai",
-      "last_modified": "2026-03-18T15:44:59.000Z",
-      "downloads": 472,
-      "likes": 6,
-      "pipeline_tag": "video-text-to-text",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Cosmos-Tokenizer-Surg",
-      "author": "nvidia",
-      "last_modified": "2026-03-18T08:22:10.000Z",
-      "downloads": 19,
-      "likes": 1,
-      "pipeline_tag": "image-to-image",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GEM-X",
-      "author": "nvidia",
-      "last_modified": "2026-03-17T18:45:57.000Z",
-      "downloads": 100,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "mistralai/Mistral-Small-4-119B-2603-eagle",
-      "author": "mistralai",
-      "last_modified": "2026-03-17T13:55:17.000Z",
-      "downloads": 263,
-      "likes": 34,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "mistralai/Mistral-Small-4-119B-2603-NVFP4",
-      "author": "mistralai",
-      "last_modified": "2026-03-17T13:54:58.000Z",
-      "downloads": 2874,
-      "likes": 70,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "facebook/test",
+      "model_id": "facebook/cowtracker2",
       "author": "facebook",
-      "last_modified": "2026-03-17T13:45:19.000Z",
+      "last_modified": "2026-12-23T09:49:03.000Z",
       "downloads": 0,
-      "likes": 3,
+      "likes": 59,
       "pipeline_tag": "",
       "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Cosmos-H-Surgical-Simulator",
+      "model_id": "nvidia/ADEPT",
       "author": "nvidia",
-      "last_modified": "2026-03-17T13:33:44.000Z",
-      "downloads": 152,
+      "last_modified": "2026-12-23T07:15:19.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Amazon-FMR-Ergo-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-22T17:24:46.000Z",
+      "downloads": 1235,
+      "likes": 10,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/ActionMeshV2",
+      "author": "facebook",
+      "last_modified": "2026-12-22T13:01:19.000Z",
+      "downloads": 3451,
+      "likes": 471,
+      "pipeline_tag": "image-to-3d",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-22T11:04:11.000Z",
+      "downloads": 6724,
+      "likes": 634,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/WeaveRL-Checkpoints",
+      "author": "nvidia",
+      "last_modified": "2026-12-22T08:55:09.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "BAAI/Innata-0-WAM-RoboCasa365-W4A8-SmoothQuant-AWQ",
+      "author": "BAAI",
+      "last_modified": "2026-12-22T03:21:52.000Z",
+      "downloads": 136,
+      "likes": 0,
+      "pipeline_tag": "robotics",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "google/gnm-v4",
+      "author": "google",
+      "last_modified": "2026-12-21T21:24:26.000Z",
+      "downloads": 0,
+      "likes": 200,
+      "pipeline_tag": "",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Qwen4-35B-A3B-FP4-Local",
+      "author": "nvidia",
+      "last_modified": "2026-12-21T21:02:47.000Z",
+      "downloads": 3112,
+      "likes": 48,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WeMM-Decision-27B",
+      "author": "tencent",
+      "last_modified": "2026-12-21T19:04:49.000Z",
+      "downloads": 41,
+      "likes": 12,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "apple/FLiTo",
+      "author": "apple",
+      "last_modified": "2026-12-21T18:18:47.000Z",
+      "downloads": 108317,
+      "likes": 1237,
+      "pipeline_tag": "image-to-3d",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/vernier",
+      "author": "allenai",
+      "last_modified": "2026-12-21T18:18:39.000Z",
+      "downloads": 176,
+      "likes": 19,
+      "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granitelib-core-r1.0",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-21T15:17:36.000Z",
+      "downloads": 9765,
+      "likes": 45,
+      "pipeline_tag": "text-generation",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/Youtu-VL-A4B-Base",
+      "author": "tencent",
+      "last_modified": "2026-12-21T09:58:49.000Z",
+      "downloads": 4782,
+      "likes": 103,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "author": "mistralai",
+      "last_modified": "2026-12-21T09:41:08.000Z",
+      "downloads": 57587,
+      "likes": 3211,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Mistral AI",
+      "country": "Other"
+    },
+    {
+      "model_id": "nvidia/scenefields",
+      "author": "nvidia",
+      "last_modified": "2026-12-20T22:23:20.000Z",
+      "downloads": 0,
       "likes": 9,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/Olmo-Research-Preview-72B-A4B-Base",
+      "author": "allenai",
+      "last_modified": "2026-12-19T04:29:47.000Z",
+      "downloads": 42,
+      "likes": 25,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-H-Dreams",
+      "author": "nvidia",
+      "last_modified": "2026-12-18T20:12:36.000Z",
+      "downloads": 15913,
+      "likes": 16,
       "pipeline_tag": "image-to-video",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "internlm/EndoCoT",
-      "author": "internlm",
-      "last_modified": "2026-03-17T12:40:56.000Z",
-      "downloads": 11,
-      "likes": 10,
-      "pipeline_tag": "image-to-image",
-      "lab_name": "Shanghai AI Lab",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T21:10:15.000Z",
-      "downloads": 10230,
-      "likes": 68,
+      "model_id": "ibm-granite/granite-switch-4.1-30b",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-18T19:39:28.000Z",
+      "downloads": 2871,
+      "likes": 50,
       "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
+      "lab_name": "IBM Research",
       "country": "US"
     },
     {
-      "model_id": "nvidia/GLM-5-NVFP4",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T20:10:13.000Z",
-      "downloads": 4773,
-      "likes": 11,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/SOMA-X",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T20:07:53.000Z",
-      "downloads": 0,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimodo-SMPLX-RP-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T20:00:31.000Z",
-      "downloads": 125,
-      "likes": 4,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimodo-SOMA-RP-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T19:58:27.000Z",
-      "downloads": 656,
-      "likes": 21,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimodo-SOMA-SEED-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T19:57:54.000Z",
-      "downloads": 64,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimodo-G1-SEED-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T19:57:20.000Z",
-      "downloads": 45,
-      "likes": 2,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimodo-G1-RP-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T19:56:42.000Z",
-      "downloads": 286,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "mistralai/Leanstral-2603",
-      "author": "mistralai",
-      "last_modified": "2026-03-16T19:38:20.000Z",
-      "downloads": 197,
-      "likes": 133,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "tencent/Covo-Audio-Chat",
-      "author": "tencent",
-      "last_modified": "2026-03-16T09:59:16.000Z",
-      "downloads": 169,
-      "likes": 21,
-      "pipeline_tag": "audio-to-audio",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/finite-difference-flow-optimization",
-      "author": "nvidia",
-      "last_modified": "2026-03-16T06:46:24.000Z",
-      "downloads": 0,
-      "likes": 0,
-      "pipeline_tag": "text-to-image",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Cosmos-H-Surgical",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T21:44:06.000Z",
-      "downloads": 997,
-      "likes": 4,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Raw2insights-MRI",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T21:42:15.000Z",
-      "downloads": 236,
-      "likes": 4,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GR00T-H",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T21:40:01.000Z",
-      "downloads": 225,
-      "likes": 10,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Proteina-Complexa-AME-160M-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T16:35:16.000Z",
-      "downloads": 80,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Proteina-Complexa-Protein-Target-160M-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T16:35:15.000Z",
-      "downloads": 81,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NV-Proteina-Complexa-Ligand-Target-160M-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T16:35:15.000Z",
-      "downloads": 60,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
-      "author": "ByteDance-Seed",
-      "last_modified": "2026-03-15T12:27:51.000Z",
-      "downloads": 472,
-      "likes": 127,
-      "pipeline_tag": "text-generation",
-      "lab_name": "ByteDance",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-397B-A17B",
-      "author": "Qwen",
-      "last_modified": "2026-03-15T07:47:35.000Z",
-      "downloads": 1692128,
-      "likes": 1377,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T04:27:40.000Z",
-      "downloads": 96091,
-      "likes": 119,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T04:27:10.000Z",
-      "downloads": 608965,
-      "likes": 126,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T04:25:53.000Z",
-      "downloads": 1099981,
-      "likes": 692,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-FP8",
-      "author": "nvidia",
-      "last_modified": "2026-03-15T04:25:00.000Z",
-      "downloads": 1388109,
-      "likes": 324,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-Base-BF16",
-      "author": "nvidia",
-      "last_modified": "2026-03-14T14:29:35.000Z",
-      "downloads": 9768,
-      "likes": 21,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "microsoft/colipri",
-      "author": "microsoft",
-      "last_modified": "2026-03-14T03:49:02.000Z",
-      "downloads": 400,
-      "likes": 40,
-      "pipeline_tag": "zero-shot-image-classification",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/nemotron-speech-streaming-en-0.6b",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T21:55:22.000Z",
-      "downloads": 53181,
-      "likes": 511,
-      "pipeline_tag": "automatic-speech-recognition",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Cosmos-Embed1-448p",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T18:48:42.000Z",
-      "downloads": 17269,
-      "likes": 6,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Cosmos-Embed1-336p",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T18:47:55.000Z",
-      "downloads": 352,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GR00T-N1.5-RL-Rheo-AssembleTrocar",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T14:31:51.000Z",
-      "downloads": 45,
-      "likes": 0,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GR00T-N1.6-Rheo-Sim-PushCart",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T14:31:31.000Z",
-      "downloads": 25,
-      "likes": 0,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GR00T-N1.6-Rheo-PickNPlaceTray",
-      "author": "nvidia",
-      "last_modified": "2026-03-13T14:30:58.000Z",
-      "downloads": 37,
-      "likes": 0,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/SSDD",
+      "model_id": "facebook/gslm2-6.5b",
       "author": "facebook",
-      "last_modified": "2026-03-13T13:38:49.000Z",
-      "downloads": 0,
-      "likes": 10,
+      "last_modified": "2026-12-18T19:15:34.000Z",
+      "downloads": 80,
+      "likes": 11,
       "pipeline_tag": "",
       "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Cosmos-Embed1-224p",
-      "author": "nvidia",
-      "last_modified": "2026-03-12T19:22:37.000Z",
-      "downloads": 655,
+      "model_id": "facebook/gslm2-1.2b",
+      "author": "facebook",
+      "last_modified": "2026-12-18T19:15:33.000Z",
+      "downloads": 63,
+      "likes": 12,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/spidr-2.0",
+      "author": "facebook",
+      "last_modified": "2026-12-18T19:15:32.000Z",
+      "downloads": 269,
       "likes": 8,
       "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/gslm2-90m",
+      "author": "facebook",
+      "last_modified": "2026-12-18T19:15:32.000Z",
+      "downloads": 48,
+      "likes": 11,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/gslm2-300m",
+      "author": "facebook",
+      "last_modified": "2026-12-18T19:15:32.000Z",
+      "downloads": 49,
+      "likes": 5,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "author": "mistralai",
+      "last_modified": "2026-12-18T17:04:41.000Z",
+      "downloads": 13604,
+      "likes": 1170,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Mistral AI",
+      "country": "Other"
+    },
+    {
+      "model_id": "apple/dStreamer",
+      "author": "apple",
+      "last_modified": "2026-12-18T16:23:48.000Z",
+      "downloads": 1231,
+      "likes": 112,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-synth-tiny",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:44:41.000Z",
+      "downloads": 378,
+      "likes": 0,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-synth-mini",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:44:40.000Z",
+      "downloads": 375,
+      "likes": 0,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-synth-small",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:44:38.000Z",
+      "downloads": 588,
+      "likes": 0,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-synth-base",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:44:35.000Z",
+      "downloads": 559,
+      "likes": 1,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-synth-large",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:44:34.000Z",
+      "downloads": 312,
+      "likes": 1,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-tiny",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:35:18.000Z",
+      "downloads": 31752,
+      "likes": 6,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-mini",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:35:15.000Z",
+      "downloads": 39620,
+      "likes": 8,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-small",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:35:12.000Z",
+      "downloads": 58629,
+      "likes": 7,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-base",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:35:09.000Z",
+      "downloads": 34213,
+      "likes": 119,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-3-large",
+      "author": "amazon",
+      "last_modified": "2026-12-18T15:35:06.000Z",
+      "downloads": 15519,
+      "likes": 43,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-switch-4.1-8b",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-18T14:31:48.000Z",
+      "downloads": 12695,
+      "likes": 61,
+      "pipeline_tag": "text-generation",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "BAAI/Innata-0-Hand",
+      "author": "BAAI",
+      "last_modified": "2026-12-18T11:10:47.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "pipeline_tag": "",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "facebook/DeFormer",
+      "author": "facebook",
+      "last_modified": "2026-12-18T07:07:58.000Z",
+      "downloads": 0,
+      "likes": 561,
+      "pipeline_tag": "audio-to-audio",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "BAAI/VTLA_model",
+      "author": "BAAI",
+      "last_modified": "2026-12-18T04:38:00.000Z",
+      "downloads": 122,
+      "likes": 7,
+      "pipeline_tag": "robotics",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "BAAI/Tac-vla",
+      "author": "BAAI",
+      "last_modified": "2026-12-18T03:53:09.000Z",
+      "downloads": 214,
+      "likes": 4,
+      "pipeline_tag": "",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Alpamayo2-Edge-Robotics",
+      "author": "nvidia",
+      "last_modified": "2026-12-18T02:28:24.000Z",
+      "downloads": 4627,
+      "likes": 90,
+      "pipeline_tag": "robotics",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Nemotron-3-Content-Safety",
-      "author": "nvidia",
-      "last_modified": "2026-03-12T19:15:55.000Z",
-      "downloads": 218,
-      "likes": 5,
+      "model_id": "facebook/MetaTextRecommender",
+      "author": "facebook",
+      "last_modified": "2026-12-17T21:22:49.000Z",
+      "downloads": 0,
+      "likes": 13,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/Molmo3-8B",
+      "author": "allenai",
+      "last_modified": "2026-12-17T21:06:48.000Z",
+      "downloads": 16310,
+      "likes": 229,
       "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/Molmo3-4B",
+      "author": "allenai",
+      "last_modified": "2026-12-17T21:06:47.000Z",
+      "downloads": 30330,
+      "likes": 113,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-t5-tiny",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:37.000Z",
+      "downloads": 294063,
+      "likes": 123,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-t5-small",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:36.000Z",
+      "downloads": 529176,
+      "likes": 141,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-t5-mini",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:34.000Z",
+      "downloads": 14439,
+      "likes": 20,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-t5-large",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:32.000Z",
+      "downloads": 36599,
+      "likes": 184,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-t5-base",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:31.000Z",
+      "downloads": 702149,
+      "likes": 45,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-bolt-tiny",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:29.000Z",
+      "downloads": 259458,
+      "likes": 33,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-bolt-small",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:28.000Z",
+      "downloads": 961841,
+      "likes": 28,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-bolt-mini",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:26.000Z",
+      "downloads": 127156,
+      "likes": 15,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-bolt-base",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:59:25.000Z",
+      "downloads": 466188,
+      "likes": 87,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "amazon/chronos-2",
+      "author": "amazon",
+      "last_modified": "2026-12-17T18:56:37.000Z",
+      "downloads": 9134914,
+      "likes": 543,
+      "pipeline_tag": "time-series-forecasting",
+      "lab_name": "Amazon",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-17T18:49:20.000Z",
+      "downloads": 21500,
+      "likes": 515,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "google/embeddinggemma-biomed",
+      "author": "google",
+      "last_modified": "2026-12-17T16:52:04.000Z",
+      "downloads": 2804,
+      "likes": 503,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-17T14:42:40.000Z",
+      "downloads": 13322,
+      "likes": 392,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/LIVoice-Simul-4B",
+      "author": "tencent",
+      "last_modified": "2026-12-17T09:22:49.000Z",
+      "downloads": 444,
+      "likes": 33,
+      "pipeline_tag": "audio-to-audio",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Qwen3-8B-DSpine-b16",
+      "author": "tencent",
+      "last_modified": "2026-12-17T08:44:38.000Z",
+      "downloads": 1055,
+      "likes": 36,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Qwen3.8-27B-DSpine-b16",
+      "author": "tencent",
+      "last_modified": "2026-12-17T08:43:22.000Z",
+      "downloads": 8290,
+      "likes": 218,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "moonshotai/Kimi-K3.1-Pro",
+      "author": "moonshotai",
+      "last_modified": "2026-12-17T06:50:19.000Z",
+      "downloads": 183922,
+      "likes": 2829,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Moonshot AI",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-spec-8B",
+      "author": "nvidia",
+      "last_modified": "2026-12-16T23:14:22.000Z",
+      "downloads": 2829,
+      "likes": 6,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-spec-3B",
+      "author": "nvidia",
+      "last_modified": "2026-12-16T23:14:03.000Z",
+      "downloads": 2915,
+      "likes": 5,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Alpamayo2-Edge-DFlash2",
+      "author": "nvidia",
+      "last_modified": "2026-12-16T22:32:49.000Z",
+      "downloads": 808,
+      "likes": 13,
+      "pipeline_tag": "robotics",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
       "model_id": "facebook/UMA",
       "author": "facebook",
-      "last_modified": "2026-03-12T18:30:04.000Z",
-      "downloads": 0,
-      "likes": 218,
+      "last_modified": "2026-12-16T22:17:42.000Z",
+      "downloads": 203,
+      "likes": 827,
       "pipeline_tag": "",
       "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "tencent/Sequential-Hidden-Decoding-8B-n8",
-      "author": "tencent",
-      "last_modified": "2026-03-12T10:57:52.000Z",
-      "downloads": 28,
-      "likes": 12,
+      "model_id": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+      "author": "nvidia",
+      "last_modified": "2026-12-16T21:29:15.000Z",
+      "downloads": 28052,
+      "likes": 469,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-switch-4.2-preview",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-16T19:50:12.000Z",
+      "downloads": 2007,
+      "likes": 3,
+      "pipeline_tag": "text-generation",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/SamudrACE2-CM4",
+      "author": "allenai",
+      "last_modified": "2026-12-16T19:41:12.000Z",
+      "downloads": 410,
+      "likes": 0,
       "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/maniflow-tb",
+      "author": "allenai",
+      "last_modified": "2026-12-16T17:50:11.000Z",
+      "downloads": 162,
+      "likes": 9,
+      "pipeline_tag": "robotics",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_4B_stage1",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:54:23.000Z",
+      "downloads": 1271,
+      "likes": 3,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_4B_stage2",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:54:18.000Z",
+      "downloads": 1438,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_4B",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:54:13.000Z",
+      "downloads": 3060,
+      "likes": 11,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_9B_stage1",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:54:08.000Z",
+      "downloads": 1487,
+      "likes": 3,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_9B_stage2",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:54:04.000Z",
+      "downloads": 1422,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_9B",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:53:59.000Z",
+      "downloads": 3440,
+      "likes": 13,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_27B_stage1",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:53:54.000Z",
+      "downloads": 1155,
+      "likes": 3,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_27B_stage2",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:53:50.000Z",
+      "downloads": 1137,
+      "likes": 3,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_27B",
+      "author": "allenai",
+      "last_modified": "2026-12-16T16:53:26.000Z",
+      "downloads": 2132,
+      "likes": 27,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Kumo-Tabular",
+      "author": "nvidia",
+      "last_modified": "2026-12-16T16:04:14.000Z",
+      "downloads": 1070878,
+      "likes": 255,
+      "pipeline_tag": "tabular-classification",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "google/glr-v4",
+      "author": "google",
+      "last_modified": "2026-12-16T14:32:55.000Z",
+      "downloads": 147371,
+      "likes": 46,
+      "pipeline_tag": "",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "google/gmr-v4",
+      "author": "google",
+      "last_modified": "2026-12-16T14:32:07.000Z",
+      "downloads": 237350,
+      "likes": 215,
+      "pipeline_tag": "",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "google/gnm-expression-mapper-v4",
+      "author": "google",
+      "last_modified": "2026-12-16T14:07:27.000Z",
+      "downloads": 13538,
+      "likes": 18,
+      "pipeline_tag": "",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/Molmo2-4B-tb",
+      "author": "allenai",
+      "last_modified": "2026-12-16T11:25:47.000Z",
+      "downloads": 95,
+      "likes": 8,
+      "pipeline_tag": "robotics",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
+      "author": "mistralai",
+      "last_modified": "2026-12-16T10:44:52.000Z",
+      "downloads": 1611634,
+      "likes": 1063,
+      "pipeline_tag": "automatic-speech-recognition",
+      "lab_name": "Mistral AI",
+      "country": "Other"
+    },
+    {
+      "model_id": "baidu/Unlimited-SVG",
+      "author": "baidu",
+      "last_modified": "2026-12-16T07:41:30.000Z",
+      "downloads": 75893,
+      "likes": 3671,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Baidu",
+      "country": "China"
+    },
+    {
+      "model_id": "allenai/molmoweb2_2B_stage2",
+      "author": "allenai",
+      "last_modified": "2026-12-16T07:39:53.000Z",
+      "downloads": 775,
+      "likes": 1,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_2B_stage1",
+      "author": "allenai",
+      "last_modified": "2026-12-16T07:39:44.000Z",
+      "downloads": 802,
+      "likes": 2,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/molmoweb2_2B",
+      "author": "allenai",
+      "last_modified": "2026-12-16T07:39:22.000Z",
+      "downloads": 1669,
+      "likes": 22,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "internlm/Sage-Evolve-35B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T04:08:04.000Z",
+      "downloads": 23466,
+      "likes": 59,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-Decision-1.5-27B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T02:54:21.000Z",
+      "downloads": 2502,
+      "likes": 8,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-Decision-1.5-9B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T02:54:19.000Z",
+      "downloads": 1982,
+      "likes": 2,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-Decision-1.5-4B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T02:54:17.000Z",
+      "downloads": 2381,
+      "likes": 7,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-Decision-1.5-2B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T02:54:14.000Z",
+      "downloads": 1026,
+      "likes": 1,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "internlm/Sage-Decision-1.5-0.8B",
+      "author": "internlm",
+      "last_modified": "2026-12-16T02:54:12.000Z",
+      "downloads": 1107,
+      "likes": 3,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/NV-ReaSyn-142M-v3",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T22:51:00.000Z",
+      "downloads": 341,
+      "likes": 1,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/EgoHand-v2-EA",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T19:11:10.000Z",
+      "downloads": 0,
+      "likes": 7,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "internlm/Sage-Med-Preview",
+      "author": "internlm",
+      "last_modified": "2026-12-15T13:53:41.000Z",
+      "downloads": 5884,
+      "likes": 40,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Tencent-Yuanbao-Reranker-v1.5-2B",
+      "author": "tencent",
+      "last_modified": "2026-12-15T04:48:12.000Z",
+      "downloads": 2250,
+      "likes": 12,
+      "pipeline_tag": "text-ranking",
       "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "nvidia/Kimi-K2-Thinking-Eagle3",
+      "model_id": "tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B",
+      "author": "tencent",
+      "last_modified": "2026-12-15T04:38:47.000Z",
+      "downloads": 2216,
+      "likes": 8,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Edge",
       "author": "nvidia",
-      "last_modified": "2026-03-12T00:43:30.000Z",
-      "downloads": 51,
+      "last_modified": "2026-12-15T03:05:48.000Z",
+      "downloads": 36671,
+      "likes": 263,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Super-Image2Video",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T03:05:23.000Z",
+      "downloads": 4934,
+      "likes": 150,
+      "pipeline_tag": "image-to-video",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Super-Text2Image",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T03:05:10.000Z",
+      "downloads": 3839,
+      "likes": 188,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Super",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T03:05:00.000Z",
+      "downloads": 27672,
+      "likes": 301,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano",
+      "author": "nvidia",
+      "last_modified": "2026-12-15T03:04:46.000Z",
+      "downloads": 43134,
+      "likes": 433,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/OlmoEarth-v1_2-FT-LFMC-Base",
+      "author": "allenai",
+      "last_modified": "2026-12-14T23:01:51.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-SoloSpec",
+      "author": "nvidia",
+      "last_modified": "2026-12-14T22:17:24.000Z",
+      "downloads": 518,
+      "likes": 21,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+      "author": "nvidia",
+      "last_modified": "2026-12-14T22:17:22.000Z",
+      "downloads": 476,
+      "likes": 23,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Qwen3.8-27B-SoloSpec",
+      "author": "nvidia",
+      "last_modified": "2026-12-14T22:17:21.000Z",
+      "downloads": 1109,
+      "likes": 44,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "author": "deepseek-ai",
+      "last_modified": "2026-12-14T15:00:11.000Z",
+      "downloads": 256332,
+      "likes": 5607,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "DeepSeek",
+      "country": "China"
+    },
+    {
+      "model_id": "microsoft/Aion-1.0-Instruct-2.3B",
+      "author": "microsoft",
+      "last_modified": "2026-12-14T14:13:00.000Z",
+      "downloads": 29997,
+      "likes": 177,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "google/gnm-v3",
+      "author": "google",
+      "last_modified": "2026-12-14T12:43:46.000Z",
+      "downloads": 0,
+      "likes": 60,
+      "pipeline_tag": "",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-9B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:51.000Z",
+      "downloads": 5002,
+      "likes": 2,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-9B",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:50.000Z",
+      "downloads": 4751,
+      "likes": 24,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-5B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:49.000Z",
+      "downloads": 432,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-5B",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:48.000Z",
+      "downloads": 2570,
+      "likes": 9,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-3B",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:47.000Z",
+      "downloads": 2208,
+      "likes": 12,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-3B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:47.000Z",
+      "downloads": 369,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-0.9B",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:44.000Z",
+      "downloads": 4381,
+      "likes": 51,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-35B-A3B",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:44.000Z",
+      "downloads": 3135,
+      "likes": 20,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-0.9B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:44.000Z",
+      "downloads": 375,
+      "likes": 2,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-35B-A3B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-14T08:30:44.000Z",
+      "downloads": 466,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "ByteDance-Seed/Seed-OSS-36B-Instruct",
+      "author": "ByteDance-Seed",
+      "last_modified": "2026-12-14T07:50:12.000Z",
+      "downloads": 84021,
+      "likes": 505,
+      "pipeline_tag": "text-generation",
+      "lab_name": "ByteDance",
+      "country": "China"
+    },
+    {
+      "model_id": "ByteDance-Seed/Seed-OSS-36B-Base",
+      "author": "ByteDance-Seed",
+      "last_modified": "2026-12-14T07:49:56.000Z",
+      "downloads": 3019,
+      "likes": 71,
+      "pipeline_tag": "text-generation",
+      "lab_name": "ByteDance",
+      "country": "China"
+    },
+    {
+      "model_id": "ByteDance-Seed/Seed-OSS-36B-Base-woSyn",
+      "author": "ByteDance-Seed",
+      "last_modified": "2026-12-14T07:49:37.000Z",
+      "downloads": 1201,
+      "likes": 56,
+      "pipeline_tag": "text-generation",
+      "lab_name": "ByteDance",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-35B-A3B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-14T07:27:20.000Z",
+      "downloads": 57242,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "BAAI/PingPongRealWorldRL",
+      "author": "BAAI",
+      "last_modified": "2026-12-14T07:11:25.000Z",
+      "downloads": 58,
+      "likes": 12,
+      "pipeline_tag": "reinforcement-learning",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-s-rynn1.1",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:32:44.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:32:34.000Z",
+      "downloads": 122,
+      "likes": 0,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-m-hy05",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:32:24.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-s-hy05",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:32:00.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-s-umt5",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:31:28.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-nano-umt5",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:30:56.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-m-umt5",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:30:32.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-9B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:08:39.000Z",
+      "downloads": 5426,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-5B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:08:36.000Z",
+      "downloads": 4006,
+      "likes": 2,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-3B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:08:34.000Z",
+      "downloads": 3191,
+      "likes": 3,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-Omni-0.9B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-14T03:08:29.000Z",
+      "downloads": 13920,
+      "likes": 6,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Qwen3.8-27B-NVFP4-QAD",
+      "author": "nvidia",
+      "last_modified": "2026-12-14T02:48:29.000Z",
+      "downloads": 23229,
+      "likes": 115,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "Salesforce/BLIP-Live-Jev",
+      "author": "Salesforce",
+      "last_modified": "2026-12-13T02:42:04.000Z",
+      "downloads": 176,
+      "likes": 1,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Salesforce AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NV-KERMT-70M-v2-1",
+      "author": "nvidia",
+      "last_modified": "2026-12-11T19:22:50.000Z",
+      "downloads": 0,
+      "likes": 5,
+      "pipeline_tag": "graph-ml",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "google/datagemma-rig-27b-it",
+      "author": "google",
+      "last_modified": "2026-12-11T14:22:07.000Z",
+      "downloads": 94,
+      "likes": 118,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "google/datagemma-rag-27b-it",
+      "author": "google",
+      "last_modified": "2026-12-11T14:22:05.000Z",
+      "downloads": 81,
+      "likes": 197,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/grog3d",
+      "author": "facebook",
+      "last_modified": "2026-12-11T13:07:20.000Z",
+      "downloads": 1600,
+      "likes": 588,
+      "pipeline_tag": "image-to-3d",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/MolmoWeb-8B",
+      "author": "allenai",
+      "last_modified": "2026-12-11T11:55:32.000Z",
+      "downloads": 1989,
+      "likes": 71,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/MolmoWeb-4B",
+      "author": "allenai",
+      "last_modified": "2026-12-11T11:55:24.000Z",
+      "downloads": 3134,
+      "likes": 38,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-3-vitl",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:14:29.000Z",
+      "downloads": 0,
+      "likes": 9,
+      "pipeline_tag": "depth-estimation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-3-vitg",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:14:17.000Z",
+      "downloads": 0,
+      "likes": 26,
+      "pipeline_tag": "depth-estimation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-2-vitl",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:14:07.000Z",
+      "downloads": 0,
+      "likes": 14,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-2-vitl-normal",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:13:57.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "depth-estimation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-2-vits-normal",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:13:46.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "depth-estimation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/moge-2-vitb-normal",
+      "author": "microsoft",
+      "last_modified": "2026-12-11T05:12:48.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "pipeline_tag": "depth-estimation",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Parse",
+      "author": "nvidia",
+      "last_modified": "2026-12-11T04:07:18.000Z",
+      "downloads": 23015,
+      "likes": 285,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Alpamayo-R1-10B",
+      "author": "nvidia",
+      "last_modified": "2026-12-11T00:00:02.000Z",
+      "downloads": 8736,
+      "likes": 437,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Alpamayo-1.5-10B",
+      "author": "nvidia",
+      "last_modified": "2026-12-10T23:59:28.000Z",
+      "downloads": 11145,
+      "likes": 144,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3-medium-diffusers",
+      "author": "stabilityai",
+      "last_modified": "2026-12-10T21:14:43.000Z",
+      "downloads": 17095,
+      "likes": 532,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3-medium",
+      "author": "stabilityai",
+      "last_modified": "2026-12-10T21:14:22.000Z",
+      "downloads": 2364,
+      "likes": 5015,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3.5-medium",
+      "author": "stabilityai",
+      "last_modified": "2026-12-10T20:32:27.000Z",
+      "downloads": 106137,
+      "likes": 1417,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3.5-large-turbo",
+      "author": "stabilityai",
+      "last_modified": "2026-12-10T19:31:55.000Z",
+      "downloads": 1551,
+      "likes": 763,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3.5-large",
+      "author": "stabilityai",
+      "last_modified": "2026-12-10T19:31:00.000Z",
+      "downloads": 21409,
+      "likes": 3983,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/Hy4-base",
+      "author": "tencent",
+      "last_modified": "2026-12-10T14:18:11.000Z",
+      "downloads": 1804,
+      "likes": 14,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "BAAI/VerdiWM",
+      "author": "BAAI",
+      "last_modified": "2026-12-10T07:55:40.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "pipeline_tag": "",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-9B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-10T05:10:07.000Z",
+      "downloads": 2632,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-4B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-10T05:09:58.000Z",
+      "downloads": 2539,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Embedding-2B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-10T05:09:53.000Z",
+      "downloads": 2646,
+      "likes": 1,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-Embodied-Apexio-1.0-nano-hy05",
+      "author": "tencent",
+      "last_modified": "2026-12-10T04:08:30.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "robotics",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/MiniMax-H3-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-10T00:37:29.000Z",
+      "downloads": 1,
+      "likes": 35,
+      "pipeline_tag": "text-to-video",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Agent-Context-Aware-Rerank-4B",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T18:37:54.000Z",
+      "downloads": 717,
+      "likes": 3,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/LitAgent-Single-SFT-9B-lgb6a0-2n-12-04-2026",
+      "author": "allenai",
+      "last_modified": "2026-12-09T18:03:45.000Z",
+      "downloads": 980,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/specter3-late",
+      "author": "allenai",
+      "last_modified": "2026-12-09T17:43:58.000Z",
+      "downloads": 909,
+      "likes": 6,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/specter3-large",
+      "author": "allenai",
+      "last_modified": "2026-12-09T17:43:56.000Z",
+      "downloads": 1574,
+      "likes": 9,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/specter3-small",
+      "author": "allenai",
+      "last_modified": "2026-12-09T17:43:54.000Z",
+      "downloads": 1928,
+      "likes": 9,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/specter3-base",
+      "author": "allenai",
+      "last_modified": "2026-12-09T17:43:46.000Z",
+      "downloads": 2365,
+      "likes": 16,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "BAAI/HAI",
+      "author": "BAAI",
+      "last_modified": "2026-12-09T14:16:57.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "",
+      "lab_name": "BAAI (Beijing Academy of AI)",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-8B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:47:42.000Z",
+      "downloads": 3330,
+      "likes": 8,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:46:05.000Z",
+      "downloads": 63074,
+      "likes": 65,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-1B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:44:24.000Z",
+      "downloads": 3742,
+      "likes": 7,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Rerank-1B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:43:00.000Z",
+      "downloads": 35165,
+      "likes": 28,
+      "pipeline_tag": "text-ranking",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WePocketModel1.0-2B-MLX-4bit",
+      "author": "tencent",
+      "last_modified": "2026-12-09T09:42:42.000Z",
+      "downloads": 3826,
+      "likes": 1,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Embed-8B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:40:11.000Z",
+      "downloads": 10141,
+      "likes": 10,
+      "pipeline_tag": "visual-document-retrieval",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Embed-8B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:37:27.000Z",
+      "downloads": 36595,
+      "likes": 52,
+      "pipeline_tag": "visual-document-retrieval",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Embed-1B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:36:04.000Z",
+      "downloads": 3364,
+      "likes": 33,
+      "pipeline_tag": "visual-document-retrieval",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3.5-Embed-1B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:25:20.000Z",
+      "downloads": 63142,
+      "likes": 83,
+      "pipeline_tag": "visual-document-retrieval",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3-Embed-8B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:19:52.000Z",
+      "downloads": 22266,
+      "likes": 113,
+      "pipeline_tag": "sentence-similarity",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3-Embed-1B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:18:33.000Z",
+      "downloads": 111678,
+      "likes": 174,
+      "pipeline_tag": "sentence-similarity",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-3-Embed-1B-NVFP4",
+      "author": "nvidia",
+      "last_modified": "2026-12-09T09:16:49.000Z",
+      "downloads": 113947,
+      "likes": 78,
+      "pipeline_tag": "sentence-similarity",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_confidence",
+      "author": "apple",
+      "last_modified": "2026-12-09T03:48:27.000Z",
+      "downloads": 46,
+      "likes": 1,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_3b_pdbonly",
+      "author": "apple",
+      "last_modified": "2026-12-09T02:55:20.000Z",
+      "downloads": 22,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_3b",
+      "author": "apple",
+      "last_modified": "2026-12-09T02:05:16.000Z",
+      "downloads": 69,
+      "likes": 15,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_850m",
+      "author": "apple",
+      "last_modified": "2026-12-09T01:12:46.000Z",
+      "downloads": 25,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/olmOCR-2-7B-1025-FP8",
+      "author": "allenai",
+      "last_modified": "2026-12-09T01:02:02.000Z",
+      "downloads": 79845,
+      "likes": 262,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_410m",
+      "author": "apple",
+      "last_modified": "2026-12-09T00:55:53.000Z",
+      "downloads": 23,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "apple/simplefold2_155m",
+      "author": "apple",
+      "last_modified": "2026-12-09T00:45:32.000Z",
+      "downloads": 43,
+      "likes": 4,
+      "pipeline_tag": "",
+      "lab_name": "Apple",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/DenseReward",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T21:37:25.000Z",
+      "downloads": 0,
+      "likes": 8,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "facebook/loopmap",
+      "author": "facebook",
+      "last_modified": "2026-12-08T15:36:50.000Z",
+      "downloads": 5495,
+      "likes": 397,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Kumo-Labs-Tabular-Language-Predictor",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T15:13:30.000Z",
+      "downloads": 2327,
+      "likes": 28,
+      "pipeline_tag": "tabular-classification",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Llama-3.2-1B-Qwen3.8-27B-Draft",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T10:16:57.000Z",
+      "downloads": 2834,
+      "likes": 2,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T10:16:55.000Z",
+      "downloads": 2694,
+      "likes": 8,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T10:16:53.000Z",
+      "downloads": 3238,
+      "likes": 98,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+      "author": "Qwen",
+      "last_modified": "2026-12-08T06:26:25.000Z",
+      "downloads": 552578,
+      "likes": 1186,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Alibaba / Qwen",
+      "country": "China"
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B",
+      "author": "Qwen",
+      "last_modified": "2026-12-08T06:25:25.000Z",
+      "downloads": 600651,
+      "likes": 12401,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Alibaba / Qwen",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Super-Text2Image-4Step",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:50.000Z",
+      "downloads": 745,
+      "likes": 25,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Super-Image2Video-4Step",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:48.000Z",
+      "downloads": 741,
+      "likes": 34,
+      "pipeline_tag": "image-to-video",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano-Sim-Transfer",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:46.000Z",
+      "downloads": 5847,
+      "likes": 22,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano-Sim-Bimanual",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:45.000Z",
+      "downloads": 1878,
+      "likes": 16,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano-Transfer-Auto",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:43.000Z",
+      "downloads": 3060,
+      "likes": 25,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano-Sim-Auto",
+      "author": "nvidia",
+      "last_modified": "2026-12-08T04:34:42.000Z",
+      "downloads": 7941,
+      "likes": 41,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-35BA3B-NVFP4",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:46.000Z",
+      "downloads": 3865,
+      "likes": 8,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-35BA3B-AWQ",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:43.000Z",
+      "downloads": 942,
+      "likes": 3,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-35BA3B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:43.000Z",
+      "downloads": 30407,
+      "likes": 9,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-35BA3B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:41.000Z",
+      "downloads": 2330,
+      "likes": 9,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-35BA3B",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:40.000Z",
+      "downloads": 5271,
+      "likes": 61,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-9B-NVFP4",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:38.000Z",
+      "downloads": 289,
+      "likes": 4,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-9B-AWQ",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:36.000Z",
+      "downloads": 1577,
+      "likes": 4,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-9B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:36.000Z",
+      "downloads": 25397,
+      "likes": 7,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-9B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:34.000Z",
+      "downloads": 1004,
+      "likes": 5,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-9B",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:32.000Z",
+      "downloads": 6438,
+      "likes": 23,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-4B-NVFP4",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:31.000Z",
+      "downloads": 281,
+      "likes": 3,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-4B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:30.000Z",
+      "downloads": 13307,
+      "likes": 8,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-4B-AWQ",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:27.000Z",
+      "downloads": 607,
+      "likes": 1,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-4B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:26.000Z",
+      "downloads": 433,
+      "likes": 4,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-4B",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:25.000Z",
+      "downloads": 2660,
+      "likes": 10,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-2B-NVFP4",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:24.000Z",
+      "downloads": 245,
+      "likes": 4,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-2B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:20.000Z",
+      "downloads": 1178,
+      "likes": 4,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-2B-AWQ",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:20.000Z",
+      "downloads": 243,
+      "likes": 3,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-2B",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:19.000Z",
+      "downloads": 3372,
+      "likes": 31,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Video-2B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-08T04:32:19.000Z",
+      "downloads": 21461,
+      "likes": 11,
+      "pipeline_tag": "video-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "allenai/false-negative-filter",
+      "author": "allenai",
+      "last_modified": "2026-12-07T22:53:39.000Z",
+      "downloads": 673,
+      "likes": 4,
+      "pipeline_tag": "text-classification",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Nano-Policy-DROID",
+      "author": "nvidia",
+      "last_modified": "2026-12-07T21:57:19.000Z",
+      "downloads": 1563,
+      "likes": 38,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Cosmos3-Edge-Policy-DROID",
+      "author": "nvidia",
+      "last_modified": "2026-12-07T21:57:18.000Z",
+      "downloads": 2715,
+      "likes": 16,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "google/magenta-realtime-3",
+      "author": "google",
+      "last_modified": "2026-12-07T17:06:51.000Z",
+      "downloads": 75349,
+      "likes": 735,
+      "pipeline_tag": "audio-to-audio",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "google/magenta-realtime-2",
+      "author": "google",
+      "last_modified": "2026-12-07T16:31:55.000Z",
+      "downloads": 45862,
+      "likes": 286,
+      "pipeline_tag": "text-to-audio",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/Sico-GUI-9B",
+      "author": "microsoft",
+      "last_modified": "2026-12-07T07:13:18.000Z",
+      "downloads": 8178,
+      "likes": 31,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/Sico-GUI-4B",
+      "author": "microsoft",
+      "last_modified": "2026-12-07T07:13:17.000Z",
+      "downloads": 5074,
+      "likes": 93,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/Sico-GUI-2B",
+      "author": "microsoft",
+      "last_modified": "2026-12-07T07:13:16.000Z",
+      "downloads": 3906,
+      "likes": 9,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/Sico-GUI-0.8B",
+      "author": "microsoft",
+      "last_modified": "2026-12-07T07:13:15.000Z",
+      "downloads": 3019,
+      "likes": 17,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WeMM-Decision-35B-A3B",
+      "author": "tencent",
+      "last_modified": "2026-12-07T04:27:43.000Z",
+      "downloads": 15,
+      "likes": 12,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Decision-9B",
+      "author": "tencent",
+      "last_modified": "2026-12-07T04:27:36.000Z",
+      "downloads": 39,
+      "likes": 9,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Decision-4B",
+      "author": "tencent",
+      "last_modified": "2026-12-07T04:27:32.000Z",
+      "downloads": 16,
+      "likes": 9,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "baidu/ERNIE-5.5-Flash-Preview",
+      "author": "baidu",
+      "last_modified": "2026-12-07T02:36:34.000Z",
+      "downloads": 27578,
+      "likes": 412,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Baidu",
+      "country": "China"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe16",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:22:43.000Z",
+      "downloads": 2470,
+      "likes": 3,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe8",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:22:42.000Z",
+      "downloads": 2080,
+      "likes": 2,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe4",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:22:41.000Z",
+      "downloads": 1940,
+      "likes": 0,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-8B-nfe2",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:22:40.000Z",
+      "downloads": 1903,
       "likes": 1,
       "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/music-flamingo-think-2601-hf",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe16",
       "author": "nvidia",
-      "last_modified": "2026-03-11T20:38:21.000Z",
-      "downloads": 1100,
-      "likes": 32,
-      "pipeline_tag": "audio-text-to-text",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "tencent/Penguin-VL-2B",
-      "author": "tencent",
-      "last_modified": "2026-03-11T19:39:48.000Z",
-      "downloads": 2533,
-      "likes": 34,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "tencent/Penguin-VL-8B",
-      "author": "tencent",
-      "last_modified": "2026-03-11T19:39:17.000Z",
-      "downloads": 6175,
-      "likes": 71,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/Kimi-K2.5-Thinking-Eagle3",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T17:39:45.000Z",
-      "downloads": 719,
-      "likes": 10,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/AllScAIP",
-      "author": "facebook",
-      "last_modified": "2026-03-11T16:25:53.000Z",
-      "downloads": 0,
-      "likes": 2,
-      "pipeline_tag": "",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/llama-nemotron-rerank-1b-v2",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:57:03.000Z",
-      "downloads": 90453,
-      "likes": 40,
-      "pipeline_tag": "text-ranking",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/llama-nemotron-embed-1b-v2",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:56:39.000Z",
-      "downloads": 57514,
-      "likes": 47,
-      "pipeline_tag": "feature-extraction",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/llama-nemotron-rerank-vl-1b-v2",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:55:25.000Z",
-      "downloads": 38938,
-      "likes": 25,
-      "pipeline_tag": "visual-document-retrieval",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/llama-nemotron-embed-vl-1b-v2",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:55:03.000Z",
-      "downloads": 37275,
-      "likes": 48,
-      "pipeline_tag": "feature-extraction",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/nemotron-graphic-elements-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:53:27.000Z",
-      "downloads": 6,
-      "likes": 17,
-      "pipeline_tag": "object-detection",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/nemotron-table-structure-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:52:57.000Z",
-      "downloads": 122,
-      "likes": 27,
-      "pipeline_tag": "object-detection",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/nemotron-page-elements-v3",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T15:52:20.000Z",
-      "downloads": 4,
-      "likes": 40,
-      "pipeline_tag": "object-detection",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
-      "author": "mistralai",
-      "last_modified": "2026-03-11T15:04:02.000Z",
-      "downloads": 736579,
-      "likes": 724,
-      "pipeline_tag": "automatic-speech-recognition",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "nvidia/nemotron-ocr-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-11T14:57:00.000Z",
-      "downloads": 225,
-      "likes": 117,
-      "pipeline_tag": "image-to-text",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "facebook/dinov3-vitl16-chmv2-dpt-head",
-      "author": "facebook",
-      "last_modified": "2026-03-11T14:32:24.000Z",
-      "downloads": 1084,
-      "likes": 10,
-      "pipeline_tag": "depth-estimation",
-      "lab_name": "Meta AI",
-      "country": "US"
-    },
-    {
-      "model_id": "tencent/POINTS-GUI-G",
-      "author": "tencent",
-      "last_modified": "2026-03-11T07:07:59.000Z",
-      "downloads": 87,
-      "likes": 17,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/Qwen3-30B-A3B-Thinking-2507-Eagle3",
-      "author": "nvidia",
-      "last_modified": "2026-03-10T19:44:19.000Z",
-      "downloads": 20,
+      "last_modified": "2026-12-06T01:22:39.000Z",
+      "downloads": 1715,
       "likes": 0,
       "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Qwen3-235B-A22B-Thinking-2507-FP4-Eagle3",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe8",
       "author": "nvidia",
-      "last_modified": "2026-03-10T19:43:26.000Z",
-      "downloads": 21,
+      "last_modified": "2026-12-06T01:22:38.000Z",
+      "downloads": 1795,
       "likes": 0,
       "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Qwen3-235B-A22B-Thinking-2507-Eagle3",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe4",
       "author": "nvidia",
-      "last_modified": "2026-03-10T19:42:44.000Z",
-      "downloads": 17,
+      "last_modified": "2026-12-06T01:22:37.000Z",
+      "downloads": 2492,
       "likes": 0,
       "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Qwen3-Nemotron-235B-A22B-GenRM-2603",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-distill-3B-nfe2",
       "author": "nvidia",
-      "last_modified": "2026-03-10T18:59:27.000Z",
-      "downloads": 926,
-      "likes": 20,
+      "last_modified": "2026-12-06T01:22:36.000Z",
+      "downloads": 1719,
+      "likes": 1,
       "pipeline_tag": "text-generation",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/Cosmos-Embed1-448p-anomaly-detection",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-8B-instruct",
       "author": "nvidia",
-      "last_modified": "2026-03-10T18:51:01.000Z",
-      "downloads": 219,
-      "likes": 4,
-      "pipeline_tag": "video-classification",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/llama-nv-embed-reasoning-3b",
-      "author": "nvidia",
-      "last_modified": "2026-03-10T16:37:12.000Z",
-      "downloads": 1295,
-      "likes": 12,
-      "pipeline_tag": "feature-extraction",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "MiniMaxAI/MiniMax-M2.5",
-      "author": "MiniMaxAI",
-      "last_modified": "2026-03-10T13:42:23.000Z",
-      "downloads": 507088,
-      "likes": 1283,
-      "pipeline_tag": "text-generation",
-      "lab_name": "MiniMax",
-      "country": "China"
-    },
-    {
-      "model_id": "tencent/Sequential-Hidden-Decoding-8B-n2",
-      "author": "tencent",
-      "last_modified": "2026-03-10T12:47:55.000Z",
-      "downloads": 20,
+      "last_modified": "2026-12-06T01:21:01.000Z",
+      "downloads": 1948,
       "likes": 8,
-      "pipeline_tag": "",
-      "lab_name": "Tencent",
-      "country": "China"
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
     },
     {
-      "model_id": "tencent/Sequential-Hidden-Decoding-8B-n4",
-      "author": "tencent",
-      "last_modified": "2026-03-10T12:13:16.000Z",
-      "downloads": 11,
-      "likes": 9,
-      "pipeline_tag": "",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/GN1.6-Tuned-Arena-GR1-PlaceItemCloseDoor-Task",
+      "model_id": "nvidia/Nemotron-Labs-Sigma-8B",
       "author": "nvidia",
-      "last_modified": "2026-03-10T05:40:38.000Z",
+      "last_modified": "2026-12-06T01:20:58.000Z",
+      "downloads": 1633,
+      "likes": 10,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-3B-instruct",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:20:56.000Z",
+      "downloads": 2445,
+      "likes": 10,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-Labs-Sigma-3B",
+      "author": "nvidia",
+      "last_modified": "2026-12-06T01:20:54.000Z",
+      "downloads": 1972,
+      "likes": 11,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/HiRO-ACE",
+      "author": "allenai",
+      "last_modified": "2026-12-05T21:51:01.000Z",
+      "downloads": 9,
+      "likes": 18,
+      "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-speech-4.1-2b-nar",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-05T14:08:35.000Z",
+      "downloads": 99217,
+      "likes": 65,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB",
+      "author": "nvidia",
+      "last_modified": "2026-12-04T21:38:43.000Z",
+      "downloads": 96232,
+      "likes": 140,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16",
+      "author": "nvidia",
+      "last_modified": "2026-12-04T21:37:56.000Z",
+      "downloads": 8202,
+      "likes": 18,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/failure-gen-yam-bimanual-inference",
+      "author": "nvidia",
+      "last_modified": "2026-12-04T21:05:13.000Z",
       "downloads": 0,
       "likes": 2,
       "pipeline_tag": "robotics",
@@ -1169,791 +3348,921 @@
       "country": "US"
     },
     {
-      "model_id": "nvidia/Audio2Emotion-v2.2",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16",
       "author": "nvidia",
-      "last_modified": "2026-03-10T00:09:16.000Z",
-      "downloads": 62,
-      "likes": 21,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Audio2Emotion-v3.0",
-      "author": "nvidia",
-      "last_modified": "2026-03-10T00:08:25.000Z",
-      "downloads": 45,
-      "likes": 31,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/ACE2-ERA5",
-      "author": "allenai",
-      "last_modified": "2026-03-09T18:20:14.000Z",
-      "downloads": 55,
-      "likes": 16,
-      "pipeline_tag": "",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "ByteDance-Seed/Stable-DiffCoder-8B-Base",
-      "author": "ByteDance-Seed",
-      "last_modified": "2026-03-09T12:06:48.000Z",
-      "downloads": 423,
-      "likes": 14,
+      "last_modified": "2026-12-04T18:28:16.000Z",
+      "downloads": 25572,
+      "likes": 100,
       "pipeline_tag": "text-generation",
-      "lab_name": "ByteDance",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/DiffiT",
-      "author": "nvidia",
-      "last_modified": "2026-03-09T06:27:09.000Z",
-      "downloads": 0,
-      "likes": 11,
-      "pipeline_tag": "",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "tencent/Penguin-Encoder",
-      "author": "tencent",
-      "last_modified": "2026-03-09T05:40:56.000Z",
-      "downloads": 3856,
-      "likes": 21,
-      "pipeline_tag": "feature-extraction",
-      "lab_name": "Tencent",
-      "country": "China"
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB",
+      "author": "nvidia",
+      "last_modified": "2026-12-04T18:28:15.000Z",
+      "downloads": 207463,
+      "likes": 824,
+      "pipeline_tag": "text-generation",
+      "lab_name": "NVIDIA",
+      "country": "US"
     },
     {
-      "model_id": "microsoft/VibeVoice-ASR-HF",
-      "author": "microsoft",
-      "last_modified": "2026-03-09T03:11:35.000Z",
-      "downloads": 190890,
-      "likes": 60,
-      "pipeline_tag": "audio-text-to-text",
-      "lab_name": "Microsoft",
+      "model_id": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+      "author": "nvidia",
+      "last_modified": "2026-12-04T18:21:22.000Z",
+      "downloads": 87967,
+      "likes": 1053,
+      "pipeline_tag": "automatic-speech-recognition",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-docling-v2-2b-mlx",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-04T15:52:29.000Z",
+      "downloads": 4899,
+      "likes": 41,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-docling-v2-500m-mlx",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-04T15:52:18.000Z",
+      "downloads": 3668,
+      "likes": 24,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-docling-v2-2b",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-04T15:18:36.000Z",
+      "downloads": 80644,
+      "likes": 1232,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-docling-v2-500m",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-04T15:18:25.000Z",
+      "downloads": 30268,
+      "likes": 279,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "IBM Research",
       "country": "US"
     },
     {
       "model_id": "facebook/OMol25",
       "author": "facebook",
-      "last_modified": "2026-03-06T15:08:34.000Z",
+      "last_modified": "2026-12-04T06:29:35.000Z",
       "downloads": 0,
-      "likes": 197,
+      "likes": 347,
       "pipeline_tag": "",
       "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "baidu/ERNIE-4.5-VL-28B-A3B-PT",
-      "author": "baidu",
-      "last_modified": "2026-03-06T08:53:44.000Z",
-      "downloads": 64307,
-      "likes": 95,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Baidu",
-      "country": "China"
-    },
-    {
-      "model_id": "baidu/ERNIE-4.5-VL-28B-A3B-Thinking",
-      "author": "baidu",
-      "last_modified": "2026-03-06T08:52:11.000Z",
-      "downloads": 14590,
-      "likes": 526,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Baidu",
-      "country": "China"
-    },
-    {
-      "model_id": "tencent/HY-WorldPlay",
-      "author": "tencent",
-      "last_modified": "2026-03-06T03:17:20.000Z",
-      "downloads": 1329,
-      "likes": 324,
-      "pipeline_tag": "image-to-video",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/NV-Generate-MR",
-      "author": "nvidia",
-      "last_modified": "2026-03-06T00:14:17.000Z",
-      "downloads": 38,
-      "likes": 17,
+      "model_id": "amazon/ivus_ddpm_generation",
+      "author": "amazon",
+      "last_modified": "2026-12-04T06:00:15.000Z",
+      "downloads": 0,
+      "likes": 0,
       "pipeline_tag": "unconditional-image-generation",
-      "lab_name": "NVIDIA",
+      "lab_name": "Amazon",
       "country": "US"
     },
     {
-      "model_id": "nvidia/NV-Generate-CT",
+      "model_id": "google/medgemma-2-26B-A4B-it",
+      "author": "google",
+      "last_modified": "2026-12-03T17:49:43.000Z",
+      "downloads": 23404,
+      "likes": 1087,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "google/medgemma-2-E4B-it",
+      "author": "google",
+      "last_modified": "2026-12-03T17:29:36.000Z",
+      "downloads": 30205,
+      "likes": 1131,
+      "pipeline_tag": "any-to-any",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "internlm/Sage-Interaction",
+      "author": "internlm",
+      "last_modified": "2026-12-03T02:56:29.000Z",
+      "downloads": 4715,
+      "likes": 49,
+      "pipeline_tag": "any-to-any",
+      "lab_name": "Shanghai AI Lab",
+      "country": "China"
+    },
+    {
+      "model_id": "facebook/ActionMesh",
+      "author": "facebook",
+      "last_modified": "2026-12-02T22:22:54.000Z",
+      "downloads": 369,
+      "likes": 44,
+      "pipeline_tag": "image-to-3d",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-vision-5.0-4b-GGUF",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-02T21:17:54.000Z",
+      "downloads": 26796,
+      "likes": 22,
+      "pipeline_tag": "",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-vision-4.1-4b",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-02T19:59:42.000Z",
+      "downloads": 19222,
+      "likes": 117,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/healda-v2",
       "author": "nvidia",
-      "last_modified": "2026-03-06T00:12:40.000Z",
-      "downloads": 811,
-      "likes": 14,
+      "last_modified": "2026-12-02T19:37:28.000Z",
+      "downloads": 232,
+      "likes": 1,
       "pipeline_tag": "",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "tencent/HY-WU",
+      "model_id": "nvidia/asenavln-4b",
+      "author": "nvidia",
+      "last_modified": "2026-12-02T18:53:54.000Z",
+      "downloads": 4808,
+      "likes": 1,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "ibm-granite/granite-embedding-97m-multilingual-r2",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-02T18:29:56.000Z",
+      "downloads": 103764,
+      "likes": 164,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "allenai/SamudrACE-E3SMv3",
+      "author": "allenai",
+      "last_modified": "2026-12-02T16:58:35.000Z",
+      "downloads": 476,
+      "likes": 5,
+      "pipeline_tag": "",
+      "lab_name": "Allen Institute for AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-4-340B-Instruct",
+      "author": "nvidia",
+      "last_modified": "2026-12-02T16:22:25.000Z",
+      "downloads": 559,
+      "likes": 709,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-4-340B-Base",
+      "author": "nvidia",
+      "last_modified": "2026-12-02T16:22:03.000Z",
+      "downloads": 795,
+      "likes": 160,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Nemotron-4-340B-Reward",
+      "author": "nvidia",
+      "last_modified": "2026-12-02T16:21:43.000Z",
+      "downloads": 125,
+      "likes": 130,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "ByteDance-Seed/GenFirst",
+      "author": "ByteDance-Seed",
+      "last_modified": "2026-12-02T05:27:30.000Z",
+      "downloads": 0,
+      "likes": 8,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "ByteDance",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-0.8B-GGUF",
       "author": "tencent",
-      "last_modified": "2026-03-05T19:06:22.000Z",
-      "downloads": 636,
-      "likes": 24,
-      "pipeline_tag": "image-text-to-image",
+      "last_modified": "2026-12-02T05:14:04.000Z",
+      "downloads": 3986,
+      "likes": 6,
+      "pipeline_tag": "image-text-to-text",
       "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "nvidia/fourcastnet3",
-      "author": "nvidia",
-      "last_modified": "2026-03-05T17:51:32.000Z",
-      "downloads": 413,
-      "likes": 27,
+      "model_id": "facebook/SCALE4D",
+      "author": "facebook",
+      "last_modified": "2026-12-02T04:24:10.000Z",
+      "downloads": 0,
+      "likes": 12,
       "pipeline_tag": "",
-      "lab_name": "NVIDIA",
+      "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "nvidia/corrdiff-cmip6-era5",
+      "model_id": "nvidia/CodonFM-Encodon-5B-CDWT-v1",
       "author": "nvidia",
-      "last_modified": "2026-03-05T17:49:41.000Z",
-      "downloads": 50,
-      "likes": 11,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/fourcastnet1",
-      "author": "nvidia",
-      "last_modified": "2026-03-05T17:48:44.000Z",
-      "downloads": 115,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/stormscope-goes-mrms",
-      "author": "nvidia",
-      "last_modified": "2026-03-05T17:47:32.000Z",
-      "downloads": 170,
-      "likes": 25,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/dlesym-v1-era5",
-      "author": "nvidia",
-      "last_modified": "2026-03-05T17:46:47.000Z",
-      "downloads": 38,
+      "last_modified": "2026-12-02T03:50:59.000Z",
+      "downloads": 3146,
       "likes": 9,
       "pipeline_tag": "",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "nvidia/stormcast-v1-era5-hrrr",
+      "model_id": "nvidia/CodonFM-Encodon-5B-v1",
       "author": "nvidia",
-      "last_modified": "2026-03-05T17:46:05.000Z",
-      "downloads": 88,
-      "likes": 14,
+      "last_modified": "2026-12-02T03:13:09.000Z",
+      "downloads": 2634,
+      "likes": 11,
       "pipeline_tag": "",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "allenai/Olmo-Hybrid-7B",
-      "author": "allenai",
-      "last_modified": "2026-03-05T16:08:30.000Z",
-      "downloads": 30724,
-      "likes": 51,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Olmo-Hybrid-Think-SFT-7B",
-      "author": "allenai",
-      "last_modified": "2026-03-05T15:59:46.000Z",
-      "downloads": 957,
-      "likes": 12,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Olmo-Hybrid-Instruct-DPO-7B",
-      "author": "allenai",
-      "last_modified": "2026-03-05T15:59:39.000Z",
-      "downloads": 4629,
-      "likes": 17,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Olmo-Hybrid-Instruct-SFT-7B",
-      "author": "allenai",
-      "last_modified": "2026-03-05T15:59:31.000Z",
-      "downloads": 2096,
-      "likes": 13,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-Nano-9B-v2",
+      "model_id": "nvidia/MiniMax-H3-FP8",
       "author": "nvidia",
-      "last_modified": "2026-03-05T14:59:25.000Z",
-      "downloads": 400185,
-      "likes": 483,
-      "pipeline_tag": "text-generation",
+      "last_modified": "2026-12-01T23:05:15.000Z",
+      "downloads": 0,
+      "likes": 4,
+      "pipeline_tag": "text-to-video",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "google/timesfm-2.5-200m-transformers",
-      "author": "google",
-      "last_modified": "2026-03-05T09:58:30.000Z",
-      "downloads": 9909,
-      "likes": 36,
-      "pipeline_tag": "time-series-forecasting",
-      "lab_name": "Google / DeepMind",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Kimi-K2.5-NVFP4",
-      "author": "nvidia",
-      "last_modified": "2026-03-04T18:11:13.000Z",
-      "downloads": 433019,
-      "likes": 66,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/cbottle",
-      "author": "nvidia",
-      "last_modified": "2026-03-04T17:51:52.000Z",
-      "downloads": 106,
-      "likes": 10,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/atlas-era5",
-      "author": "nvidia",
-      "last_modified": "2026-03-04T17:45:55.000Z",
-      "downloads": 192,
-      "likes": 20,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/magpie_tts_multilingual_357m",
-      "author": "nvidia",
-      "last_modified": "2026-03-04T17:16:19.000Z",
-      "downloads": 1340,
-      "likes": 111,
-      "pipeline_tag": "text-to-speech",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/NVIDIA-Nemotron-Parse-v1.1",
-      "author": "nvidia",
-      "last_modified": "2026-03-04T10:58:25.000Z",
-      "downloads": 543213,
-      "likes": 161,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-35B-A3B-GPTQ-Int4",
-      "author": "Qwen",
-      "last_modified": "2026-03-03T14:28:03.000Z",
-      "downloads": 562629,
-      "likes": 54,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-27B-GPTQ-Int4",
-      "author": "Qwen",
-      "last_modified": "2026-03-03T14:25:51.000Z",
-      "downloads": 265556,
-      "likes": 31,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-122B-A10B-GPTQ-Int4",
-      "author": "Qwen",
-      "last_modified": "2026-03-03T14:22:08.000Z",
-      "downloads": 125782,
-      "likes": 29,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-397B-A17B-GPTQ-Int4",
-      "author": "Qwen",
-      "last_modified": "2026-03-03T14:20:53.000Z",
-      "downloads": 18933,
-      "likes": 18,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/Cosmos-Predict2.5-2B",
-      "author": "nvidia",
-      "last_modified": "2026-03-03T00:07:16.000Z",
-      "downloads": 35687,
-      "likes": 97,
-      "pipeline_tag": "",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/FlexOlmo-7x7B-1T-RT",
+      "model_id": "allenai/RoboTracker-Warp",
       "author": "allenai",
-      "last_modified": "2026-03-02T23:16:04.000Z",
-      "downloads": 779,
-      "likes": 7,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/FlexOlmo-7x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T23:15:16.000Z",
-      "downloads": 345,
-      "likes": 40,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Flex-public-7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:14:27.000Z",
-      "downloads": 114,
+      "last_modified": "2026-12-01T21:41:17.000Z",
+      "downloads": 0,
       "likes": 5,
-      "pipeline_tag": "text-generation",
+      "pipeline_tag": "robotics",
       "lab_name": "Allen Institute for AI",
       "country": "US"
     },
     {
-      "model_id": "allenai/Flex-reddit-2x7B-1T",
+      "model_id": "allenai/RoboTracker",
       "author": "allenai",
-      "last_modified": "2026-03-02T19:14:10.000Z",
-      "downloads": 7562,
-      "likes": 7,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Flex-pes2o-2x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:13:55.000Z",
-      "downloads": 46,
-      "likes": 2,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Flex-news-2x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:13:38.000Z",
-      "downloads": 65,
-      "likes": 3,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/Flex-creative-2x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:13:21.000Z",
-      "downloads": 34,
+      "last_modified": "2026-12-01T21:41:16.000Z",
+      "downloads": 0,
       "likes": 5,
-      "pipeline_tag": "text-generation",
+      "pipeline_tag": "robotics",
       "lab_name": "Allen Institute for AI",
       "country": "US"
     },
     {
-      "model_id": "allenai/Flex-code-2x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:13:07.000Z",
-      "downloads": 126,
+      "model_id": "facebook/MobileLLM-R2-2.5B-base",
+      "author": "facebook",
+      "last_modified": "2026-12-01T21:39:56.000Z",
+      "downloads": 38,
       "likes": 4,
       "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
+      "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "allenai/Flex-math-2x7B-1T",
-      "author": "allenai",
-      "last_modified": "2026-03-02T19:12:45.000Z",
-      "downloads": 137,
-      "likes": 3,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/personaplex-7b-v1",
-      "author": "nvidia",
-      "last_modified": "2026-03-02T18:03:29.000Z",
-      "downloads": 279904,
-      "likes": 2317,
-      "pipeline_tag": "audio-to-audio",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "amazon/GPT-OSS-20B-P-EAGLE",
-      "author": "amazon",
-      "last_modified": "2026-03-02T16:04:20.000Z",
-      "downloads": 993,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "Amazon",
-      "country": "US"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-0.8B",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T11:26:58.000Z",
-      "downloads": 1555135,
-      "likes": 426,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-2B",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T11:26:29.000Z",
-      "downloads": 1110105,
-      "likes": 204,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "tencent/SongGeneration",
-      "author": "tencent",
-      "last_modified": "2026-03-02T09:12:12.000Z",
-      "downloads": 463,
-      "likes": 319,
-      "pipeline_tag": "text-to-audio",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-35B-A3B-Base",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T08:18:46.000Z",
-      "downloads": 47079,
-      "likes": 120,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-9B-Base",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T08:18:33.000Z",
-      "downloads": 82750,
-      "likes": 56,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-4B-Base",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T08:18:13.000Z",
-      "downloads": 76130,
-      "likes": 51,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-0.8B-Base",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T08:16:56.000Z",
-      "downloads": 117294,
-      "likes": 56,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-2B-Base",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T08:16:40.000Z",
-      "downloads": 64356,
-      "likes": 59,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-122B-A10B",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T03:44:50.000Z",
-      "downloads": 656978,
-      "likes": 456,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-4B",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T00:52:52.000Z",
-      "downloads": 2049270,
-      "likes": 403,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-9B",
-      "author": "Qwen",
-      "last_modified": "2026-03-02T00:51:43.000Z",
-      "downloads": 3583712,
-      "likes": 1005,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "nvidia/Nemotron-Research-GooseReason-4B-Instruct",
-      "author": "nvidia",
-      "last_modified": "2026-03-01T13:58:55.000Z",
-      "downloads": 463,
-      "likes": 7,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "tencent/StableToken",
-      "author": "tencent",
-      "last_modified": "2026-02-28T07:27:01.000Z",
-      "downloads": 3,
-      "likes": 6,
-      "pipeline_tag": "",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "allenai/olmo-3.2-tokenizer-think-release",
-      "author": "allenai",
-      "last_modified": "2026-02-28T01:22:52.000Z",
-      "downloads": 0,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/olmo-3-tokenizer-instruct-release",
-      "author": "allenai",
-      "last_modified": "2026-02-28T01:14:35.000Z",
-      "downloads": 0,
-      "likes": 1,
-      "pipeline_tag": "",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Nemotron-Terminal-32B",
-      "author": "nvidia",
-      "last_modified": "2026-02-27T22:39:54.000Z",
-      "downloads": 1532,
-      "likes": 34,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Nemotron-Terminal-14B",
-      "author": "nvidia",
-      "last_modified": "2026-02-27T22:39:38.000Z",
-      "downloads": 534,
-      "likes": 10,
-      "pipeline_tag": "text-generation",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/Nemotron-Terminal-8B",
-      "author": "nvidia",
-      "last_modified": "2026-02-27T22:39:21.000Z",
-      "downloads": 6322,
+      "model_id": "facebook/MobileLLM-R2-2.5B",
+      "author": "facebook",
+      "last_modified": "2026-12-01T21:39:17.000Z",
+      "downloads": 306,
       "likes": 28,
       "pipeline_tag": "text-generation",
+      "lab_name": "Meta AI",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Ising-Decoder-SurfaceCode-Experimental-Ultra",
+      "author": "nvidia",
+      "last_modified": "2026-12-01T20:29:43.000Z",
+      "downloads": 20,
+      "likes": 1,
+      "pipeline_tag": "",
       "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "allenai/olmo-3.2-tokenizer-think-dev",
-      "author": "allenai",
-      "last_modified": "2026-02-27T20:07:53.000Z",
-      "downloads": 0,
-      "likes": 3,
-      "pipeline_tag": "",
-      "lab_name": "Allen Institute for AI",
-      "country": "US"
-    },
-    {
-      "model_id": "allenai/olmo-3-tokenizer-instruct-dev",
-      "author": "allenai",
-      "last_modified": "2026-02-27T20:03:31.000Z",
-      "downloads": 0,
+      "model_id": "nvidia/Ising-Decoder-ColorCode-Experimental-Ultra",
+      "author": "nvidia",
+      "last_modified": "2026-12-01T20:23:09.000Z",
+      "downloads": 7,
       "likes": 1,
       "pipeline_tag": "",
-      "lab_name": "Allen Institute for AI",
+      "lab_name": "NVIDIA",
       "country": "US"
     },
     {
-      "model_id": "moonshotai/Kimi-K2.5",
+      "model_id": "nvidia/Kumo-Anomaly",
+      "author": "nvidia",
+      "last_modified": "2026-12-01T19:26:47.000Z",
+      "downloads": 0,
+      "likes": 25,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "mistralai/Mistral-Multimodal-Embed-1B",
+      "author": "mistralai",
+      "last_modified": "2026-12-01T16:42:58.000Z",
+      "downloads": 30617,
+      "likes": 923,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Mistral AI",
+      "country": "Other"
+    },
+    {
+      "model_id": "moonshotai/Kimi-K3",
       "author": "moonshotai",
-      "last_modified": "2026-02-27T19:01:33.000Z",
-      "downloads": 3717551,
-      "likes": 2349,
+      "last_modified": "2026-12-01T13:24:46.000Z",
+      "downloads": 300558,
+      "likes": 11914,
       "pipeline_tag": "image-text-to-text",
       "lab_name": "Moonshot AI",
       "country": "China"
     },
     {
-      "model_id": "Qwen/Qwen3.5-35B-A3B",
-      "author": "Qwen",
-      "last_modified": "2026-02-27T09:48:22.000Z",
-      "downloads": 2737641,
-      "likes": 1246,
+      "model_id": "google/cellgemma-e4b",
+      "author": "google",
+      "last_modified": "2026-12-01T13:21:17.000Z",
+      "downloads": 38715,
+      "likes": 987,
+      "pipeline_tag": "text-generation",
+      "lab_name": "Google / DeepMind",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-0.8B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:58:17.000Z",
+      "downloads": 557,
+      "likes": 4,
       "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
+      "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "allenai/Olmo-3-1025-7B",
+      "model_id": "tencent/WeMM-Ecom-2B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:58:03.000Z",
+      "downloads": 562,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-4B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:56:37.000Z",
+      "downloads": 660,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-9B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:56:18.000Z",
+      "downloads": 769,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-35B-A3B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:55:54.000Z",
+      "downloads": 1615,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-0.8B-GPTQ",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:55:36.000Z",
+      "downloads": 1510,
+      "likes": 5,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-2B-GPTQ",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:55:18.000Z",
+      "downloads": 1257,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-4B-GPTQ",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:55:01.000Z",
+      "downloads": 1187,
+      "likes": 2,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-9B-GPTQ",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:54:39.000Z",
+      "downloads": 1287,
+      "likes": 4,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-35B-A3B-GPTQ",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:54:20.000Z",
+      "downloads": 1745,
+      "likes": 5,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-2B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:49:59.000Z",
+      "downloads": 6055,
+      "likes": 6,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-4B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:49:39.000Z",
+      "downloads": 4138,
+      "likes": 6,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-9B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:49:12.000Z",
+      "downloads": 6389,
+      "likes": 7,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-35B-A3B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:48:45.000Z",
+      "downloads": 5376,
+      "likes": 8,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-0.8B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:47:56.000Z",
+      "downloads": 3345,
+      "likes": 7,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-2B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:45:02.000Z",
+      "downloads": 3053,
+      "likes": 8,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-4B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:39:36.000Z",
+      "downloads": 2585,
+      "likes": 7,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-35B-A3B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:39:01.000Z",
+      "downloads": 21553,
+      "likes": 29,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/WeMM-Ecom-9B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:37:28.000Z",
+      "downloads": 2766,
+      "likes": 9,
+      "pipeline_tag": "image-text-to-text",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-7B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:36:08.000Z",
+      "downloads": 1444727,
+      "likes": 112,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-7B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:36:06.000Z",
+      "downloads": 796,
+      "likes": 15,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-7B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:36:04.000Z",
+      "downloads": 6371,
+      "likes": 104,
+      "pipeline_tag": "translation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-30B-A3B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:36:01.000Z",
+      "downloads": 25121,
+      "likes": 27,
+      "pipeline_tag": "translation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-30B-A3B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:57.000Z",
+      "downloads": 1342,
+      "likes": 25,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-30B-A3B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:54.000Z",
+      "downloads": 3218,
+      "likes": 298,
+      "pipeline_tag": "translation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-1.8B-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:52.000Z",
+      "downloads": 428064,
+      "likes": 266,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-1.8B-FP8",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:50.000Z",
+      "downloads": 486,
+      "likes": 15,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-1.8B-2Bit-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:48.000Z",
+      "downloads": 5073,
+      "likes": 15,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-1.8B-1.25Bit-GGUF",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:45.000Z",
+      "downloads": 14859,
+      "likes": 50,
+      "pipeline_tag": "",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "tencent/Hy-MT2-1.8B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T09:35:44.000Z",
+      "downloads": 17672,
+      "likes": 472,
+      "pipeline_tag": "translation",
+      "lab_name": "Tencent",
+      "country": "China"
+    },
+    {
+      "model_id": "mistralai/Voxtral-Mini-4B-Realtime-Arabic",
+      "author": "mistralai",
+      "last_modified": "2026-12-01T09:33:07.000Z",
+      "downloads": 4788,
+      "likes": 64,
+      "pipeline_tag": "automatic-speech-recognition",
+      "lab_name": "Mistral AI",
+      "country": "Other"
+    },
+    {
+      "model_id": "allenai/DR-Tulu2-4B",
       "author": "allenai",
-      "last_modified": "2026-02-26T23:23:08.000Z",
-      "downloads": 123759,
-      "likes": 57,
+      "last_modified": "2026-12-01T09:02:00.000Z",
+      "downloads": 12860,
+      "likes": 102,
       "pipeline_tag": "text-generation",
       "lab_name": "Allen Institute for AI",
       "country": "US"
     },
     {
-      "model_id": "Salesforce/GPA-GUI-Detector",
-      "author": "Salesforce",
-      "last_modified": "2026-02-26T07:05:17.000Z",
-      "downloads": 217,
-      "likes": 7,
-      "pipeline_tag": "object-detection",
-      "lab_name": "Salesforce AI",
+      "model_id": "facebook/MobileLLM-R2-2.5B-GGUF",
+      "author": "facebook",
+      "last_modified": "2026-12-01T07:44:55.000Z",
+      "downloads": 165,
+      "likes": 22,
+      "pipeline_tag": "",
+      "lab_name": "Meta AI",
       "country": "US"
     },
     {
-      "model_id": "Qwen/Qwen3.5-397B-A17B-FP8",
-      "author": "Qwen",
-      "last_modified": "2026-02-26T03:37:31.000Z",
-      "downloads": 611104,
-      "likes": 142,
+      "model_id": "nvidia/Nemotron-Labs-Image-30B-A3B",
+      "author": "nvidia",
+      "last_modified": "2026-12-01T04:08:57.000Z",
+      "downloads": 3531,
+      "likes": 640,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "baidu/Unlimited-OCR",
+      "author": "baidu",
+      "last_modified": "2026-12-01T02:19:47.000Z",
+      "downloads": 2400117,
+      "likes": 5010,
       "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
+      "lab_name": "Baidu",
       "country": "China"
     },
     {
-      "model_id": "Qwen/Qwen3.5-35B-A3B-FP8",
-      "author": "Qwen",
-      "last_modified": "2026-02-26T03:34:45.000Z",
-      "downloads": 2276786,
-      "likes": 121,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
+      "model_id": "ibm-granite/granite-embedding-748m-vision-r2",
+      "author": "ibm-granite",
+      "last_modified": "2026-12-01T01:16:57.000Z",
+      "downloads": 2547,
+      "likes": 88,
+      "pipeline_tag": "visual-document-retrieval",
+      "lab_name": "IBM Research",
+      "country": "US"
+    },
+    {
+      "model_id": "tencent/OmniEVIE-4B",
+      "author": "tencent",
+      "last_modified": "2026-12-01T00:37:51.000Z",
+      "downloads": 3912,
+      "likes": 140,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "Tencent",
       "country": "China"
     },
     {
-      "model_id": "Qwen/Qwen3.5-122B-A10B-FP8",
-      "author": "Qwen",
-      "last_modified": "2026-02-26T03:26:52.000Z",
-      "downloads": 825209,
-      "likes": 74,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
+      "model_id": "ibm-granite/granite-4.2-30b-GGUF",
+      "author": "ibm-granite",
+      "last_modified": "2026-11-30T21:16:41.000Z",
+      "downloads": 339438,
+      "likes": 31,
+      "pipeline_tag": "",
+      "lab_name": "IBM Research",
+      "country": "US"
     },
     {
-      "model_id": "Qwen/Qwen3.5-27B-FP8",
-      "author": "Qwen",
-      "last_modified": "2026-02-26T03:25:15.000Z",
-      "downloads": 817309,
-      "likes": 109,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
+      "model_id": "ibm-granite/granite-4.2-8b-GGUF",
+      "author": "ibm-granite",
+      "last_modified": "2026-11-30T21:16:14.000Z",
+      "downloads": 389342,
+      "likes": 60,
+      "pipeline_tag": "",
+      "lab_name": "IBM Research",
+      "country": "US"
     },
     {
-      "model_id": "internlm/Spatial-SSRL-Qwen3VL-4B",
-      "author": "internlm",
-      "last_modified": "2026-02-26T03:06:28.000Z",
-      "downloads": 111,
-      "likes": 12,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Shanghai AI Lab",
-      "country": "China"
+      "model_id": "microsoft/vermeer-L-esm6B-multiscale",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:11:08.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
     },
     {
-      "model_id": "internlm/Spatial-SSRL-7B",
-      "author": "internlm",
-      "last_modified": "2026-02-26T03:05:51.000Z",
-      "downloads": 63,
-      "likes": 12,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Shanghai AI Lab",
-      "country": "China"
+      "model_id": "microsoft/vermeer-XL",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:10:34.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
     },
     {
-      "model_id": "internlm/Spatial-SSRL-3B",
-      "author": "internlm",
-      "last_modified": "2026-02-26T03:04:51.000Z",
-      "downloads": 55,
-      "likes": 6,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Shanghai AI Lab",
-      "country": "China"
+      "model_id": "microsoft/vermeer-L-CA",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:09:52.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/vermeer-L-AP",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:09:33.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/vermeer-L",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:09:12.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "microsoft/vermeer-B",
+      "author": "microsoft",
+      "last_modified": "2026-11-30T20:08:50.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "pipeline_tag": "",
+      "lab_name": "Microsoft",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/Alpamayo2-Super",
+      "author": "nvidia",
+      "last_modified": "2026-11-30T19:02:14.000Z",
+      "downloads": 126668,
+      "likes": 181,
+      "pipeline_tag": "robotics",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/dlesym-v1-era5",
+      "author": "nvidia",
+      "last_modified": "2026-11-30T17:48:57.000Z",
+      "downloads": 115,
+      "likes": 9,
+      "pipeline_tag": "",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "nvidia/llama-embed-nemotron-8b",
+      "author": "nvidia",
+      "last_modified": "2026-11-30T16:15:28.000Z",
+      "downloads": 97666,
+      "likes": 171,
+      "pipeline_tag": "feature-extraction",
+      "lab_name": "NVIDIA",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3.5-medium_m1.0_npu",
+      "author": "stabilityai",
+      "last_modified": "2026-11-30T14:02:46.000Z",
+      "downloads": 0,
+      "likes": 1,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/sdxl-base_m1.0_npu",
+      "author": "stabilityai",
+      "last_modified": "2026-11-30T14:02:45.000Z",
+      "downloads": 0,
+      "likes": 3,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/sdxl-turbo_m1.0_npu",
+      "author": "stabilityai",
+      "last_modified": "2026-11-30T14:02:44.000Z",
+      "downloads": 0,
+      "likes": 0,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3.5-medium-amdnpu",
+      "author": "stabilityai",
+      "last_modified": "2026-11-30T14:02:43.000Z",
+      "downloads": 0,
+      "likes": 2,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
+    },
+    {
+      "model_id": "stabilityai/stable-diffusion-3-medium-amdnpu",
+      "author": "stabilityai",
+      "last_modified": "2026-11-30T14:02:42.000Z",
+      "downloads": 103,
+      "likes": 1,
+      "pipeline_tag": "text-to-image",
+      "lab_name": "Stability AI",
+      "country": "US"
     },
     {
       "model_id": "stabilityai/sdxl-base-amdnpu",
       "author": "stabilityai",
-      "last_modified": "2026-02-25T22:52:04.000Z",
+      "last_modified": "2026-11-30T14:02:41.000Z",
       "downloads": 0,
-      "likes": 0,
+      "likes": 2,
       "pipeline_tag": "text-to-image",
       "lab_name": "Stability AI",
       "country": "US"
@@ -1961,173 +4270,22 @@
     {
       "model_id": "stabilityai/sdxl-turbo-amdnpu",
       "author": "stabilityai",
-      "last_modified": "2026-02-25T22:40:19.000Z",
+      "last_modified": "2026-11-30T14:02:40.000Z",
       "downloads": 0,
-      "likes": 0,
+      "likes": 3,
       "pipeline_tag": "text-to-image",
       "lab_name": "Stability AI",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GN1x-Tuned-Arena-GR1-Manipulation",
-      "author": "nvidia",
-      "last_modified": "2026-02-25T22:31:31.000Z",
-      "downloads": 93,
-      "likes": 2,
-      "pipeline_tag": "robotics",
-      "lab_name": "NVIDIA",
-      "country": "US"
-    },
-    {
-      "model_id": "nvidia/GN1x-Tuned-Arena-G1-Loco-Manipulation",
-      "author": "nvidia",
-      "last_modified": "2026-02-25T22:26:57.000Z",
-      "downloads": 219,
-      "likes": 2,
-      "pipeline_tag": "robotics",
-      "lab_name": "NVIDIA",
       "country": "US"
     },
     {
       "model_id": "stabilityai/sd-turbo-amdnpu",
       "author": "stabilityai",
-      "last_modified": "2026-02-25T22:22:37.000Z",
+      "last_modified": "2026-11-30T14:02:39.000Z",
       "downloads": 0,
-      "likes": 1,
+      "likes": 3,
       "pipeline_tag": "text-to-image",
       "lab_name": "Stability AI",
       "country": "US"
-    },
-    {
-      "model_id": "mistralai/Devstral-Small-2-24B-Instruct-2512",
-      "author": "mistralai",
-      "last_modified": "2026-02-25T08:50:48.000Z",
-      "downloads": 272075,
-      "likes": 562,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "mistralai/Devstral-2-123B-Instruct-2512",
-      "author": "mistralai",
-      "last_modified": "2026-02-25T08:50:20.000Z",
-      "downloads": 69800,
-      "likes": 308,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
-    },
-    {
-      "model_id": "Qwen/Qwen3.5-27B",
-      "author": "Qwen",
-      "last_modified": "2026-02-25T02:43:25.000Z",
-      "downloads": 2389748,
-      "likes": 754,
-      "pipeline_tag": "image-text-to-text",
-      "lab_name": "Alibaba / Qwen",
-      "country": "China"
-    },
-    {
-      "model_id": "togethercomputer/Aurora-Spec-Qwen3-Coder-Next-FP8",
-      "author": "togethercomputer",
-      "last_modified": "2026-02-24T19:20:23.000Z",
-      "downloads": 2031,
-      "likes": 15,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Together AI",
-      "country": "US"
-    },
-    {
-      "model_id": "togethercomputer/Aurora-Spec-Minimax-M2.1",
-      "author": "togethercomputer",
-      "last_modified": "2026-02-24T19:18:45.000Z",
-      "downloads": 254,
-      "likes": 2,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Together AI",
-      "country": "US"
-    },
-    {
-      "model_id": "tencent/Youtu-LLM-2B",
-      "author": "tencent",
-      "last_modified": "2026-02-24T09:27:32.000Z",
-      "downloads": 801,
-      "likes": 227,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "tencent/Youtu-LLM-2B-Base",
-      "author": "tencent",
-      "last_modified": "2026-02-24T09:24:34.000Z",
-      "downloads": 2286,
-      "likes": 42,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Tencent",
-      "country": "China"
-    },
-    {
-      "model_id": "microsoft/Dayhoff-170M-GRS-76000",
-      "author": "microsoft",
-      "last_modified": "2026-02-24T01:51:55.000Z",
-      "downloads": 967,
-      "likes": 2,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "microsoft/Dayhoff-170M-GRS-50000",
-      "author": "microsoft",
-      "last_modified": "2026-02-24T01:51:34.000Z",
-      "downloads": 949,
-      "likes": 0,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "microsoft/Dayhoff-170M-GRS-26000",
-      "author": "microsoft",
-      "last_modified": "2026-02-24T01:51:15.000Z",
-      "downloads": 966,
-      "likes": 0,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "microsoft/Dayhoff-170M-GRS-112000",
-      "author": "microsoft",
-      "last_modified": "2026-02-24T01:50:59.000Z",
-      "downloads": 1336,
-      "likes": 0,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "microsoft/Dayhoff-170M-GRS-2000",
-      "author": "microsoft",
-      "last_modified": "2026-02-24T01:50:31.000Z",
-      "downloads": 1030,
-      "likes": 0,
-      "pipeline_tag": "text-generation",
-      "lab_name": "Microsoft",
-      "country": "US"
-    },
-    {
-      "model_id": "mistralai/Magistral-Small-2509",
-      "author": "mistralai",
-      "last_modified": "2026-02-23T18:04:17.000Z",
-      "downloads": 22860,
-      "likes": 293,
-      "pipeline_tag": "",
-      "lab_name": "Mistral AI",
-      "country": "Other"
     }
-  ],
-  "methodology_note": "Models are attributed to countries based on the manual lab mapping in data/labs.json. Only models last modified within the rolling 30-day window are counted. Four categories are used: US (US-headquartered labs), China (China-headquartered labs), Other (identified labs outside US and China, e.g. Mistral AI in France), and Unknown (genuinely unclassifiable). This is an imperfect proxy — it captures public model update activity on Hugging Face Hub, not a comprehensive census of all frontier AI development. Closed models (GPT-4o, Claude, Gemini Ultra) are not counted. China-affiliated labs that publish primarily to domestic platforms (ModelScope, etc.) may be undercounted. NVIDIA publishes models across many specialized domains (robotics, medical imaging, weather forecasting) and re-hosts some third-party model weights; its raw count may not reflect general-purpose frontier model activity."
+  ]
 }

@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-30T14:56:49.686648+00:00",
+  "fetched_at": "2026-12-31T15:09:47.828396+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,19 +17,19 @@
           "weight": 0.35,
           "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 167076,
-            "share_score": 35.0,
+            "raw_value": 167547,
+            "share_score": 35.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 14057,
+            "raw_value": 14097,
             "share_score": 41.2,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13590,
+            "raw_value": 13613,
             "share_score": 40.1,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -65,19 +65,19 @@
           "weight": 0.35,
           "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 309717,
-            "share_score": 65.0,
+            "raw_value": 310172,
+            "share_score": 64.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 20022,
+            "raw_value": 20082,
             "share_score": 58.8,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20294,
+            "raw_value": 20326,
             "share_score": 59.9,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 309717
+        "count": 310172
       },
       {
         "country_code": "US",
-        "count": 167076
+        "count": 167547
       },
       {
         "country_code": "DE",
-        "count": 109494
+        "count": 109592
       },
       {
         "country_code": "IN",
-        "count": 108364
+        "count": 108593
       },
       {
         "country_code": "ID",
-        "count": 53393
+        "count": 53065
       },
       {
         "country_code": "GB",
-        "count": 52668
+        "count": 52733
       },
       {
         "country_code": "KR",
-        "count": 37412
+        "count": 37442
       },
       {
         "country_code": "IT",
-        "count": 29319
+        "count": 29352
       },
       {
         "country_code": "JP",
-        "count": 27662
+        "count": 27697
       },
       {
         "country_code": "CA",
-        "count": 26127
+        "count": 26153
       }
     ],
     "volume": {
-      "us": 167076,
-      "china": 309717,
-      "total": 2346877,
+      "us": 167547,
+      "china": 310172,
+      "total": 2351868,
       "data_ok": true
     },
     "high_impact": {
-      "us": 14057,
-      "china": 20022,
-      "total": 51476,
+      "us": 14097,
+      "china": 20082,
+      "total": 51645,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13590,
-      "china": 20294,
-      "total": 50570,
+      "us": 13613,
+      "china": 20326,
+      "total": 50643,
       "data_ok": true
     }
   },
@@ -182,166 +182,149 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W3216698453",
-      "title": "Unsupervised statistical learning for die analysis in ancient numismatics",
+      "id": "https://openalex.org/W4406032655",
+      "title": "Title Pending 10324",
       "authors": [
-        "Andreas Heinecke",
-        "Emanuel Mayer",
-        "Abhinav Natarajan"
+        "Cameron C. Yetman"
       ],
       "countries": [
-        "AU",
-        "SG",
-        "GB"
+        "CA"
       ],
       "primary_country": "Other",
-      "published": "2026-12-30",
-      "cited_by_count": 19,
+      "published": "2026-12-31",
+      "cited_by_count": 8,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4395670114",
-      "title": "Exploring the brain’s response to food stimuli in anorexia nervosa: a comprehensive meta-analysis of neuroimaging studies",
+      "id": "https://openalex.org/W7118083113",
+      "title": "Identification of Meat Contamination using Deep Learning",
       "authors": [
-        "Letizia Zurlo",
-        "Cinzia Cecchetto",
-        "Claudio Gentili"
+        "Annual Methodological Archive Research Review"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-31",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7118264295",
+      "title": "Gene Selection for Breast Cancer Classification Using T-Test Filtering and Wrapper-Based Optimization",
+      "authors": [
+        "Abdelhamid Elwaer",
+        "Abdeladeem Dreder"
+      ],
+      "countries": [
+        "LY"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-31",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7118880740",
+      "title": "ETHICAL CONSIDERATIONS AND POLICY FRAMEWORKS FOR TEACHING WITH ARTIFICIAL INTELLIGENCE IN SECONDARY SCHOOL SETTINGS",
+      "authors": [
+        "Asma Khalid",
+        "Naveed Azmat",
+        "Nafeesa Rani"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-31",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7123345231",
+      "title": "A Conceptual Framework for Automating Reservoir Characterization Workflows Using NLP and Data Integration",
+      "authors": [
+        "Lymmy Ogbidi",
+        "Benneth Oteh"
+      ],
+      "countries": [
+        "GB",
+        "UG"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-31",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7124171726",
+      "title": "Can Exposure to Multiple Reasoning Models Mitigate Human Overreliance on Large Language Models (LLMs): A Survey Experiment",
+      "authors": [
+        "Valentin Danchev"
+      ],
+      "countries": [],
+      "primary_country": "Unknown",
+      "published": "2026-12-31",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7124656414",
+      "title": "Energy and Laplacian Energy of Pythagorean Intuitionistic Fuzzy Graphs with Applications in Medical Diagnosis Networks",
+      "authors": [
+        "Anitha Saravanakumar",
+        "Jayalakshmi Periyannan",
+        "Prasantha Bharathi Dhandapani"
+      ],
+      "countries": [
+        "IN",
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-31",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7134139265",
+      "title": "Implementation of a Deep Learning Approach with the Project Based Learning Model in the Element of Fashion Style and Design Development",
+      "authors": [
+        "Umi Chasanah Turosidah",
+        "Yeri Sutopo",
+        "Sri Endah Wahyuningsih"
+      ],
+      "countries": [
+        "ID"
+      ],
+      "primary_country": "Other",
+      "published": "2026-12-31",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W7136677778",
+      "title": "The Choreo-Cinematic Functions from Laban Movement Analysis. A Method for Studying the Movement Language in Movies",
+      "authors": [
+        "Letizia Gioia Monda"
       ],
       "countries": [
         "IT"
       ],
       "primary_country": "Other",
-      "published": "2026-12-30",
+      "published": "2026-12-31",
       "cited_by_count": 0,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W4396629171",
-      "title": "Intergenerational transmission of parental psychological control and its effect on adolescent school bullying victimization: the mediating role of hope",
+      "id": "https://openalex.org/W7155052586",
+      "title": "CASCADE-MEA: MEA Recording Sample Dataset",
       "authors": [
-        "Qi Zhang",
-        "Yijiang Song",
-        "Chengzhi Bai"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-30",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4407358688",
-      "title": "A multi-faceted benchmark for electronic health record retrieval with semantic match assessment",
-      "authors": [
-        "Zhengyun Zhao",
-        "Hongyi Yuan",
-        "Jingjing Liu"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-30",
-      "cited_by_count": 11,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4411074044",
-      "title": "The antecedents of value co-creation behavior among audiobook creators in the creator economy",
-      "authors": [
-        "Li Yu",
-        "Na Hou",
-        "Deyan Zhao"
-      ],
-      "countries": [
-        "CN"
-      ],
-      "primary_country": "China",
-      "published": "2026-12-30",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4414144636",
-      "title": "Biomedical text corpora for multi-entity recognition in diet-related metabolic syndrome research",
-      "authors": [
-        "Antoine D. Lain",
-        "Stephanie Go",
-        "A M Saif Mahmud"
-      ],
-      "countries": [
-        "GB",
-        "ES",
-        "GR",
-        "LU",
-        "KR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-30",
-      "cited_by_count": 3,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4414938177",
-      "title": "“Account suspension. Verify now”: using systemic-functional linguistics to improve phishing text advisories for vulnerable groups",
-      "authors": [
-        "Desiree Kawabata"
-      ],
-      "countries": [
-        "AU"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-30",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4414999759",
-      "title": "Beyond rational choice: AI–quantum probability for adaptive policy design in Korea’s demographic crisis",
-      "authors": [
-        "Seunghwan Myeong"
+        "Forbes Avila",
+        "Jin Kim",
+        "Jong‐Chan Park"
       ],
       "countries": [
         "KR"
       ],
       "primary_country": "Other",
-      "published": "2026-12-30",
+      "published": "2026-12-31",
       "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415109380",
-      "title": "An 11,000-Study Open-Access Dataset of Longitudinal Magnetic Resonance Images of Brain Metastases",
-      "authors": [
-        "Saahil Chadha",
-        "David Weiss",
-        "Anastasia Janas"
-      ],
-      "countries": [
-        "US",
-        "DE"
-      ],
-      "primary_country": "US",
-      "published": "2026-12-30",
-      "cited_by_count": 3,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W4415937785",
-      "title": "Longitudinal Vestibular Schwannoma Dataset with Consensus-based Human-in-the-loop Annotations",
-      "authors": [
-        "Navodini Wijethilake",
-        "Marina Ivory",
-        "Oscar James MacCormac"
-      ],
-      "countries": [
-        "GB"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-30",
-      "cited_by_count": 2,
       "source": "openalex"
     }
   ]

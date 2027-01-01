@@ -3,7 +3,7 @@
   "dimension": "talent",
   "metric_key": "talent_pipeline_index",
   "description": "Talent pipeline index: research output quality (35%, OpenAlex), domestic PhD pipeline (25%, NSF/MoE), and elite researcher concentration + migration (40%, MacroPolo). See talent_manual.json for pipeline and migration data sources.",
-  "fetched_at": "2026-12-31T15:09:47.828396+00:00",
+  "fetched_at": "2027-01-01T15:41:33.099086+00:00",
   "weights": {
     "research_output": 0.35,
     "pipeline": 0.25,
@@ -17,20 +17,20 @@
           "weight": 0.35,
           "share_score": 39.0,
           "paper_volume": {
-            "raw_value": 167547,
+            "raw_value": 167877,
             "share_score": 35.1,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 14097,
-            "share_score": 41.2,
+            "raw_value": 12910,
+            "share_score": 41.1,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 13613,
-            "share_score": 40.1,
+            "raw_value": 13720,
+            "share_score": 40.2,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -65,20 +65,20 @@
           "weight": 0.35,
           "share_score": 61.0,
           "paper_volume": {
-            "raw_value": 310172,
+            "raw_value": 310606,
             "share_score": 64.9,
             "window": "12m"
           },
           "high_impact": {
-            "raw_value": 20082,
-            "share_score": 58.8,
+            "raw_value": 18474,
+            "share_score": 58.9,
             "window": "3y",
             "filter": "cited_by_count ≥ 50",
             "data_ok": true
           },
           "top_cited": {
-            "raw_value": 20326,
-            "share_score": 59.9,
+            "raw_value": 20431,
+            "share_score": 59.8,
             "window": "2y",
             "filter": "cited_by_count ≥ 25",
             "data_ok": true
@@ -120,61 +120,61 @@
     "top_countries": [
       {
         "country_code": "CN",
-        "count": 310172
+        "count": 310606
       },
       {
         "country_code": "US",
-        "count": 167547
+        "count": 167877
       },
       {
         "country_code": "DE",
-        "count": 109592
+        "count": 109603
       },
       {
         "country_code": "IN",
-        "count": 108593
-      },
-      {
-        "country_code": "ID",
-        "count": 53065
+        "count": 108905
       },
       {
         "country_code": "GB",
-        "count": 52733
+        "count": 52784
+      },
+      {
+        "country_code": "ID",
+        "count": 52533
       },
       {
         "country_code": "KR",
-        "count": 37442
+        "count": 36745
       },
       {
         "country_code": "IT",
-        "count": 29352
+        "count": 29363
       },
       {
         "country_code": "JP",
-        "count": 27697
+        "count": 27729
       },
       {
         "country_code": "CA",
-        "count": 26153
+        "count": 26204
       }
     ],
     "volume": {
-      "us": 167547,
-      "china": 310172,
-      "total": 2351868,
+      "us": 167877,
+      "china": 310606,
+      "total": 2353321,
       "data_ok": true
     },
     "high_impact": {
-      "us": 14097,
-      "china": 20082,
-      "total": 51645,
+      "us": 12910,
+      "china": 18474,
+      "total": 47610,
       "data_ok": true
     },
     "top_cited": {
-      "us": 13613,
-      "china": 20326,
-      "total": 50643,
+      "us": 13720,
+      "china": 20431,
+      "total": 50956,
       "data_ok": true
     }
   },
@@ -182,148 +182,168 @@
   "coverage_warning": "Three measurement gaps affect all talent assessments: (1) Affiliation vs. origin — a China-born researcher working at MIT is counted under the US, inflating the US share in publication-based metrics; (2) Quality vs. quantity — China produces 3-5x the PhD volume but the US captures a disproportionate share of elite researchers at frontier labs; (3) Migration direction — the US has historically attracted China-born AI talent, but return migration to China has accelerated since ~2019.",
   "papers": [
     {
-      "id": "https://openalex.org/W4406032655",
-      "title": "Title Pending 10324",
+      "id": "https://openalex.org/W4402323505",
+      "title": "Reproducible Learning in Large-Scale Multiple Graphical Models",
       "authors": [
-        "Cameron C. Yetman"
+        "Jia Zhou",
+        "Guangming Pan",
+        "Zemin Zheng"
+      ],
+      "countries": [
+        "CN",
+        "SG"
+      ],
+      "primary_country": "China",
+      "published": "2027-01-01",
+      "cited_by_count": 3,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4402588566",
+      "title": "Convoluted Support Matrix Machine in High Dimensions",
+      "authors": [
+        "Bingzhen Chen",
+        "Canyi Chen"
+      ],
+      "countries": [
+        "CN",
+        "US"
+      ],
+      "primary_country": "Mixed",
+      "published": "2027-01-01",
+      "cited_by_count": 2,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4402824031",
+      "title": "Statistical Inference For Ultrahigh Dimensional Location Parameter Based On Spatial Median",
+      "authors": [
+        "Guanghui Cheng",
+        "Liuhua Peng",
+        "Changliang Zou"
+      ],
+      "countries": [
+        "AU",
+        "CN"
+      ],
+      "primary_country": "China",
+      "published": "2027-01-01",
+      "cited_by_count": 15,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4403387137",
+      "title": "Statistical Inference for Local Granger Causality",
+      "authors": [
+        "Yan Liu",
+        "Masanobu Taniguchi",
+        "Hernando C. Ombao"
+      ],
+      "countries": [
+        "JP",
+        "SA"
+      ],
+      "primary_country": "Other",
+      "published": "2027-01-01",
+      "cited_by_count": 11,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4403627421",
+      "title": "Multiscale Autoregression on Adaptively Detected Timescales",
+      "authors": [
+        "Rafal Baranowski",
+        "Yining Chen",
+        "Piotr Fryźlewicz"
+      ],
+      "countries": [
+        "GB"
+      ],
+      "primary_country": "Other",
+      "published": "2027-01-01",
+      "cited_by_count": 4,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4403803600",
+      "title": "Bayesian Inference of Spatially Varying Correlations via the Thresholded Correlation Gaussian Process",
+      "authors": [
+        "Moyan Li",
+        "Lexin Li",
+        "Jian Kang"
+      ],
+      "countries": [
+        "US"
+      ],
+      "primary_country": "US",
+      "published": "2027-01-01",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4404233442",
+      "title": "Likelihood-free Gibbs Sequential Monte Carlo Sampling",
+      "authors": [
+        "Weixuan Zhu",
+        "Wei Li",
+        "Weining Shen"
+      ],
+      "countries": [
+        "CN",
+        "US"
+      ],
+      "primary_country": "Mixed",
+      "published": "2027-01-01",
+      "cited_by_count": 0,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4404281902",
+      "title": "Sufficient Dimension Reduction for Classification",
+      "authors": [
+        "Xin Chen",
+        "Jingjing Wu",
+        "Zhigang Yao"
+      ],
+      "countries": [
+        "CA",
+        "CN",
+        "SG"
+      ],
+      "primary_country": "China",
+      "published": "2027-01-01",
+      "cited_by_count": 1,
+      "source": "openalex"
+    },
+    {
+      "id": "https://openalex.org/W4404456042",
+      "title": "Inference for Delay Differential Equations Using Manifold-Constrained Gaussian Processes",
+      "authors": [
+        "Yuxuan Zhao",
+        "Samuel W. K. Wong"
       ],
       "countries": [
         "CA"
       ],
       "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 8,
+      "published": "2027-01-01",
+      "cited_by_count": 2,
       "source": "openalex"
     },
     {
-      "id": "https://openalex.org/W7118083113",
-      "title": "Identification of Meat Contamination using Deep Learning",
+      "id": "https://openalex.org/W4405006545",
+      "title": "Functional Joint Models for Imaging Genetic Data",
       "authors": [
-        "Annual Methodological Archive Research Review"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-31",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7118264295",
-      "title": "Gene Selection for Breast Cancer Classification Using T-Test Filtering and Wrapper-Based Optimization",
-      "authors": [
-        "Abdelhamid Elwaer",
-        "Abdeladeem Dreder"
+        "Qingzhi Zhong",
+        "Xinyuan Song",
+        "Hongtu Zhu"
       ],
       "countries": [
-        "LY"
+        "HK",
+        "US"
       ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7118880740",
-      "title": "ETHICAL CONSIDERATIONS AND POLICY FRAMEWORKS FOR TEACHING WITH ARTIFICIAL INTELLIGENCE IN SECONDARY SCHOOL SETTINGS",
-      "authors": [
-        "Asma Khalid",
-        "Naveed Azmat",
-        "Nafeesa Rani"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-31",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7123345231",
-      "title": "A Conceptual Framework for Automating Reservoir Characterization Workflows Using NLP and Data Integration",
-      "authors": [
-        "Lymmy Ogbidi",
-        "Benneth Oteh"
-      ],
-      "countries": [
-        "GB",
-        "UG"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7124171726",
-      "title": "Can Exposure to Multiple Reasoning Models Mitigate Human Overreliance on Large Language Models (LLMs): A Survey Experiment",
-      "authors": [
-        "Valentin Danchev"
-      ],
-      "countries": [],
-      "primary_country": "Unknown",
-      "published": "2026-12-31",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7124656414",
-      "title": "Energy and Laplacian Energy of Pythagorean Intuitionistic Fuzzy Graphs with Applications in Medical Diagnosis Networks",
-      "authors": [
-        "Anitha Saravanakumar",
-        "Jayalakshmi Periyannan",
-        "Prasantha Bharathi Dhandapani"
-      ],
-      "countries": [
-        "IN",
-        "ID"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 1,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7134139265",
-      "title": "Implementation of a Deep Learning Approach with the Project Based Learning Model in the Element of Fashion Style and Design Development",
-      "authors": [
-        "Umi Chasanah Turosidah",
-        "Yeri Sutopo",
-        "Sri Endah Wahyuningsih"
-      ],
-      "countries": [
-        "ID"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7136677778",
-      "title": "The Choreo-Cinematic Functions from Laban Movement Analysis. A Method for Studying the Movement Language in Movies",
-      "authors": [
-        "Letizia Gioia Monda"
-      ],
-      "countries": [
-        "IT"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
-      "cited_by_count": 0,
-      "source": "openalex"
-    },
-    {
-      "id": "https://openalex.org/W7155052586",
-      "title": "CASCADE-MEA: MEA Recording Sample Dataset",
-      "authors": [
-        "Forbes Avila",
-        "Jin Kim",
-        "Jong‐Chan Park"
-      ],
-      "countries": [
-        "KR"
-      ],
-      "primary_country": "Other",
-      "published": "2026-12-31",
+      "primary_country": "US",
+      "published": "2027-01-01",
       "cited_by_count": 0,
       "source": "openalex"
     }

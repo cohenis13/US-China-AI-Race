@@ -3,7 +3,7 @@
   "dimension": "compute",
   "metric_key": "compute_triangulated_index",
   "description": "Triangulated compute index: training compute (40%, Epoch AI), hardware supply (40%, NVIDIA revenue + Huawei Ascend), and visible HPC (20%, TOP500 + corrections). Coverage gaps are explicitly documented in hidden_compute_band.",
-  "fetched_at": "2026-12-31T15:52:51.821093+00:00",
+  "fetched_at": "2027-01-01T16:13:50.209588+00:00",
   "weights": {
     "training_compute": 0.4,
     "hardware_supply": 0.4,
@@ -11,13 +11,13 @@
   },
   "summary": {
     "US": {
-      "composite_score": 73.7,
+      "composite_score": 74.0,
       "proxies": {
         "training_compute": {
           "weight": 0.4,
-          "share_score": 84.7,
-          "raw_flop": 2.437806e+27,
-          "model_count": 322,
+          "share_score": 85.4,
+          "raw_flop": 2.577806e+27,
+          "model_count": 323,
           "source": "Epoch AI notable models since 2023 — disclosed training compute only",
           "coverage_note": "Understates China: frontier closed models (Qwen-max, Doubao, Hunyuan) do not disclose compute. Disclosed compute is a lower bound for China."
         },
@@ -40,11 +40,11 @@
       }
     },
     "China": {
-      "composite_score": 26.3,
+      "composite_score": 26.0,
       "proxies": {
         "training_compute": {
           "weight": 0.4,
-          "share_score": 15.3,
+          "share_score": 14.6,
           "raw_flop": 4.397492e+26,
           "model_count": 228,
           "source": "Epoch AI notable models since 2023 — disclosed training compute only",
@@ -120,6 +120,14 @@
       },
       {
         "rank": 5,
+        "name": "Grok 5",
+        "organization": "xAI",
+        "country": "US",
+        "publication_date": "2026-12-31",
+        "training_compute_flop": 1.4e+26
+      },
+      {
+        "rank": 6,
         "name": "GPT-5",
         "organization": "OpenAI",
         "country": "US",
@@ -127,7 +135,7 @@
         "training_compute_flop": 6.6e+25
       },
       {
-        "rank": 6,
+        "rank": 7,
         "name": "Llama 4 Behemoth (preview)",
         "organization": "Meta AI",
         "country": "US",
@@ -135,7 +143,7 @@
         "training_compute_flop": 5.18400000000001e+25
       },
       {
-        "rank": 7,
+        "rank": 8,
         "name": "Gemini 1.0 Ultra",
         "organization": "Google DeepMind",
         "country": "US",
@@ -143,7 +151,7 @@
         "training_compute_flop": 5.0000000001e+25
       },
       {
-        "rank": 8,
+        "rank": 9,
         "name": "Llama Nemotron Ultra 253B",
         "organization": "Nvidia",
         "country": "US",
@@ -151,20 +159,12 @@
         "training_compute_flop": 3.911001e+25
       },
       {
-        "rank": 9,
+        "rank": 10,
         "name": "Composer 2.5",
         "organization": "Cursor",
         "country": "US",
         "publication_date": "2026-05-18",
         "training_compute_flop": 3.87e+25
-      },
-      {
-        "rank": 10,
-        "name": "Llama 3.1-405B",
-        "organization": "Meta AI",
-        "country": "US",
-        "publication_date": "2024-07-23",
-        "training_compute_flop": 3.8e+25
       }
     ],
     "methodology": "Sums training_compute_flop for models published on/after 2023-01-01 with known compute >= 1e+20 FLOPs. Country by 'Country (of organization)'. Models without compute estimates are excluded — this understates totals for both countries, more so for China where frontier closed models do not disclose compute."
